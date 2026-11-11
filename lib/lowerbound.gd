@@ -12,3 +12,8 @@
 DeclareGlobalFunction("IdempotentsForSubset");
 DeclareGlobalFunction("EssentialDependencyGroup");
 DeclareGlobalFunction("MaxChainOfEssentialDependency");
+
+# Level 0: no progress; level 1: new certified bounds and witnesses;
+# level 2: preparation, test-count heartbeats, and timings as well.
+DeclareInfoClass("InfoEssentialDependency");
+DeclareGlobalFunction("MaxChainOfEssentialDependencyWithProgress");

@@ -53,6 +53,10 @@
 </Chapter>
 
 
+<Chapter Label="ch:lowerbound"><Heading>Essential-dependency lower bounds</Heading>
+<#Include SYSTEM="lowerbound.xml">
+</Chapter>
+
 </Body>
 
 <TheIndex/>

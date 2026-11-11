@@ -53,104 +53,268 @@ InstallGlobalFunction(EssentialDependencyGroup, function(sk, x1, x2)
 end);
 
 
-InstallGlobalFunction(MaxChainOfEssentialDependency, function(sk)
-  local o, Set2Index, Index2Set, maxChild, chainSizes, DFS, classesOnDepth,
-      finalMax, idxFinalMax, pos;
+# -----------------------------------------------------------------------------
+# Progress-aware essential-dependency lower bound.
+#
+# The algebraic decision procedure EssentialDependencyGroup above is UNCHANGED.
+# Each increase in the currently proved chain length is a valid lower bound,
+# even when the entire search is not finished.
+#
+# GAP Info levels:
+#   0 : no progress messages (default)
+#   1 : each improved lower bound, its witness, and exactness on stopping
+#   2 : level 1 plus preparation, periodic heartbeats and final statistics
+#
+# For a one-argument call MaxChainOfEssentialDependency(sk) still returns an
+# integer and prints the historical "Maximum Chain Found:" final line.
+# -----------------------------------------------------------------------------
 
-  o := ForwardOrbit(sk);
-  Set2Index := x -> Position(o,x);
-  Index2Set := x -> o[x];
+InstallGlobalFunction(MaxChainOfEssentialDependencyWithProgress, function(arg)
+  local sk, options, heartbeat, progressFile, upper, started,
+        best, bestPath, tested, successful, stopped, completed,
+        orbit, covers, closure, chainSizes, maxChild,
+        Report, PathFrom, PathText, Improve, DFS, i, result, out,
+        useHolonomy;
 
-  maxChild := List(o, c -> -1); # Used for tracing the longest chain
-  chainSizes := List(o, c -> -1);
+  if Length(arg) < 1 or Length(arg) > 2 then
+    Error("Usage: MaxChainOfEssentialDependencyWithProgress(sk[, rec(...)])");
+  fi;
+  sk := arg[1];
+  options := rec();
+  if Length(arg) = 2 then
+    options := arg[2];
+  fi;
+  if not IsRecord(options) then
+    Error("Second argument must be an options record");
+  fi;
+  heartbeat := 100;
+  if IsBound(options.heartbeatPairs) then
+    heartbeat := options.heartbeatPairs;
+  fi;
+  if not IsInt(heartbeat) or heartbeat < 0 then
+    Error("heartbeatPairs must be a nonnegative integer");
+  fi;
 
-  # Define the recursion function
-  DFS := function(set_idx) # Input class is int
-    local children, descendents, trivial, desc_idx, i, chainLengths, chainTemp, maxChainTemp;
-
-    # Base Case: first check if the class is already in the list, return chain length if it is
-    if chainSizes[set_idx] <> -1 then
-      return chainSizes[set_idx];
+  progressFile := fail;
+  if IsBound(options.progressFile) then
+    progressFile := options.progressFile;
+    if not IsString(progressFile) then
+      Error("progressFile must be a filename string");
     fi;
-
-    # Use immediate child *sets* below a set with set_idx for more memory-efficient DFS
-    children := Images(InclusionCoverRelation(sk), Index2Set(set_idx));
-    children := Filtered(children, c -> SizeBlist(c) > 1);     # Remove singleton sets
-    children := List(children, c -> Set2Index(c));
-
-    # If the class has no nontrivial permutator group, return 0
-    trivial := false;
-    if IsTrivial(PermutatorGroup(sk, Index2Set(set_idx))) then
-      chainSizes[set_idx] := 0;
-      trivial := true;
+    out := OutputTextFile(progressFile, false);
+    if out = fail then
+      Error("Cannot open progressFile for writing");
     fi;
+    SetPrintFormattingStatus(out, false);
+    PrintTo(out, "# SgpDec essential-dependency lower-bound progress\n");
+    CloseStream(out);
+  fi;
 
-    # Base Case: if no children, return 1
-    if IsEmpty(children) then
-      if trivial then
-        return 0;
+  Report := function(level, message)
+    local stream;
+    Info(InfoEssentialDependency, level, message);
+    if progressFile <> fail then
+      stream := OutputTextFile(progressFile, true);
+      if stream = fail then
+        Error("Cannot append to progressFile");
       fi;
-      chainSizes[set_idx] := 1;
-      return 1;
+      SetPrintFormattingStatus(stream, false);
+      PrintTo(stream, message, "\n");
+      CloseStream(stream);
     fi;
+  end;
 
-    # If there are children, find the chain length of each child
-    List(children, c -> DFS(c)); # DFS first
+  started := Runtime();
+  upper := DegreeOfSkeleton(sk) - 1;
+  # Avoid an expensive holonomy calculation unless explicitly requested.
+  # If already cached on the skeleton, its bound is free to reuse.
+  useHolonomy := HasGroupComponents(sk);
+  if IsBound(options.useHolonomy) then
+    if not IsBool(options.useHolonomy) then
+      Error("useHolonomy must be true or false");
+    fi;
+    useHolonomy := options.useHolonomy;
+  fi;
+  if useHolonomy then
+    upper := Minimum(upper, Length(Filtered(GroupComponents(sk),
+      level -> ForAny(level, g -> not IsTrivial(g)))));
+  fi;
+  if IsBound(options.certifiedUpper) then
+    if not IsInt(options.certifiedUpper)
+       or options.certifiedUpper < 0
+       or options.certifiedUpper > DegreeOfSkeleton(sk)-1 then
+      Error("certifiedUpper must be a proven integer in [0,n-1]");
+    fi;
+    upper := Minimum(upper, options.certifiedUpper);
+  fi;
 
-    # If trivial, no need to check essential dependency
-    if trivial then
+  best := 0;
+  bestPath := [];
+  tested := 0;
+  successful := 0;
+  stopped := false;
+  completed := false;
+  Report(2, Concatenation("Start: degree=", String(DegreeOfSkeleton(sk)),
+    ", certified upper=", String(upper)));
+
+  if upper = 0 then
+    Report(1, "EXACT: certified upper bound is zero");
+    return rec(lower:=0, upper:=0, exact:=true, path:=[],
+      tests:=0, successfulEdges:=0, exhausted:=false,
+      elapsedMS:=Runtime()-started);
+  fi;
+
+  Report(2, "Preparing image orbit and inclusion relations...");
+  orbit := ForwardOrbit(sk);
+  covers := InclusionCoverRelation(sk);
+  closure := TransitiveClosureBinaryRelation(covers);
+  chainSizes := ListWithIdenticalEntries(Length(orbit), -1);
+  maxChild := ListWithIdenticalEntries(Length(orbit), -1);
+  Report(2, Concatenation("Prepared ", String(Length(orbit)),
+       " image sets; beginning dependency tests"));
+
+  PathFrom := function(j)
+    local p, xs, count;
+    p := j;
+    xs := [];
+    count := 0;
+    while p <> -1 do
+      Add(xs, orbit[p]);
+      p := maxChild[p];
+      count := count + 1;
+      if count > Length(orbit) then
+        Error("Internal error: cycle in dependency chain");
+      fi;
+    od;
+    return xs;
+  end;
+
+  PathText := function(xs)
+    local s, x;
+    s := "";
+    for x in xs do
+      if Length(s) > 0 then
+        s := Concatenation(s, " -> ");
+      fi;
+      s := Concatenation(s, TrueValuePositionsBlistString(x));
+    od;
+    return s;
+  end;
+
+  Improve := function(j, newLen)
+    if newLen > best then
+      best := newLen;
+      bestPath := PathFrom(j);
+      if Length(bestPath) <> best then
+        Error("Internal error: witness length inconsistent");
+      fi;
+      Report(1, Concatenation("NEW CERTIFIED LOWER BOUND ",
+        String(best), "/", String(upper), " after ", String(tested),
+        " edge tests (", String(Runtime()-started), " ms)"));
+      Report(1, Concatenation("Witness: ", PathText(bestPath)));
+      if best = upper then
+        stopped := true;
+        Report(1, "EXACT: lower bound meets certified upper; stopping");
+      fi;
+    fi;
+  end;
+
+  DFS := function(j)
+    local X, children, child, desc, Y, d, candidate, k, edgeGroup;
+    if stopped then return 0; fi;
+    if chainSizes[j] <> -1 then return chainSizes[j]; fi;
+    X := orbit[j];
+    if IsTrivial(PermutatorGroup(sk, X)) then
+      chainSizes[j] := 0;
       return 0;
     fi;
 
-    # This gives all the set IDs? lower than and equal to itself
-    descendents := Images(TransitiveClosureBinaryRelation(InclusionCoverRelation(sk)), Index2Set(set_idx));
-    descendents := Filtered(descendents, d -> SizeBlist(d) > 1);     # Remove singleton sets
-    descendents := List(descendents, d -> Set2Index(d));
-
-    # If classes in descendent has essential dependency with the input class ID, 
-    # add 1 to the chain length
-    maxChainTemp := 1;
-    for i in [1..Length(descendents)] do
-      desc_idx := descendents[i];
-
-      # Since all descendent classes have been searched, they all must have chain lengths <> -1.
-      # Ignore descendent classes with trivial permutator groups
-      if chainSizes[desc_idx] = 0 then
-        continue;
+    # Preserve the existing SgpDec ordering: first recurse on covers, then
+    # test proper descendants. The transitive closure is computed only once.
+    children := Images(covers, X);
+    children := Filtered(children, child -> SizeBlist(child) > 1);
+    for child in children do
+      k := Position(orbit, child);
+      if k = fail then
+        Error("Inclusion cover contains a non-orbit image");
       fi;
-
-      # If there is an essential dependency, add 1 to the chain length
-      if not IsTrivial(EssentialDependencyGroup(sk,
-            Index2Set(set_idx),
-            Index2Set(desc_idx))) then
-        chainTemp := chainSizes[desc_idx] + 1;
-        if chainTemp > maxChainTemp then
-          maxChainTemp := chainTemp;
-          maxChild[set_idx] := desc_idx;
-        fi;
-      fi;
+      DFS(k);
+      if stopped then return 0; fi;
     od;
 
-    # Find the max chain length
-    chainSizes[set_idx] := maxChainTemp;
-    return chainSizes[set_idx];
+    chainSizes[j] := 1;
+    Improve(j, 1);
+    if stopped then return 1; fi;
+
+    desc := Images(closure, X);
+    desc := Filtered(desc, Y -> SizeBlist(Y) > 1
+      and SizeBlist(Y) < SizeBlist(X));
+    for Y in desc do
+      d := Position(orbit, Y);
+      if d = fail then
+        Error("Inclusion closure contains a non-orbit image");
+      fi;
+      if chainSizes[d] = -1 then DFS(d); fi;
+      if stopped then return 0; fi;
+      if chainSizes[d] = 0 then continue; fi;
+      # A successful edge to a shorter path cannot improve this vertex.
+      if chainSizes[d] + 1 <= chainSizes[j] then continue; fi;
+
+      edgeGroup := EssentialDependencyGroup(sk, X, Y);
+      tested := tested + 1;
+      if not IsTrivial(edgeGroup) then
+        successful := successful + 1;
+        candidate := chainSizes[d] + 1;
+        if candidate > chainSizes[j] then
+          chainSizes[j] := candidate;
+          maxChild[j] := d;
+          Improve(j, candidate);
+          if stopped then return chainSizes[j]; fi;
+        fi;
+      fi;
+      if heartbeat > 0 and tested mod heartbeat = 0 then
+        Report(2, Concatenation("HEARTBEAT ", String(tested),
+          " completed edge tests; best lower=", String(best),
+          "/", String(upper), "; elapsed=",
+          String(Runtime()-started), " ms"));
+      fi;
+    od;
+    return chainSizes[j];
   end;
 
-  # Start the recursion
-  List([1..Length(o)], i -> DFS(i));
-
-  # Find the maximum chain length
-  finalMax := Maximum(chainSizes);
-  idxFinalMax := Position(chainSizes, finalMax);
-  pos := idxFinalMax;
-
-  # Trace the chain, and print the chain of subsets
-  Print("Maximum Chain Found:");
-  while maxChild[pos] <> -1 do
-    Print(TrueValuePositionsBlistString(Index2Set(pos)), " -> ");
-    pos := maxChild[pos];
+  for i in [1..Length(orbit)] do
+    if stopped then break; fi;
+    DFS(i);
   od;
-  Print(TrueValuePositionsBlistString(Index2Set(pos)), "\n");
+  completed := not stopped;
+  if completed then
+    Report(2, Concatenation("EXHAUSTED SEARCH: maximum verified chain length=",
+      String(best), "; certified upper=", String(upper)));
+  fi;
+  result := rec(lower:=best, upper:=upper, exact:=(best=upper),
+    path:=bestPath, tests:=tested, successfulEdges:=successful,
+    exhausted:=completed, elapsedMS:=Runtime()-started);
+  Report(2, Concatenation("FINISHED: ", String(best), " <= c(S) <= ",
+    String(upper), "; exact=", String(result.exact),
+    "; tests=", String(tested), "; elapsed=",
+    String(result.elapsedMS), " ms"));
+  return result;
+end);
 
-  return Maximum(chainSizes);
+# Backward-compatible one-argument interface. Historical printed final chain
+# and integer return value are retained. Info level 0 remains quiet during
+# the search; level 1/2 progress reporting is opt-in via SetInfoLevel.
+InstallGlobalFunction(MaxChainOfEssentialDependency, function(sk)
+  local result, pathString, x;
+  result := MaxChainOfEssentialDependencyWithProgress(sk, rec());
+  pathString := "";
+  for x in result.path do
+    if Length(pathString) > 0 then
+      pathString := Concatenation(pathString, " -> ");
+    fi;
+    pathString := Concatenation(pathString,
+      TrueValuePositionsBlistString(x));
+  od;
+  Print("Maximum Chain Found:", pathString, "\n");
+  return result.lower;
 end);

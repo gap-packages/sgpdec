@@ -1,0 +1,51 @@
+<Section Label="lowerbound-progress"><Heading>Essential-dependency lower bounds with progress</Heading>
+
+The one-argument function <C>MaxChainOfEssentialDependency(sk)</C>
+returns an integer lower bound and prints a final witness chain, as before.
+Its search now reports intermediate certified bounds through the GAP
+information class <C>InfoEssentialDependency</C>.  Level 0 (default) prints
+no intermediate progress; level 1 reports every increase and a complete
+witness chain; level 2 additionally reports preparation, test-count
+heartbeats, and elapsed times.
+
+<Example><![CDATA[
+gap> LoadPackage("SgpDec");;
+gap> sk := Skeleton(FullTransformationSemigroup(4));;
+gap> SetInfoLevel(InfoEssentialDependency, 1);;
+gap> lower := MaxChainOfEssentialDependency(sk);;
+gap> SetInfoLevel(InfoEssentialDependency, 0);;
+]]></Example>
+
+<P/>
+For programmatic access or an independently established complexity upper
+bound, use <C>MaxChainOfEssentialDependencyWithProgress(sk, options)</C>.
+It returns a record with fields <C>lower</C>, <C>upper</C>, <C>exact</C>,
+<C>path</C>, <C>tests</C>, <C>successfulEdges</C>,
+<C>exhausted</C>, and <C>elapsedMS</C>.  The path consists of finite-set
+blists in SgpDec's usual convention.
+
+
+<Example><![CDATA[
+gap> SetInfoLevel(InfoEssentialDependency, 2);;
+gap> r := MaxChainOfEssentialDependencyWithProgress(sk,
+>      rec(useHolonomy := true, heartbeatPairs := 100,
+>          progressFile := "lowerbound-progress.log"));;
+gap> SetInfoLevel(InfoEssentialDependency, 0);;
+gap> r.lower;
+3
+]]></Example>
+
+The optional field <C>certifiedUpper</C> must be a mathematically justified
+upper bound; it is never inferred from the best lower bound.  By default the
+state-count bound <M>n-1</M> is used.  If holonomy groups have already been
+computed and stored on the skeleton, their bound is used automatically.
+Set <C>useHolonomy := true</C> to compute that bound explicitly, or
+<C>useHolonomy := false</C> to avoid it even when cached.
+
+Progress-file entries are appended and closed after each message, preserving
+completed lower-bound witnesses if a long calculation is interrupted.
+The calculation is <E>not</E> resumable: logging does not serialize the
+search state. A heartbeat is emitted between algebraic edge tests, not
+while one expensive dependency test is executing.
+
+</Section>
