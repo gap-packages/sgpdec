@@ -53,8 +53,55 @@ InstallGlobalFunction(EssentialDependencyGroup, function(sk, x1, x2)
 end);
 
 
+# Derets--Nehaniv critical dependency. Return the lower permutator group
+# when the translator subgroup normally generates it, or the trivial group.
+InstallGlobalFunction(CriticalDependencyGroup, function(sk, x1, x2)
+  local G1, G2, CalX2, CalI2, skJ, JGroup, Y, n;
+
+  if not IsProperFiniteSubset(x1, x2)
+     or IsEmpty(IdempotentsForSubset(sk, x1))
+     or IsEmpty(IdempotentsForSubset(sk, x2)) then
+    return Group(());
+  fi;
+
+  # On an idempotent image, the permutator group is the faithful image
+  # of the maximal subgroup at any idempotent with that image.
+  G1 := PermutatorGroup(sk, x1);
+  G2 := PermutatorGroup(sk, x2);
+  if IsTrivial(G1) or IsTrivial(G2) then
+    return Group(());
+  fi;
+
+  CalX2 := Enumerate(Orb(G1, x2, OnFiniteSet));
+  CalI2 := Concatenation(List(CalX2, Xt -> IdempotentsForSubset(sk, Xt)));
+  # A translator must satisfy X1*f = X*f, not just X*f in the orbit.
+  CalI2 := Filtered(CalI2,
+    f -> OnFiniteSet(x1, f) = OnFiniteSet(BaseSet(sk), f));
+  if IsEmpty(CalI2) then
+    return Group(());
+  fi;
+
+  skJ := Skeleton(Semigroup(CalI2));
+  # GAP can omit trailing points fixed by every translator. Re-encode
+  # x2 in the smaller universe, retaining the original point labels.
+  # The missing points are fixed by all translator words.
+  n := DegreeOfSkeleton(skJ);
+  Y := FiniteSet(Filtered(ListBlist([1..Length(x2)], x2), p -> p <= n), n);
+  if SizeBlist(Y) <= 1 or not Y in ForwardOrbit(skJ) then
+    return Group(());
+  fi;
+  JGroup := PermutatorGroup(skJ, Y);
+
+  # Critical rather than essential dependency: normal generation.
+  if NormalClosure(G2, Intersection(G2, JGroup)) = G2 then
+    return G2;
+  fi;
+  return Group(());
+end);
+
+
 # -----------------------------------------------------------------------------
-# Progress-aware essential-dependency lower bound.
+# Progress-aware essential- and critical-dependency lower bounds.
 #
 # The algebraic decision procedure EssentialDependencyGroup above is UNCHANGED.
 # Each increase in the currently proved chain length is a valid lower bound,
@@ -74,7 +121,7 @@ InstallGlobalFunction(MaxChainOfEssentialDependencyWithProgress, function(arg)
         best, bestPath, tested, successful, stopped, completed,
         orbit, covers, closure, chainSizes, maxChild,
         Report, PathFrom, PathText, Improve, DFS, i, result, out,
-        useHolonomy;
+        useHolonomy, edgeTest, dependencyName;
 
   if Length(arg) < 1 or Length(arg) > 2 then
     Error("Usage: MaxChainOfEssentialDependencyWithProgress(sk[, rec(...)])");
@@ -86,6 +133,17 @@ InstallGlobalFunction(MaxChainOfEssentialDependencyWithProgress, function(arg)
   fi;
   if not IsRecord(options) then
     Error("Second argument must be an options record");
+  fi;
+  edgeTest := EssentialDependencyGroup;
+  dependencyName := "essential";
+  if IsBound(options.criticalDependencies) then
+    if not IsBool(options.criticalDependencies) then
+      Error("criticalDependencies must be true or false");
+    fi;
+    if options.criticalDependencies then
+      edgeTest := CriticalDependencyGroup;
+      dependencyName := "critical";
+    fi;
   fi;
   heartbeat := 100;
   if IsBound(options.heartbeatPairs) then
@@ -106,7 +164,7 @@ InstallGlobalFunction(MaxChainOfEssentialDependencyWithProgress, function(arg)
       Error("Cannot open progressFile for writing");
     fi;
     SetPrintFormattingStatus(out, false);
-    PrintTo(out, "# SgpDec essential-dependency lower-bound progress\n");
+    PrintTo(out, "# SgpDec ", dependencyName, "-dependency lower-bound progress\n");
     CloseStream(out);
   fi;
 
@@ -164,6 +222,9 @@ InstallGlobalFunction(MaxChainOfEssentialDependencyWithProgress, function(arg)
       elapsedMS:=Runtime()-started);
   fi;
 
+  if dependencyName = "critical" then
+    Report(2, "Using critical dependencies (normal closure)");
+  fi;
   Report(2, "Preparing image orbit and inclusion relations...");
   orbit := ForwardOrbit(sk);
   covers := InclusionCoverRelation(sk);
@@ -260,7 +321,7 @@ InstallGlobalFunction(MaxChainOfEssentialDependencyWithProgress, function(arg)
       # A successful edge to a shorter path cannot improve this vertex.
       if chainSizes[d] + 1 <= chainSizes[j] then continue; fi;
 
-      edgeGroup := EssentialDependencyGroup(sk, X, Y);
+      edgeGroup := edgeTest(sk, X, Y);
       tested := tested + 1;
       if not IsTrivial(edgeGroup) then
         successful := successful + 1;
@@ -307,6 +368,39 @@ end);
 InstallGlobalFunction(MaxChainOfEssentialDependency, function(sk)
   local result, pathString, x;
   result := MaxChainOfEssentialDependencyWithProgress(sk, rec());
+  pathString := "";
+  for x in result.path do
+    if Length(pathString) > 0 then
+      pathString := Concatenation(pathString, " -> ");
+    fi;
+    pathString := Concatenation(pathString,
+      TrueValuePositionsBlistString(x));
+  od;
+  Print("Maximum Chain Found:", pathString, "\n");
+  return result.lower;
+end);
+
+# Critical-dependency interface with the same progress options and record.
+InstallGlobalFunction(MaxChainCriticalDependenciesWithProgress, function(arg)
+  local options;
+  if Length(arg) < 1 or Length(arg) > 2 then
+    Error("Usage: MaxChainCriticalDependenciesWithProgress(sk[, rec(...)])");
+  fi;
+  options := rec();
+  if Length(arg) = 2 then
+    if not IsRecord(arg[2]) then
+      Error("Second argument must be an options record");
+    fi;
+    options := ShallowCopy(arg[2]);
+  fi;
+  options.criticalDependencies := true;
+  return MaxChainOfEssentialDependencyWithProgress(arg[1], options);
+end);
+
+# Same integer return convention as MaxChainOfEssentialDependency.
+InstallGlobalFunction(MaxChainCriticalDependencies, function(sk)
+  local result, pathString, x;
+  result := MaxChainCriticalDependenciesWithProgress(sk);
   pathString := "";
   for x in result.path do
     if Length(pathString) > 0 then

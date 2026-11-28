@@ -17,3 +17,8 @@ DeclareGlobalFunction("MaxChainOfEssentialDependency");
 # level 2: preparation, test-count heartbeats, and timings as well.
 DeclareInfoClass("InfoEssentialDependency");
 DeclareGlobalFunction("MaxChainOfEssentialDependencyWithProgress");
+
+# Derets--Nehaniv critical dependency and chain search.
+DeclareGlobalFunction("CriticalDependencyGroup");
+DeclareGlobalFunction("MaxChainCriticalDependencies");
+DeclareGlobalFunction("MaxChainCriticalDependenciesWithProgress");
