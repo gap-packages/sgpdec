@@ -106,8 +106,12 @@ GDCheck(GreatestCriticalLowerGroup(GDM,GDP)=GDP,"iterated closure must be C2");
 for GDP in GDAllSubgroups(GDM) do
   GDQ := GreatestCriticalLowerGroup(GDM,GDP);
   GDCheck(NormalClosure(GDQ,Intersection(GDP,GDQ))=GDQ,"Q not admissible");
-  GDCheck(ForAll(GDAllSubgroups(GDM),H->
-    NormalClosure(H,Intersection(GDP,H))<>H or IsSubgroup(GDQ,H)),"Q not greatest");
+ for GDH in GDAllSubgroups(GDM) do
+  GDCheck(
+    NormalClosure(GDH,Intersection(GDP,GDH))<>GDH
+    or IsSubgroup(GDQ,GDH),
+    "Q not greatest");
+  od;
 od;
 GDCheck(GreatestCriticalLowerGroup(AlternatingGroup(5),Group((1,2,3)))=AlternatingGroup(5),"simple group shortcut");
 
