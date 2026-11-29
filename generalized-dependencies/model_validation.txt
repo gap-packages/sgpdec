@@ -1,0 +1,7 @@
+S4: all 30 translator subgroups checked against all candidate subgroups
+{"case": "T3", "size": 27, "essential": 2, "restricted_essential": 2, "critical": 2, "restricted_critical": 2}
+{"case": "26", "size": 26, "essential": 2, "restricted_essential": 1, "critical": 2, "restricted_critical": 2}
+{"case": "T3xC2", "size": 54, "essential": 2, "restricted_essential": 1, "critical": 2, "restricted_critical": 1}
+{"case": "T3xT3", "size": 729, "essential": 2, "restricted_essential": 2, "critical": 2, "restricted_critical": 2}
+{"case": "B4", "size": 238, "essential": 2, "restricted_essential": 2, "critical": 3, "restricted_critical": 3}
+PASS: 40 semigroups; 500 labelled-graph/translator-semigroup equality checks; exhaustive subgroup chains, dominance/orbit pruning and optimistic upper bounds agree.

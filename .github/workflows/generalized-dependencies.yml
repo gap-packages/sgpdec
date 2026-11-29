@@ -1,0 +1,47 @@
+name: Generalized dependency chains
+on:
+  push:
+    branches: [feature/generalized-dependency-chains]
+  pull_request:
+    branches: [feature/generalized-dependency-chains]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        gap-branch: [stable-4.14, master]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: gap-actions/setup-gap@v2
+        with:
+          GAP_PKGS_TO_BUILD: "datastructures digraphs json io profiling orb semigroups"
+          GAPBRANCH: ${{ matrix.gap-branch }}
+      - uses: gap-actions/build-pkg@v1
+      - name: Existing SgpDec regressions
+        uses: gap-actions/run-pkg-tests@v3
+      - name: Independent finite-model checks
+        run: python3 generalized-dependencies/tests/verify_model.py
+      - name: Native generalized regression suite
+        run: bash generalized-dependencies/run_tests.sh "$GITHUB_WORKSPACE"
+      - name: Compare with the pinned advanced implementation
+        if: matrix.gap-branch == 'stable-4.14'
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/sgpdec-advanced" 748e3e9179493671a5327e3c8180c578fc819c32
+          timeout 20m bash generalized-dependencies/compare.sh "$RUNNER_TEMP/sgpdec-advanced" "$GITHUB_WORKSPACE"
+      - name: Preserve test logs and comparison data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generalized-dependencies-${{ matrix.gap-branch }}
+          path: |
+            generalized-dependencies/native_test.log
+            generalized-dependencies/native_test_runner.g
+            generalized-dependencies/comparison/
+          if-no-files-found: warn
