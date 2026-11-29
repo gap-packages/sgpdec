@@ -488,7 +488,8 @@ InstallGlobalFunction(DependencySearchContext, function(arg)
   od;
   C.FullGroup := function(i)
     if not IsBound(C.groups[i]) then
-      C.groups[i] := PermutatorGroup(sk,C.images[i]);
+      C.groups[i] := SchutzenbergerGroup(
+      GreensHClassOfElement(S,C.idems[i][1]));
     fi;
     return C.groups[i];
   end;
