@@ -506,6 +506,162 @@ BindGlobal("SGPDEC_GD_RegularKernelInventory", function(C,S)
   C.stats.representativeMS := Runtime()-t;
 end);
 
+# Exact regular-class discovery for arbitrary finite transformation semigroups.
+# If a Schreier representative r with image A has a transversal B in the
+# image SCC, then r*u (A*u=B) has a power which is an idempotent with
+# image B and kernel ker(r). Otherwise search pairs (X*w,A*w) for equality.
+# This never assumes regularity of the entire semigroup.
+BindGlobal("SGPDEC_GD_PairedImageSeed", function(lo,root,lookup,graph,stats)
+  local nodes,seen,parents,letters,head,p,j,a,b,key,k,word,m;
+  nodes := [[1,root]]; seen := HashMap(); seen[nodes[1]] := 1;
+  parents := [0]; letters := [0]; head := 1; m := lookup[root];
+  while head<=Length(nodes) do
+    p := nodes[head]; stats.pairedStates := stats.pairedStates+1;
+    for j in [1..Length(lo!.gens)] do
+      if not IsBound(graph[p[2]][j]) then continue; fi;
+      b := graph[p[2]][j];
+      if lookup[b]<>m then continue; fi;
+      if not IsBound(graph[p[1]][j]) then Error("incomplete image orbit graph"); fi;
+      a := graph[p[1]][j]; key := [a,b];
+      if a=b then
+        word := [j]; k := head;
+        while parents[k]<>0 do Add(word,letters[k]); k := parents[k]; od;
+        return EvaluateWord(lo,Reversed(word));
+      fi;
+      if not IsBound(seen[key]) then
+        Add(nodes,key); seen[key] := Length(nodes);
+        Add(parents,head); Add(letters,j);
+      fi;
+    od;
+    head := head+1;
+  od;
+  return fail;
+end);
+
+BindGlobal("SGPDEC_GD_OrbitClassInventory", function(C,S)
+  local lo,ro,ls,rl,graph,creator,rf,t,m,root,rep,ker,b,pos,j,k,last,
+        i,e,U,a,seed,compatible;
+  t := Runtime(); lo := Enumerate(LambdaOrb(S),infinity);
+  C.stats.lambdaOrbitMS := Runtime()-t; C.stats.lambdaOrbitSize := Length(lo)-1;
+  Info(InfoEssentialDependency,2,"Lambda orbit: ",Length(lo)-1," actual images; ",C.stats.lambdaOrbitMS," ms");
+  ls := OrbSCC(lo); C.lambdaOrbit := lo; C.lambdaLookup := OrbSCCLookup(lo);
+  graph := OrbitGraph(lo); creator := IdempotentCreator(S); rf := RhoFunc(S);
+  # Rho orbit is deliberately not obtained through SemigroupData(S).
+  t := Runtime(); ro := Enumerate(RhoOrb(S),infinity);
+  C.stats.rhoOrbitMS := Runtime()-t; C.stats.rhoOrbitSize := Length(ro)-1;
+  Info(InfoEssentialDependency,2,"Rho orbit: ",Length(ro)-1," actual kernels; ",C.stats.rhoOrbitMS," ms");
+  C.kernelOrbit := ro; C.kernelSCCs := OrbSCC(ro); rl := OrbSCCLookup(ro);
+  C.imageKernelSCC := []; C.lambdaPositions := [];
+  # Rank is constant within a kernel SCC. A small transversal test uses
+  # only the entries at image points, not a scratch array of ambient degree.
+  compatible := function(A,K) return Length(Set(List(A,x->K[x])))=Length(A); end;
+  t := Runtime();
+  for m in [1..Length(ls)] do
+    root := ls[m][1];
+    # Semigroups' artificial seed is not an actual transformation image.
+    if root=1 or Length(lo[root])<=1 then continue; fi;
+    rep := EvaluateWord(lo,TraceSchreierTreeForward(lo,root)); ker := rf(rep);
+    seed := fail;
+    for b in ls[m] do
+      C.stats.classSeedTests := C.stats.classSeedTests+1;
+      if compatible(lo[b],ker) then seed := rep; break; fi;
+    od;
+    if seed=fail then
+      C.stats.pairedSearches := C.stats.pairedSearches+1;
+      seed := SGPDEC_GD_PairedImageSeed(lo,root,C.lambdaLookup,graph,C.stats);
+      if seed=fail then
+        C.stats.nonregularImageSCCs := C.stats.nonregularImageSCCs+1;
+        continue;
+      fi;
+      ker := rf(seed);
+    fi;
+    pos := Position(ro,ker);
+    if pos=fail then Error("certified regular kernel missing from RhoOrb"); fi;
+    j := rl[pos];
+    C.stats.regularImageSCCs := C.stats.regularImageSCCs+1;
+    last := pos;
+    for i in ls[m] do
+      e := fail;
+      C.stats.inventoryPairTests := C.stats.inventoryPairTests+1;
+      if compatible(lo[i],ro[last]) then e := creator(lo[i],ro[last]);
+      else
+        for k in C.kernelSCCs[j] do
+          C.stats.inventoryPairTests := C.stats.inventoryPairTests+1;
+          if compatible(lo[i],ro[k]) then last := k; e := creator(lo[i],ro[k]); break; fi;
+        od;
+      fi;
+      if e=fail then Error("certified regular image has no compatible kernel"); fi;
+      U := OnFiniteSet(BaseSet(C.sk),e);
+      if ListBlist([1..C.n],U)<>lo[i] or e^2<>e then Error("invalid orbit-class representative"); fi;
+      if IsBound(C.index[U]) then Error("duplicate orbit-class image"); fi;
+      a := Length(C.images)+1; C.index[U] := a;
+      Add(C.images,U); Add(C.idems,[e]); Add(C.maps,[]); Add(C.points,lo[i]);
+      Add(C.imageKernelSCC,j); Add(C.lambdaPositions,i);
+      C.stats.representativeIdempotents := C.stats.representativeIdempotents+1;
+      if C.stats.representativeIdempotents mod 1000=0 then
+        Info(InfoEssentialDependency,2,"Orbit-class representatives: ",C.stats.representativeIdempotents,"; ",Runtime()-t," ms");
+      fi;
+    od;
+  od;
+  C.stats.representativeMS := Runtime()-t;
+  Info(InfoEssentialDependency,2,"Regular image SCCs: ",C.stats.regularImageSCCs,
+    "; excluded nonregular image SCCs: ",C.stats.nonregularImageSCCs,
+    "; paired searches: ",C.stats.pairedSearches,"; paired states: ",C.stats.pairedStates);
+end);
+
+# Compute the loop group once per SCC, in compact image coordinates.
+# Paths are bijections from the root's sorted image to the target image.
+# No LambdaOrbMults, RhoOrbMults or SemigroupData required.
+BindGlobal("SGPDEC_GD_LambdaGroup", function(C,S,i)
+  local lo,lookup,graph,v,m,root,q,head,a,j,b,p,h,H,g,arr,pts,k,gens,gen;
+  if not IsBound(C.lambdaOrbit) then
+    lo := Enumerate(LambdaOrb(S),infinity);
+    C.lambdaOrbit := lo; C.lambdaLookup := OrbSCCLookup(lo);
+  fi;
+  lo := C.lambdaOrbit; lookup := C.lambdaLookup;
+  if not IsBound(C.lambdaPositions) then C.lambdaPositions := []; fi;
+  if not IsBound(C.lambdaPositions[i]) then
+    C.lambdaPositions[i] := Position(lo,C.points[i]);
+  fi;
+  v := C.lambdaPositions[i];
+  if v=fail or v=1 then Error("idempotent image missing from LambdaOrb"); fi;
+  m := lookup[v];
+  if not IsBound(C.lambdaGroups[m]) then
+    root := OrbSCC(lo)[m][1]; graph := OrbitGraph(lo);
+    C.lambdaPaths[root] := (); q := [root]; head := 1; H := Group(());
+    while head<=Length(q) do
+      a := q[head]; head := head+1;
+      for j in [1..Length(lo!.gens)] do
+        if not IsBound(graph[a][j]) then continue; fi;
+        b := graph[a][j]; if lookup[b]<>m then continue; fi;
+        gen := lo!.gens[j];
+        p := PermList(List(lo[a],x->PositionSorted(lo[b],x^gen)));
+        if p=fail then Error("nonbijective internal image edge"); fi;
+        h := C.lambdaPaths[a]*p;
+        if not IsBound(C.lambdaPaths[b]) then
+          C.lambdaPaths[b] := h; Add(q,b);
+        else
+          g := h*C.lambdaPaths[b]^-1;
+          if not g in H then H := ClosureGroup(H,g); fi;
+        fi;
+        C.stats.lambdaGroupEdges := C.stats.lambdaGroupEdges+1;
+      od;
+    od;
+    if Length(q)<>Length(OrbSCC(lo)[m]) then Error("incomplete SCC paths"); fi;
+    C.lambdaGroups[m] := H;
+    C.stats.lambdaGroupSCCs := C.stats.lambdaGroupSCCs+1;
+  fi;
+  H := C.lambdaGroups[m];
+  if IsTrivial(H) then return H; fi;
+  H := H^C.lambdaPaths[v]; pts := C.points[i]; gens := [()];
+  for g in GeneratorsOfGroup(H) do
+    arr := [1..Maximum(pts)];
+    for k in [1..Length(pts)] do arr[pts[k]] := pts[k^g]; od;
+    Add(gens,PermList(arr));
+  od;
+  return Group(gens);
+end);
+
 # Online labelled spanning forest. Coordinates are positions in the sorted
 # image, not ambient points. weight[i] maps vertex i to its parent. The
 # loop group of each component acts on the coordinates of its root.
@@ -619,7 +775,7 @@ BindGlobal("SGPDEC_GD_KernelGroup", function(C,u,v,orbit,M)
     return false;
   end;
   done := false;
-  if C.inventoryBackend="regular-kernel" then
+  if C.inventoryBackend in ["regular-kernel","orbit-classes"] then
     ks := C.kernelSCCs[C.imageKernelSCC[v]];
     # The upper-group orbit consists of L-classes in the same regular D-class.
     Assert(1,ForAll(orbit,b->C.imageKernelSCC[C.index[b]]=C.imageKernelSCC[v]));
@@ -654,7 +810,7 @@ end);
 # A reusable context: explicit reference inventory or implicit regular
 # image/kernel inventory. Full permutator groups are computed lazily.
 InstallGlobalFunction(DependencySearchContext, function(arg)
-  local sk, opts, C, e, U, i, S, backend, t;
+  local sk, opts, C, e, U, i, S, backend, t, inventory, groupBackend;
   if Length(arg)<1 or Length(arg)>2 then
     Error("Usage: DependencySearchContext(sk[,options])");
   fi;
@@ -665,7 +821,7 @@ InstallGlobalFunction(DependencySearchContext, function(arg)
   if not backend in ["graph","skeleton","kernel"] then Error("unknown translatorBackend"); fi;
   C := rec(sk:=sk, n:=DegreeOfSkeleton(sk), images:=[], idems:=[],
     index:=HashMap(), groups:=[], points:=[], pointOrbits:=[], maps:=[],
-    simple:=[], prime:=[], backend:=backend,
+    simple:=[], prime:=[], backend:=backend, lambdaGroups:=[], lambdaPaths:=[],
     stats:=rec(tests:=0, successfulEdges:=0, translatorComputations:=0,
       orbitCacheHits:=0, groupCacheHits:=0, normalClosures:=0,
       graphEdges:=0, graphVertices:=0, pointOrbitRejects:=0,
@@ -676,15 +832,25 @@ InstallGlobalFunction(DependencySearchContext, function(arg)
       representativeMS:=0, inventoryMS:=0, groupPreparationMS:=0,
       kernelCandidates:=0, kernelNoTransversal:=0, kernelRestrictions:=0,
       kernelDuplicates:=0, starEdges:=0, kernelFullStops:=0,
-      subsetChildren:=0, scanChildren:=0));
+      subsetChildren:=0, scanChildren:=0,
+      regularImageSCCs:=0, nonregularImageSCCs:=0, classSeedTests:=0,
+      pairedSearches:=0, pairedStates:=0, lambdaGroupSCCs:=0, lambdaGroupEdges:=0));
   S := TransSgp(sk); t := Runtime();
   C.inventoryBackend := "explicit";
+  inventory := SGPDEC_GD_Opt(opts,"inventoryBackend","legacy");
+  groupBackend := SGPDEC_GD_Opt(opts,"groupBackend","auto");
+  if not inventory in ["legacy","explicit","orbit-classes"] then Error("unknown inventoryBackend"); fi;
+  if not groupBackend in ["auto","schutz","lambda"] then Error("unknown groupBackend"); fi;
+  if inventory="orbit-classes" and backend<>"kernel" then Error("orbit-classes requires kernel translators"); fi;
   if backend="kernel" then
     if C.n<>DegreeOfTransformationSemigroup(S) then
       Error("kernel backend requires the full transformation degree");
     fi;
     C.rhofunc := RhoFunc(S);
-    if IsRegularSemigroup(S) then
+    if inventory="orbit-classes" then
+      C.inventoryBackend := "orbit-classes";
+      SGPDEC_GD_OrbitClassInventory(C,S);
+    elif inventory="legacy" and IsRegularSemigroup(S) then
       C.inventoryBackend := "regular-kernel";
       SGPDEC_GD_RegularKernelInventory(C,S);
     fi;
@@ -705,10 +871,15 @@ InstallGlobalFunction(DependencySearchContext, function(arg)
     C.stats.representativeIdempotents := Length(C.images);
   fi;
   C.stats.inventoryMS := Runtime()-t;
+  if groupBackend="auto" then
+    if C.inventoryBackend="orbit-classes" then groupBackend := "lambda";
+    else groupBackend := "schutz"; fi;
+  fi;
+  C.groupBackend := groupBackend;
   C.FullGroup := function(i)
     if not IsBound(C.groups[i]) then
-      C.groups[i] := SchutzenbergerGroup(
-      GreensHClassOfElement(S,C.idems[i][1]));
+      if C.groupBackend="lambda" then C.groups[i] := SGPDEC_GD_LambdaGroup(C,S,i);
+      else C.groups[i] := SchutzenbergerGroup(GreensHClassOfElement(S,C.idems[i][1])); fi;
     fi;
     return C.groups[i];
   end;
@@ -967,7 +1138,7 @@ BindGlobal("SGPDEC_GD_Search", function(sk,opts,critical)
   candidates := Filtered([1..Length(C.images)],i->not IsTrivial(C.FullGroup(i)));
   st.groupPreparationMS := Runtime()-prepStart;
   Report(2,Concatenation("Inventory backend=",C.inventoryBackend,
-    "; translator backend=",C.backend,"; inventory ms=",String(st.inventoryMS),
+    "; translator backend=",C.backend,"; group backend=",C.groupBackend,"; inventory ms=",String(st.inventoryMS),
     "; full groups ms=",String(st.groupPreparationMS)));
   ranks := Set(List(candidates,i->SizeBlist(C.images[i])));
   # The nonaperiodic regular J-depth upper bound for complexity is at
@@ -1332,7 +1503,7 @@ BindGlobal("SGPDEC_GD_Search", function(sk,opts,critical)
     elapsedMS:=Runtime()-start,restrictedLower:=restrictedBest,
     restrictedFinished:=restrictedFinished,restrictedAttempted:=restrictedAttempted,
     allFullShortcut:=allFull,optimisticGraphBuilt:=graphBuilt,scope:=modeName,
-    inventoryBackend:=C.inventoryBackend,translatorBackend:=C.backend,
+    inventoryBackend:=C.inventoryBackend,translatorBackend:=C.backend,groupBackend:=C.groupBackend,
     stats:=ShallowCopy(st));
   Report(2,Concatenation("FINISHED: ",String(best)," <= c(S) <= ",String(upper),
     "; chain upper=",String(ceiling),"; chain exact=",String(result.chainExact),
