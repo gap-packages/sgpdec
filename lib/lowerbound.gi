@@ -424,6 +424,7 @@ BindGlobal("SGPDEC_GD_PartialOrbitSize", function(orbits, V)
   local count, O, n;
   count := 0;
   for O in orbits do
+    if Length(O)=1 then continue; fi;
     n := Number(O, p -> V[p]);
     if n < Length(O) then count := count + n; fi;
   od;
@@ -453,10 +454,207 @@ InstallGlobalFunction(GreatestCriticalLowerGroup, function(M,P)
   return SGPDEC_GD_NormalClosure(M,P,fail);
 end);
 
-# A reusable context: enumerate idempotents once, index by image, and compute
-# full permutator groups lazily. HashMap is already used by SgpDec skeletons.
+# Implicit regular image inventory (Semigroups 5.3.7 acting methods).
+# In a regular transformation semigroup the kernel SCC of any element
+# is its regular D-class's kernel set. A compatible image/kernel pair
+# in that D-class determines an idempotent of S. Do not materialize the
+# other compatible pairs. Never use this routine on a nonregular S.
+BindGlobal("SGPDEC_GD_RegularKernelInventory", function(C,S)
+  local lo,ro,scc,lookup,tester,creator,rhofunc,i,j,k,rep,pos,e,U,a,t;
+  t := Runtime();
+  lo := Enumerate(LambdaOrb(S),infinity);
+  C.stats.lambdaOrbitMS := Runtime()-t;
+  Info(InfoEssentialDependency,2,"Lambda orbit: ",Length(lo)-1," actual images; ",C.stats.lambdaOrbitMS," ms");
+  t := Runtime();
+  ro := Enumerate(RhoOrb(S),infinity);
+  C.stats.rhoOrbitMS := Runtime()-t;
+  Info(InfoEssentialDependency,2,"Rho orbit: ",Length(ro)-1," actual kernels; ",C.stats.rhoOrbitMS," ms");
+  C.stats.lambdaOrbitSize := Length(lo)-1;
+  C.stats.rhoOrbitSize := Length(ro)-1;
+  C.kernelOrbit := ro; C.kernelSCCs := OrbSCC(ro);
+  scc := C.kernelSCCs; lookup := OrbSCCLookup(ro);
+  tester := IdempotentTester(S); creator := IdempotentCreator(S);
+  rhofunc := RhoFunc(S); C.imageKernelSCC := [];
+  t := Runtime();
+  for i in [2..Length(lo)] do
+    if Length(lo[i])<=1 then continue; fi;
+    rep := EvaluateWord(lo,TraceSchreierTreeForward(lo,i));
+    pos := Position(ro,rhofunc(rep));
+    if pos=fail then Error("representative kernel missing from RhoOrb"); fi;
+    j := lookup[pos]; e := fail;
+    for k in scc[j] do
+      C.stats.inventoryPairTests := C.stats.inventoryPairTests+1;
+      if tester(lo[i],ro[k]) then
+        e := creator(lo[i],ro[k]); break;
+      fi;
+    od;
+    if e=fail then Error("regular image has no compatible kernel"); fi;
+    U := OnFiniteSet(BaseSet(C.sk),e);
+    if ListBlist([1..C.n],U)<>lo[i] or e^2<>e then
+      Error("invalid regular-image representative");
+    fi;
+    if IsBound(C.index[U]) then Error("duplicate LambdaOrb image"); fi;
+    a := Length(C.images)+1; C.index[U] := a;
+    Add(C.images,U); Add(C.idems,[e]); Add(C.maps,[]);
+    Add(C.points,lo[i]); Add(C.imageKernelSCC,j);
+    C.stats.representativeIdempotents := C.stats.representativeIdempotents+1;
+    if C.stats.representativeIdempotents mod 1000=0 then
+      Info(InfoEssentialDependency,2,"Representative idempotents: ",
+        C.stats.representativeIdempotents,"; ",Runtime()-t," ms");
+    fi;
+  od;
+  C.stats.representativeMS := Runtime()-t;
+end);
+
+# Online labelled spanning forest. Coordinates are positions in the sorted
+# image, not ambient points. weight[i] maps vertex i to its parent. The
+# loop group of each component acts on the coordinates of its root.
+# For an edge i --p--> j, q=weightPath(i)^-1*p*weightPath(j) is the
+# root-to-root bijection. A cycle adds q; a merge transports the entire
+# losing root's loop group by conjugation. Union by size bounds depth.
+BindGlobal("SGPDEC_GD_LabelledForest", function(n)
+  local F,parents,weights,sizes,loops,Find,Join;
+  parents := [1..n]; weights := List([1..n],i->());
+  sizes := List([1..n],i->1); loops := List([1..n],i->Group(()));
+  Find := function(i)
+    local p;
+    p := ();
+    while parents[i]<>i do
+      p := p*weights[i]; i := parents[i];
+    od;
+    return rec(root:=i,p:=p);
+  end;
+  Join := function(i,j,p)
+    local a,b,q,tmp,g;
+    a := Find(i); b := Find(j); q := a.p^-1*p*b.p;
+    if a.root=b.root then
+      if not q in loops[a.root] then
+        loops[a.root] := ClosureGroup(loops[a.root],q);
+      fi;
+      return;
+    fi;
+    if sizes[a.root]>sizes[b.root] then
+      tmp := a; a := b; b := tmp; q := q^-1;
+    fi;
+    parents[a.root] := b.root; weights[a.root] := q;
+    sizes[b.root] := sizes[b.root]+sizes[a.root];
+    for g in GeneratorsOfGroup(loops[a.root]) do
+      if not g^q in loops[b.root] then
+        loops[b.root] := ClosureGroup(loops[b.root],g^q);
+      fi;
+    od;
+    Unbind(loops[a.root]);
+  end;
+  F := rec(Join:=Join,
+    GroupAt:=function(i)
+      local a;
+      a := Find(i); return loops[a.root]^(a.p^-1);
+    end,
+    OrderAt:=function(i) return Size(loops[Find(i).root]); end);
+  return F;
+end);
+
+# Canonical partition signature on W, independent of block numbering.
+BindGlobal("SGPDEC_GD_KernelSignature", function(ker,W)
+  local labels,sig,next,x,b;
+  labels := []; sig := []; next := 0;
+  for x in W do
+    b := ker[x];
+    if not IsBound(labels[b]) then next := next+1; labels[b] := next; fi;
+    Add(sig,labels[b]);
+  od;
+  return sig;
+end);
+
+# Exact implicit translator group. Enumerate each admissible kernel only
+# once, discard those with no transversal, deduplicate on W, and stream a
+# bidirectional labelled star into the spanning forest. Neither the stars
+# nor the full transformations need to be stored. For nonregular S the
+# explicit inventory provides all actual kernels of the orbit images;
+# orbit saturation then gives the same star construction.
+BindGlobal("SGPDEC_GD_KernelGroup", function(C,u,v,orbit,M)
+  local A,W,r,base,forest,seen,consume,ker,ks,j,b,e,pts,P,g,arr,i,gens,done;
+  A := List(orbit,b->C.points[C.index[b]]); W := Union(A);
+  r := Length(C.points[v]); base := Position(orbit,C.images[v]);
+  if base=fail then Error("base missing from translator orbit"); fi;
+  forest := SGPDEC_GD_LabelledForest(Length(A)); seen := HashMap();
+  C.stats.graphVertices := C.stats.graphVertices+Length(A);
+  consume := function(ker)
+    local idx,blocks,center,centerBlocks,sig,p;
+    C.stats.kernelCandidates := C.stats.kernelCandidates+1;
+    center := fail;
+    # The kernels from this D-class all have rank r. An injective
+    # restriction to an r-set is therefore exactly a transversal.
+    for idx in [1..Length(A)] do
+      blocks := List(A[idx],x->ker[x]);
+      if Length(Set(blocks))=r then
+        center := idx; centerBlocks := blocks; break;
+      fi;
+    od;
+    if center=fail then
+      C.stats.kernelNoTransversal := C.stats.kernelNoTransversal+1;
+      return false;
+    fi;
+    sig := SGPDEC_GD_KernelSignature(ker,W);
+    if IsBound(seen[sig]) then
+      C.stats.kernelDuplicates := C.stats.kernelDuplicates+1;
+      return false;
+    fi;
+    seen[sig] := true;
+    C.stats.kernelRestrictions := C.stats.kernelRestrictions+1;
+    # The first compatible vertex is the star centre. All later compatible
+    # vertices have genuine idempotents of this kernel, by orbit saturation.
+    for idx in [center+1..Length(A)] do
+      blocks := List(A[idx],x->ker[x]);
+      if Length(Set(blocks))<>r then continue; fi;
+      p := PermList(List(centerBlocks,x->Position(blocks,x)));
+      forest.Join(center,idx,p);
+      C.stats.starEdges := C.stats.starEdges+2;
+      C.stats.graphEdges := C.stats.graphEdges+2;
+      if forest.OrderAt(base)=Size(M) then
+        C.stats.kernelFullStops := C.stats.kernelFullStops+1;
+        return true;
+      fi;
+    od;
+    return false;
+  end;
+  done := false;
+  if C.inventoryBackend="regular-kernel" then
+    ks := C.kernelSCCs[C.imageKernelSCC[v]];
+    # The upper-group orbit consists of L-classes in the same regular D-class.
+    Assert(1,ForAll(orbit,b->C.imageKernelSCC[C.index[b]]=C.imageKernelSCC[v]));
+    for j in ks do
+      if consume(C.kernelOrbit[j]) then done := true; break; fi;
+    od;
+  else
+    # Safe general fallback: explicit idempotents, but implicit edge labels.
+    # A kernel need not be compatible with the BASE image, hence use all
+    # orbit images, not just the idempotents for v.
+    for b in orbit do
+      for e in C.idems[C.index[b]] do
+        ker := C.rhofunc(e);
+        if consume(ker) then done := true; break; fi;
+      od;
+      if done then break; fi;
+    od;
+  fi;
+  pts := C.points[v]; P := forest.GroupAt(base); gens := [()];
+  for g in GeneratorsOfGroup(P) do
+    arr := [1..C.n];
+    for i in [1..r] do arr[pts[i]] := pts[i^g]; od;
+    Add(gens,PermList(arr));
+  od;
+  P := Group(gens);
+  if not IsSubgroup(M,P) or (done and P<>M) then
+    Error("invalid kernel translator group");
+  fi;
+  return P;
+end);
+
+# A reusable context: explicit reference inventory or implicit regular
+# image/kernel inventory. Full permutator groups are computed lazily.
 InstallGlobalFunction(DependencySearchContext, function(arg)
-  local sk, opts, C, e, U, i, S, backend;
+  local sk, opts, C, e, U, i, S, backend, t;
   if Length(arg)<1 or Length(arg)>2 then
     Error("Usage: DependencySearchContext(sk[,options])");
   fi;
@@ -464,7 +662,7 @@ InstallGlobalFunction(DependencySearchContext, function(arg)
   if Length(arg)=2 then opts := arg[2]; fi;
   if not IsRecord(opts) then Error("options must be a record"); fi;
   backend := SGPDEC_GD_Opt(opts,"translatorBackend","graph");
-  if not backend in ["graph","skeleton"] then Error("unknown translatorBackend"); fi;
+  if not backend in ["graph","skeleton","kernel"] then Error("unknown translatorBackend"); fi;
   C := rec(sk:=sk, n:=DegreeOfSkeleton(sk), images:=[], idems:=[],
     index:=HashMap(), groups:=[], points:=[], pointOrbits:=[], maps:=[],
     simple:=[], prime:=[], backend:=backend,
@@ -472,20 +670,41 @@ InstallGlobalFunction(DependencySearchContext, function(arg)
       orbitCacheHits:=0, groupCacheHits:=0, normalClosures:=0,
       graphEdges:=0, graphVertices:=0, pointOrbitRejects:=0,
       symmetrySkips:=0, states:=0, dominated:=0, boundPrunes:=0,
-      restrictedTests:=0, optimisticTests:=0, generalizedTests:=0));
-  S := TransSgp(sk);
-  for e in Idempotents(S) do
-    U := OnFiniteSet(BaseSet(sk),e);
-    # No nontrivial permutation group on a singleton.
-    if SizeBlist(U)>1 then
-      if not IsBound(C.index[U]) then
-        Add(C.images,U); i := Length(C.images); C.index[U] := i;
-        Add(C.idems,[]); Add(C.maps,[]);
-        Add(C.points,ListBlist([1..C.n],U));
-      else i := C.index[U]; fi;
-      Add(C.idems[i],e);
+      restrictedTests:=0, optimisticTests:=0, generalizedTests:=0,
+      representativeIdempotents:=0, inventoryPairTests:=0,
+      lambdaOrbitMS:=0, rhoOrbitMS:=0, lambdaOrbitSize:=0, rhoOrbitSize:=0,
+      representativeMS:=0, inventoryMS:=0, groupPreparationMS:=0,
+      kernelCandidates:=0, kernelNoTransversal:=0, kernelRestrictions:=0,
+      kernelDuplicates:=0, starEdges:=0, kernelFullStops:=0,
+      subsetChildren:=0, scanChildren:=0));
+  S := TransSgp(sk); t := Runtime();
+  C.inventoryBackend := "explicit";
+  if backend="kernel" then
+    if C.n<>DegreeOfTransformationSemigroup(S) then
+      Error("kernel backend requires the full transformation degree");
     fi;
-  od;
+    C.rhofunc := RhoFunc(S);
+    if IsRegularSemigroup(S) then
+      C.inventoryBackend := "regular-kernel";
+      SGPDEC_GD_RegularKernelInventory(C,S);
+    fi;
+  fi;
+  if C.inventoryBackend="explicit" then
+    for e in Idempotents(S) do
+      U := OnFiniteSet(BaseSet(sk),e);
+      # No nontrivial permutation group on a singleton.
+      if SizeBlist(U)>1 then
+        if not IsBound(C.index[U]) then
+          Add(C.images,U); i := Length(C.images); C.index[U] := i;
+          Add(C.idems,[]); Add(C.maps,[]);
+          Add(C.points,ListBlist([1..C.n],U));
+        else i := C.index[U]; fi;
+        Add(C.idems[i],e);
+      fi;
+    od;
+    C.stats.representativeIdempotents := Length(C.images);
+  fi;
+  C.stats.inventoryMS := Runtime()-t;
   C.FullGroup := function(i)
     if not IsBound(C.groups[i]) then
       C.groups[i] := SchutzenbergerGroup(
@@ -606,18 +825,21 @@ InstallGlobalFunction(DependencyGroupMap, function(C,U,V)
           return entry;
         fi;
       od;
-      trans := [];
       for b in orbit do
         if not IsBound(C.index[b]) then Error("idempotent-image orbit not closed"); fi;
-        # Xf subset U, and f fixes Xf pointwise => Uf = Xf. No filter.
-        Append(trans,C.idems[C.index[b]]);
       od;
       M := C.FullGroup(v);
       C.stats.translatorComputations := C.stats.translatorComputations+1;
-      if C.backend="graph" then
-        entry := rec(P:=SGPDEC_GD_GraphGroup(C,u,v,orbit,trans,M),orbit:=orbit);
+      if C.backend="kernel" then
+        entry := rec(P:=SGPDEC_GD_KernelGroup(C,u,v,orbit,M),orbit:=orbit);
       else
-        entry := rec(P:=SGPDEC_GD_SkeletonGroup(C,v,trans),orbit:=orbit);
+        trans := [];
+        for b in orbit do Append(trans,C.idems[C.index[b]]); od;
+        if C.backend="graph" then
+          entry := rec(P:=SGPDEC_GD_GraphGroup(C,u,v,orbit,trans,M),orbit:=orbit);
+        else
+          entry := rec(P:=SGPDEC_GD_SkeletonGroup(C,v,trans),orbit:=orbit);
+        fi;
       fi;
       if not IsSubgroup(M,entry.P) then Error("translator P not contained in M"); fi;
       Add(E.entries,entry);
@@ -664,7 +886,7 @@ BindGlobal("SGPDEC_GD_Search", function(sk,opts,critical)
     Children, LocalBound, BuildOptimistic, JoinRelaxation, frontier, Visit,
     RunPhase, RunRestricted, i, result, complete, ids, f, e, depName, graphBuilt,
     restrictedBest, restrictedFinished, restrictedAttempted, childlists,
-    phaseBudgetHit, modeName, U, st, requestedUpper, useHolonomy;
+    phaseBudgetHit, modeName, U, st, requestedUpper, useHolonomy, prepStart, smallSubsets, useRankUpper;
   if not IsRecord(opts) then Error("options must be a record"); fi;
   start := Runtime(); depName := "essential";
   if critical then depName := "critical"; fi;
@@ -737,10 +959,27 @@ BindGlobal("SGPDEC_GD_Search", function(sk,opts,critical)
   fi;
   Report(2,Concatenation("Preparing generalized ",depName," search: idempotent images"));
   C := DependencySearchContext(sk,opts); st := C.stats;
+  smallSubsets := SGPDEC_GD_Opt(opts,"smallSubsetChildren",C.backend="kernel");
+  if not IsBool(smallSubsets) then Error("smallSubsetChildren must be boolean"); fi;
   # Group-bearing idempotent images only. Preparing all full groups is a cost
   # of the automatic global support ceiling; no translator group is built here.
+  prepStart := Runtime();
   candidates := Filtered([1..Length(C.images)],i->not IsTrivial(C.FullGroup(i)));
+  st.groupPreparationMS := Runtime()-prepStart;
+  Report(2,Concatenation("Inventory backend=",C.inventoryBackend,
+    "; translator backend=",C.backend,"; inventory ms=",String(st.inventoryMS),
+    "; full groups ms=",String(st.groupPreparationMS)));
   ranks := Set(List(candidates,i->SizeBlist(C.images[i])));
+  # The nonaperiodic regular J-depth upper bound for complexity is at
+  # most the number of ranks supporting nontrivial groups: distinct
+  # regular J-classes comparable strictly in J-order have distinct ranks.
+  # Unlike a conjectural chain ceiling this is a certified complexity bound.
+  useRankUpper := SGPDEC_GD_Opt(opts,"useRankUpper",C.backend="kernel");
+  if not IsBool(useRankUpper) then Error("useRankUpper must be boolean"); fi;
+  if useRankUpper then
+    upper := Minimum(upper,Length(ranks)); ceiling := Minimum(ceiling,upper);
+  fi;
+  st.groupBearingRanks := Length(ranks);
   rankBound := []; R := []; supports := []; childlists := [];
   for i in candidates do
     rankBound[i] := Number(ranks,r->r<=SizeBlist(C.images[i]));
@@ -802,9 +1041,30 @@ BindGlobal("SGPDEC_GD_Search", function(sk,opts,critical)
     return rec(edge:=E,entry:=entry);
   end;
   Children := function(u)
+    local r,subset,V,v;
     if not IsBound(childlists[u]) then
-      childlists[u] := Filtered(candidates,v->
-        IsProperFiniteSubset(C.images[u],C.images[v]));
+      # Exact subset enumeration is cheaper than scanning all group-bearing
+      # images when the upper rank is small. Hash lookup in the SAME image
+      # inventory, followed by the same group-bearing test. No heuristic.
+      if smallSubsets and Length(C.points[u])<=10 and
+         2^Length(C.points[u])<Length(candidates) then
+        st.subsetChildren := st.subsetChildren+1;
+        childlists[u] := [];
+        for r in ranks do
+          if r>=Length(C.points[u]) then break; fi;
+          for subset in Combinations(C.points[u],r) do
+            V := FiniteSet(subset,C.n);
+            if IsBound(C.index[V]) then
+              v := C.index[V];
+              if IsBound(rankBound[v]) then Add(childlists[u],v); fi;
+            fi;
+          od;
+        od;
+      else
+        st.scanChildren := st.scanChildren+1;
+        childlists[u] := Filtered(candidates,v->
+          IsProperFiniteSubset(C.images[u],C.images[v]));
+      fi;
       # Long continuation first, smaller rank first when tied.
       Sort(childlists[u],function(a,b)
         if R[a]<>R[b] then return R[a]>R[b]; fi;
@@ -1072,6 +1332,7 @@ BindGlobal("SGPDEC_GD_Search", function(sk,opts,critical)
     elapsedMS:=Runtime()-start,restrictedLower:=restrictedBest,
     restrictedFinished:=restrictedFinished,restrictedAttempted:=restrictedAttempted,
     allFullShortcut:=allFull,optimisticGraphBuilt:=graphBuilt,scope:=modeName,
+    inventoryBackend:=C.inventoryBackend,translatorBackend:=C.backend,
     stats:=ShallowCopy(st));
   Report(2,Concatenation("FINISHED: ",String(best)," <= c(S) <= ",String(upper),
     "; chain upper=",String(ceiling),"; chain exact=",String(result.chainExact),
