@@ -1,3 +1,5 @@
+<Chapter Label="ch:depfunc"><Heading>Coordinates and Dependency Functions</Heading>
+
 Elements of cascade products are <E>cascades</E>, that are tuples of <E>dependency functions</E>.
 <Cite Key="cascprod_arxiv"/>
 
@@ -18,3 +20,5 @@ Since states are represented by integers, coordinates are lists of integers.
     <#Include Label="AsCoords">
     <#Include Label="AsPoint">
 </Section>
+
+</Chapter>

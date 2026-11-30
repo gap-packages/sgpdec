@@ -1,3 +1,5 @@
+<Chapter Label="ch:install"><Heading>The &SgpDec; package</Heading>
+
 <Section Label="install"><Heading>Installing &SgpDec;</Heading>
 <Package>SgpDec</Package> is currently hosted on GitHub, as a member project of the gap-packages virtual organization.
 The latest release and the Git repository can be found at
@@ -69,16 +71,22 @@ DisplayPackageLoadingLog(PACKAGE_DEBUG);
 </Section>
 
 <Section Label="doc"><Heading>Compiling the documentation</Heading>
-  To compile the documentation use <Ref Func="SgpDecMakeDoc"/>. If you want
-  to use the help system, it is essential that you compile the documentation.
-  <#Include Label="SgpDecMakeDoc">
+  To compile the documentation, run the following command in the package's
+  root directory. If you want to use the help system, it is essential that you
+  compile the documentation.
+<Log>
+&gt; gap makedoc.g
+</Log>
+  This requires the <Package>AutoDoc</Package> package. The resulting manuals
+  (HTML, PDF) can be found in the <C>doc</C> folder.
 </Section>
 
 <Section Label="testing"><Heading>Testing the installation</Heading>
     In this section we describe how to test that &SgpDec; is working as
     intended and produces correct results.  To test that &SgpDec; is installed correctly use
-    <Ref Func="SgpDecTestInstall"/> or <Ref Func="SgpDecRunManualExamples"/>.
+    <Ref Func="SgpDecTestInstall"/>.
 
     <#Include Label="SgpDecTestInstall">
-    <#Include Label="SgpDecRunManualExamples">
 </Section>
+
+</Chapter>

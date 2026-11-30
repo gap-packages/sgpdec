@@ -1,3 +1,5 @@
+<Chapter Label="ch:fl"><Heading>Frobenius-Lagrange Decomposition</Heading>
+
 <Section Label="FLdecomposition"><Heading>Frobenius-Lagrange Decompositions</Heading>
 <#Include Label="FLCascadeGroup">
 <#Include Label="TransversalsOf">
@@ -27,3 +29,5 @@ Coordinate values are coset representative permutations before encoding them as 
 <#Include Label="LevelBuilders">
 
 </Section>
+
+</Chapter>

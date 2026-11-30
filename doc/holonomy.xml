@@ -1,3 +1,5 @@
+<Chapter Label="ch:holonomy"><Heading>Holonomy Decomposition</Heading>
+
 <Section Label="finiteset"><Heading>Finite Sets</Heading>
 <Cite Key="holonomy_arxiv"/>
 The holonomy decomposition works by a detailed analysis how semigroup <M>S</M> acts on a set <M>X</M> and some of its subsets.
@@ -47,3 +49,5 @@ The <Ref Func="Skeleton"/> already contains lots of information on the component
 
 
 </Section>
+
+</Chapter>

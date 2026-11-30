@@ -1,3 +1,5 @@
+<Chapter Label="ch:essential-dependency"><Heading>Essential-dependency lower bounds</Heading>
+
 <Section Label="essential-dependency-master"><Heading>Computing essential-dependency chains</Heading>
 
 The Krohn-Rhodes group complexity of a finite transformation semigroup is
@@ -77,3 +79,5 @@ Maximum Chain Found:{1,2,3,4} -> {1,2,3} -> {1,2}
   </Description>
 </ManSection>
 </Section>
+
+</Chapter>

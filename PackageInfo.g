@@ -1,8 +1,3 @@
-##  <#GAPDoc Label="PKGVERSIONDATA">
-##  <!ENTITY VERSION "1.2.0">
-##  <!ENTITY COPYRIGHTYEARS "2008-2025">
-##  <#/GAPDoc>
-
 SetPackageInfo(rec(
 
 PackageName := "SgpDec",
@@ -107,5 +102,42 @@ TestFile := "tst/testall.g",
 Keywords := ["Krohn-Rhodes Theory",
              "transformation semigroup",
              "permutation group",
-             "hierarchical decomposition"]
+             "hierarchical decomposition"],
+
+AutoDoc := rec(
+  TitlePage := rec(
+    TitleComment := Concatenation([
+      "Hierarchical composition and decomposition of finite permutation ",
+      "groups and transformation semigroups." ]),
+    Abstract := Concatenation([
+      "This package for &GAP; 4.12.2 or later contains implementations ",
+      "of hierarchical decompositions of transformation semigroups ",
+      "(Krohn-Rhodes theory) ",
+      "and permutation groups. Cascade products (substructures of the ",
+      "wreath product) can be constructed by explicitly giving the ",
+      "dependency functions between the components or can be obtained by ",
+      "the decomposition algorithms (holonomy for semigroups and ",
+      "Lagrange-Frobenius decomposition for groups).\n",
+      "<P/>\n",
+      "To get a quick impression about what &SgpDec; is capable of, ",
+      "reading <Ref Chap=\"ch:basic\" Style=\"Text\"/> or the paper ",
+      "<Cite Key=\"sgpdec\"/> could be useful. To see &SgpDec; in action, ",
+      "please check <Cite Key=\"rsta\"/>.\n",
+      "<P/>\n",
+      "This documentation does not contain rigorous definitions of the ",
+      "used mathematical concepts, however the references point to easily ",
+      "accessible preprints that describe the constructions in detail. ",
+      "Those papers also provide an extensive list of related monographs ",
+      "and research papers." ]),
+    Copyright := Concatenation([
+      "&copyright; 2008-2025 Attila Egri-Nagy, Chrystopher L. Nehaniv, ",
+      "James Mitchell.<P/>\n",
+      "&SgpDec; is free software; you can redistribute it and/or modify it ",
+      "under the terms of the <URL Text=\"GNU General Public License\">",
+      "https://www.fsf.org/licenses/gpl.html</URL> as published by the Free ",
+      "Software Foundation; either version 2 of the License, or (at your ",
+      "option) any later version." ]),
+  ),
+),
+
 ));

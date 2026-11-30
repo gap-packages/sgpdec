@@ -1,7 +1,5 @@
 # read Implementation files
 
-ReadPackage("SgpDec","/lib/doc.g");
-
 ReadPackage("SgpDec","/lib/disjointuniongroups.gi");
 ReadPackage("SgpDec","/lib/finiteset.gi");
 ReadPackage("SgpDec","/lib/acn.gi");
