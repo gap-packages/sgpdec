@@ -20,7 +20,7 @@ jobs:
   # The CI test job
   test:
     name: ${{ matrix.gap-branch }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -36,7 +36,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: gap-actions/setup-gap@v2
         with:
-          GAP_PKGS_TO_BUILD: "datastructures digraphs json io profiling orb semigroups"
+          GAP_PKGS_TO_BUILD: "datastructures digraphs io profiling orb semigroups"
           GAPBRANCH: ${{ matrix.gap-branch }}
       - uses: gap-actions/build-pkg@v1
       - uses: gap-actions/run-pkg-tests@v3

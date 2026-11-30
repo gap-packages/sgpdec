@@ -33,8 +33,23 @@ This also loads the packages that <Package>SgpDec</Package> depends on.
  <HorLine/>
  <HorLine/>
   <Row>
+   <Item><Package>GAPDoc</Package> (at least 1.6.6)</Item>
+   <Item>Documentation and utilities</Item>
+  </Row>
+ <HorLine/>
+  <Row>
+   <Item><Package>orb</Package> (at least 4.9.0)</Item>
+   <Item>Orbit calculations</Item>
+  </Row>
+ <HorLine/>
+  <Row>
+   <Item><Package>datastructures</Package> (at least 0.3.0)</Item>
+   <Item>Data structures including hash maps</Item>
+  </Row>
+ <HorLine/>
+  <Row>
    <Item> <URL Text="Semigroups">https://gap-packages.github.io/Semigroups/
-   </URL></Item>
+   </URL> (at least 5.2.0)</Item>
    <Item>Calculating with transformation semigroups</Item>
   </Row>
  <HorLine/>
@@ -42,7 +57,7 @@ This also loads the packages that <Package>SgpDec</Package> depends on.
   <Row>
    <Item> <URL Text="Viz">https://bitbucket.org/james-d-mitchell/viz
    </URL></Item>
-   <Item>Visualising by GrapViz and LaTeX (optional)</Item>
+   <Item>Visualising by Graphviz and LaTeX (optional)</Item>
   </Row>
  <HorLine/>
 </Table>

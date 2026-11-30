@@ -1,0 +1,1440 @@
+<Section Label="additional-api-1"><Heading>Finite sets and transformation notation</Heading>
+Finite sets in the following entries are blists on a common state set. Attractor-cycle notation is a compact representation of a transformation, not just of its restriction to cyclic points.
+<P/>
+  <ManSection>
+    <Func Name="TrueValuePositionsBlistString" Arg="A[, names]"/>
+    <Returns>A string.</Returns>
+    <Description>
+      Formats the true positions of the blist A as a set in braces. If
+      supplied, names is an indexed list of labels replacing the point
+      numbers.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="SgpDecFiniteSetDisplayOn" Arg=""/>
+    <Returns>Nothing.</Returns>
+    <Description>
+      Sets the DisplayTrueValuePositionsBlist user preference to true,
+      enabling the set-style display of blists.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="SgpDecFiniteSetDisplayOff" Arg=""/>
+    <Returns>Nothing.</Returns>
+    <Description>
+      Sets the DisplayTrueValuePositionsBlist user preference to false,
+      restoring the usual display of blists.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="Cardinality" Arg="A"/>
+    <Returns>A nonnegative integer.</Returns>
+    <Description>
+      An alias for SizeBlist, returning the number of true entries in the
+      blist A, not its length.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="FiniteSetSize" Arg="A"/>
+    <Returns>A nonnegative integer.</Returns>
+    <Description>
+      An alias for SizeBlist, returning the number of elements represented by
+      the blist A.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="IsSingleton" Arg="A"/>
+    <Returns>true or false.</Returns>
+    <Description>
+      Tests whether exactly one entry in the blist A is true.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="IsProperFiniteSubset" Arg="A, B"/>
+    <Returns>true or false.</Returns>
+    <Description>
+      Tests whether B is a proper subset of A, for blists on the same
+      underlying set. The superset is the first argument, following the GAP
+      IsSubset convention.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="IsIdentityOnFiniteSet" Arg="t, A"/>
+    <Returns>true or false.</Returns>
+    <Description>
+      Tests whether the transformation or permutation t fixes every point
+      represented by the true entries of the blist A.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="FiniteSetComparator" Arg="A, B"/>
+    <Returns>true or false.</Returns>
+    <Description>
+      Comparison function for sorting blists in decreasing cardinality,
+      breaking ties using the usual GAP ordering of blists.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="CycleOfTransformationFromPoint" Arg="t, p"/>
+    <Returns>A list of points.</Returns>
+    <Description>
+      Iterates t starting at p until a point repeats. Returns the cyclic part
+      of the trajectory in traversal order, without repeating the first cyclic
+      point at the end.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="AttractorCycleNotation" Arg="t"/>
+    <Returns>A string.</Returns>
+    <Description>
+      Represents the functional digraph of a transformation by its cycles and
+      the trees flowing into them. Parentheses enclose nontrivial cycles,
+      brackets enclose incoming trees or paths, and vertical bars separate
+      branches. Isolated fixed points are omitted; the identity is written as
+      (). The inverse conversion is AsTransformation(string, n), where n is
+      the degree of the intended state set and is large enough for all labels.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="SimplerAttractorCycleNotation" Arg="t"/>
+    <Returns>A string.</Returns>
+    <Description>
+      For a rank-one transformation returns the string representing its unique
+      image point; otherwise returns AttractorCycleNotation(t). Intended for
+      concise diagram labels.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="DotTransformation" Arg="t"/>
+    <Returns>A DOT string.</Returns>
+    <Description>
+      Represents the functional digraph on the points 1 through
+      DegreeOfTransformation(t), with edges i to i^t. It does not invoke
+      Graphviz itself.
+    </Description>
+  </ManSection>
+</Section>
+
+<Section Label="additional-api-2"><Heading>Skeletons and subduction</Heading>
+The forward orbit is computed from the full base set. Distinguish this orbit, its strongly connected components, and the extended image set, which also includes non-image singletons. The full base set is the initial orbit seed and need not itself be the image of an element of the original semigroup.
+<P/>
+  <ManSection>
+    <Filt Name="IsSkeleton" Arg="obj"/>
+    <Returns>true or false.</Returns>
+    <Description>
+      Category of skeleton objects constructed by Skeleton.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="TransSgp" Arg="sk"/>
+    <Returns>A transformation semigroup.</Returns>
+    <Description>
+      The original transformation semigroup used to construct the skeleton sk.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="Generators" Arg="sk"/>
+    <Returns>A list of transformations.</Returns>
+    <Description>
+      The generators stored in sk, in the order used to interpret
+      generator-index words.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="DegreeOfSkeleton" Arg="sk"/>
+    <Returns>A nonnegative integer.</Returns>
+    <Description>
+      The degree of the underlying transformation semigroup, as given by
+      DegreeOfTransformationSemigroup.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="BaseSet" Arg="sk"/>
+    <Returns>A blist.</Returns>
+    <Description>
+      The whole state set of sk, represented by a blist of its degree with
+      every entry true.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="ForwardOrbit" Arg="sk"/>
+    <Returns>An enumerated Orb orbit.</Returns>
+    <Description>
+      Orbit of the base set under OnFiniteSet and the generators of the
+      underlying semigroup, including the initial base set even if it is not
+      the image of a semigroup element. Schreier data and the orbit graph are
+      enabled.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="ImageSingletons" Arg="sk"/>
+    <Returns>A list of blists.</Returns>
+    <Description>
+      The singleton subsets belonging to ForwardOrbit(sk).
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="NonImageSingletonClasses" Arg="sk"/>
+    <Returns>A list of lists of blists.</Returns>
+    <Description>
+      Partitions the singletons outside ForwardOrbit(sk) into classes of
+      mutual reachability under the semigroup action.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="SkeletonTransversal" Arg="sk"/>
+    <Returns>A list of positive integers.</Returns>
+    <Description>
+      The indices in ForwardOrbit(sk) selected as representatives of its
+      strongly connected components, in the component order used by Orb. These
+      are orbit indices, not the represented subsets.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="InclusionCoverRelation" Arg="sk"/>
+    <Returns>A binary relation.</Returns>
+    <Description>
+      The strict inclusion cover relation on ExtendedImageSet(sk), oriented
+      from a set to its maximal proper subsets in the extended image set.
+      Images of a set under this relation are its tiles.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="SubductionEquivClassCoverRelation" Arg="sk"/>
+    <Returns>A binary relation.</Returns>
+    <Description>
+      The transitive reduction of the subduction relation on the strongly
+      connected components of ForwardOrbit(sk). The domain consists of
+      component indices; edges are oriented from a class to classes
+      immediately below it.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="SubductionEquivClassRelation" Arg="sk"/>
+    <Returns>A binary relation.</Returns>
+    <Description>
+      The reflexive transitive closure of
+      SubductionEquivClassCoverRelation(sk), on the same component indices and
+      with the same orientation.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="IsSubductionEquivalent" Arg="sk, A, B"/>
+    <Returns>true or false.</Returns>
+    <Description>
+      Tests whether the two blists A and B belong to the same strongly
+      connected component of ForwardOrbit(sk). Both must belong to that orbit;
+      the artificially added non-image singletons are not supported by this
+      lookup.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="IsSubductionLessOrEquivalent" Arg="sk, P, Q"/>
+    <Returns>true or false.</Returns>
+    <Description>
+      Tests whether P is subduced by Q, that is, P is contained in an image of
+      Q under the action of the semigroup with the identity allowed. Both
+      blists must belong to ForwardOrbit(sk). The lower set is the first set
+      argument.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="SubductionWitness" Arg="sk, P, Q"/>
+    <Returns>A generator-index word or fail.</Returns>
+    <Description>
+      For P and Q in ForwardOrbit(sk), returns a word taking Q to a superset
+      of P if P is subduced by Q; otherwise returns fail. The empty word acts
+      as the identity. Evaluate the word using EvalWordInSkeleton or apply it
+      using BuildByWord.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="SubductionClassOfSet" Arg="sk, A"/>
+    <Returns>A list of blists.</Returns>
+    <Description>
+      All subsets in the strongly connected component of A in
+      ForwardOrbit(sk). Requires A to belong to that orbit.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="RealImageSubductionClasses" Arg="sk"/>
+    <Returns>A list of lists of blists.</Returns>
+    <Description>
+      The strongly connected components of ForwardOrbit(sk), represented by
+      their subsets rather than their indices. Includes the component
+      containing the orbit seed (the full base set).
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="SubductionClasses" Arg="sk"/>
+    <Returns>A list of lists of blists.</Returns>
+    <Description>
+      Concatenates RealImageSubductionClasses(sk) and
+      NonImageSingletonClasses(sk), accounting for the additional singleton
+      subsets of the extended image set.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="SubductionClassesOnDepth" Arg="sk, depth"/>
+    <Returns>A list of lists of blists.</Returns>
+    <Description>
+      The forward-orbit components whose entries in Depths(sk) equal depth.
+      Does not append the additional non-image singleton classes.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="Depths" Arg="sk"/>
+    <Returns>A list of integers.</Returns>
+    <Description>
+      Longest downward path lengths in the subduction cover relation, counted
+      in vertices from the top component at depth 1. The entries are indexed
+      by strongly connected component.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="DepthOfSkeleton" Arg="sk"/>
+    <Returns>An integer.</Returns>
+    <Description>
+      Maximum of Depths(sk), increased by one if ImageSingletons(sk) is empty,
+      to account for the missing singleton level.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="RepresentativeSet" Arg="sk, A"/>
+    <Returns>A blist.</Returns>
+    <Description>
+      The chosen representative of the forward-orbit component containing A.
+      Requires A to belong to ForwardOrbit(sk).
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="RepresentativeSetsOnDepth" Arg="sk, depth"/>
+    <Returns>A list of blists.</Returns>
+    <Description>
+      The list at position depth in RepresentativeSets(sk). The depth must be
+      a valid index of that list.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="WeakControlWords" Arg="sk, X, Y"/>
+    <Returns>A two-entry list, or fail.</Returns>
+    <Description>
+      Finds a subset Xp equivalent to X which contains Y, using X itself if
+      possible. Returns fail if no such Xp is found. Otherwise returns
+      [ImageWitness(sk,Xp,X), ImageWitness(sk,Y,Xp)]. Each entry is a
+      generator-index word or fail: in particular the second entry need not
+      exist merely because Y is contained in Xp. Use orbit subsets as inputs
+      and check both entries before evaluating them.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Var Name="SkeletonInfoClass"/>
+    <Returns>An information class.</Returns>
+    <Description>
+      Controls diagnostic output from skeleton calculations through
+      SetInfoLevel. Level 2 includes information about nonidentity round trips
+      and permutator generators.
+    </Description>
+  </ManSection>
+</Section>
+
+<Section Label="additional-api-3"><Heading>Tile chains</Heading>
+A tile is a maximal proper subset in the extended image set. A complete tile chain runs from the base set to a singleton, with successive terms related by the inclusion cover relation.
+<P/>
+  <ManSection>
+    <Func Name="TilesContaining" Arg="sk, A, B"/>
+    <Returns>A list of blists.</Returns>
+    <Description>
+      The tiles of A that contain B, for subsets A and B in
+      ExtendedImageSet(sk) with B contained in A.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="DepthOfSet" Arg="sk, A"/>
+    <Returns>An integer.</Returns>
+    <Description>
+      For a nonsingleton in the forward orbit returns the depth of its
+      component. For an image singleton returns DepthOfSkeleton(sk); for a
+      non-image singleton returns DepthOfSkeleton(sk)+1, following the current
+      implementation's convention.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="RandomChain" Arg="sk, k"/>
+    <Returns>A list of blists.</Returns>
+    <Description>
+      Constructs a maximal inclusion chain from the base set to the singleton
+      containing point k by choosing randomly at each step among tiles
+      containing k. This is not claimed to sample uniformly among maximal
+      chains.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="ChainsBetween" Arg="sk, A, B"/>
+    <Returns>A list of lists of blists.</Returns>
+    <Description>
+      Enumerates all saturated inclusion chains of the extended image set from
+      A down to B, including both endpoints. Requires A and B in that set,
+      with B contained in A. If A=B the result is the list containing the
+      one-element chain [A].
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="NrChainsBetween" Arg="sk, A, B"/>
+    <Returns>A nonnegative integer.</Returns>
+    <Description>
+      Counts the chains from A down to B using the same convention as
+      ChainsBetween, without constructing the list of chains.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="ChainRoot" Arg="tc"/>
+    <Returns>A point number.</Returns>
+    <Description>
+      Returns the unique point in the final singleton of a complete tile chain
+      tc. A chain fragment not ending in a singleton is not a valid input.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="OnSequenceOfSets" Arg="tc, s"/>
+    <Returns>A set of blists.</Returns>
+    <Description>
+      Applies s to every blist in tc using OnFiniteSet and returns the GAP set
+      of distinct images, in GAP set order rather than necessarily original
+      chain order.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="DominatingChain" Arg="sk, chain"/>
+    <Returns>A list of blists, or fail.</Returns>
+    <Description>
+      Extends a descending chain of extended-image subsets ending in a
+      singleton to a saturated chain from the base set by inserting
+      intermediate tiles. Returns fail for empty input. Does not modify the
+      supplied chain list.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="DominatingChains" Arg="sk, chain"/>
+    <Returns>A list of lists of blists, or fail.</Returns>
+    <Description>
+      Enumerates all saturated chains refining a given nonempty nested chain,
+      inserting the base set if necessary. The input is modified when the base
+      set has to be inserted. Returns fail for an empty chain; use a chain
+      ending in a singleton for complete tile chains.
+    </Description>
+  </ManSection>
+</Section>
+
+<Section Label="additional-api-4"><Heading>Permutator groups and skeleton navigation</Heading>
+Words are lists of generator indices in the order stored by Generators(sk). Navigation functions use the chosen representative of the strongly connected component of a forward-orbit subset. Group actions on subsets and actions on their tiles are distinct.
+<P/>
+  <ManSection>
+    <Func Name="FromRepw" Arg="sk, A"/>
+    <Returns>A generator-index word.</Returns>
+    <Description>
+      A word taking the representative of the forward-orbit subset A to A.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="ToRepw" Arg="sk, A"/>
+    <Returns>A generator-index word.</Returns>
+    <Description>
+      A word taking A to its representative, chosen to give the inverse of
+      FromRepw on the corresponding subsets. The compositions act as
+      identities on those subsets, not necessarily on the whole state set.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="FromRep" Arg="sk, A"/>
+    <Returns>A transformation or permutation.</Returns>
+    <Description>
+      Evaluates FromRepw(sk,A) in the skeleton's generators.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="ToRep" Arg="sk, A"/>
+    <Returns>A transformation or permutation.</Returns>
+    <Description>
+      Evaluates ToRepw(sk,A) in the skeleton's generators.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="ComputeSkeletonNavigationTables" Arg="sk"/>
+    <Returns>Nothing.</Returns>
+    <Description>
+      Forces the computation of the four cached tables of words and evaluated
+      maps between forward-orbit subsets and their representatives. Useful for
+      precomputing navigation, but may consume substantial memory.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="RoundTripWords" Arg="sk, A"/>
+    <Returns>A list of generator-index words.</Returns>
+    <Description>
+      Constructs round trips from edges in the orbit component containing A,
+      using paths between A, its representative and the other component
+      members. These words induce permutations on A; some may act trivially on
+      A.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="NontrivialRoundTripWords" Arg="sk, A"/>
+    <Returns>A list of generator-index words, or fail.</Returns>
+    <Description>
+      Filters RoundTripWords to retain those not fixing A pointwise. A should
+      be a forward-orbit subset. The initial membership check returns fail for
+      subsets outside ExtendedImageSet(sk); membership of an artificial
+      singleton does not guarantee orbit data exist.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="HolonomyGroupGeneratorWords" Arg="sk, A"/>
+    <Returns>A list of generator-index words, or fail.</Returns>
+    <Description>
+      Alias for NontrivialRoundTripWords. These are words for nonidentity
+      permutations on A, not necessarily nonidentity permutations on its
+      tiles.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="PermutatorSemigroupElts" Arg="S, A"/>
+    <Returns>A list of transformations.</Returns>
+    <Description>
+      Enumerates and filters the semigroup S for elements mapping the
+      finite-set blist A onto itself. This brute-force function may be
+      expensive.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="PermutatorHolonomyHomomorphism" Arg="sk, A"/>
+    <Returns>A group homomorphism.</Returns>
+    <Description>
+      The action of PermutatorGroup(sk,A) on TilesOf(sk,A), represented as a
+      permutation group homomorphism. Requires a suitable forward-orbit subset
+      A. Its image is the corresponding holonomy group acting on tiles.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="PermutationResetSemigroup" Arg="G[, n]"/>
+    <Returns>A transformation semigroup.</Returns>
+    <Description>
+      Generates the transformation semigroup from the permutation generators
+      of G and all constant transformations on [1..n]. If n is omitted it is
+      LargestMovedPoint(G); supply a positive n explicitly for a trivial group
+      or to include additional fixed points. The degree must accommodate the
+      moved points of G.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="GroupComponents" Arg="sk"/>
+    <Returns>A list of lists of permutation groups.</Returns>
+    <Description>
+      The holonomy groups for the representative sets, grouped by depth,
+      excluding the final depth. These act on tiles, not directly on the
+      original points.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="TileCoords" Arg="sk"/>
+    <Returns>A nested list.</Returns>
+    <Description>
+      For every component depth, lists the tiles of each representative at
+      that depth, grouped by representative.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="CoordVals" Arg="sk"/>
+    <Returns>A list of lists of blists.</Returns>
+    <Description>
+      For every component depth, concatenates the tile lists of all
+      representatives at that depth, in representative order. Different slots
+      can contain equal blists.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="Shifts" Arg="sk"/>
+    <Returns>A list of lists of integers.</Returns>
+    <Description>
+      For each component depth, the cumulative lengths of the tile lists,
+      starting with zero. The entries delimit the coordinate slots associated
+      with the representatives.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="HolonomyPermutationResetComponents" Arg="sk"/>
+    <Returns>A list of transformation semigroups.</Returns>
+    <Description>
+      The component semigroups of the holonomy decomposition, one per
+      component depth, obtained from the disjoint union of its holonomy group
+      actions with all resets of the coordinate domain.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="ShiftGroupAction" Arg="G, shift"/>
+    <Returns>A permutation group.</Returns>
+    <Description>
+      Shifts the action of G by a nonnegative integer: point i+shift
+      corresponds to point i in G; the preceding points are fixed.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="ShiftVector" Arg="groups"/>
+    <Returns>A list of integers.</Returns>
+    <Description>
+      Cumulative sums of LargestMovedPoint for the given permutation groups,
+      starting with zero. Its final entry is the total size of these
+      successive blocks; extra fixed points not in the moved-point range are
+      not included.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="DisjointUnionPermGroup" Arg="groups, shifts"/>
+    <Returns>A permutation group.</Returns>
+    <Description>
+      Generates the group from the shifted generators of each given
+      permutation group. Use shifts of length one more than groups, for
+      example ShiftVector(groups), and choose disjoint blocks to obtain a
+      disjoint union action (a direct product on the disjoint union).
+      Overlapping blocks do not in general give that construction.
+    </Description>
+  </ManSection>
+</Section>
+
+<Section Label="additional-api-5"><Heading>Words and trajectories</Heading>
+The action argument is a two-argument GAP function such as OnPoints or OnRight. The start object is part of the trajectory, before any letters have been applied.
+<P/>
+  <ManSection>
+    <Func Name="BuildByWord" Arg="word, generators, start, action"/>
+    <Returns>An object.</Returns>
+    <Description>
+      Applies action(current,generators[i]) successively for each index i in
+      word, beginning at start. Returns start for the empty word.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="TrajectoryByWord" Arg="word, generators, start, action"/>
+    <Returns>A list.</Returns>
+    <Description>
+      As for BuildByWord, but returns the complete trajectory, including start
+      and one entry per letter. Its length is Length(word)+1.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="IsStraightWord" Arg="word, gens, start, action"/>
+    <Returns>true or false.</Returns>
+    <Description>
+      Tests whether the trajectory has no repeated points, allowing the final
+      point to equal the starting point provided no other repetitions occur.
+      The empty word is allowed.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="Reduce2StraightWord" Arg="word, gens, point, action"/>
+    <Returns>A list of generator indices.</Returns>
+    <Description>
+      Deletes loops from the trajectory to obtain a straight word with the
+      same endpoint from point, retaining the possibility of a simple closed
+      trajectory. It need not induce the same transformation on other points
+      and is not a shortest-word algorithm.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="StraightWords" Arg="start, gens, action, processor, limit"/>
+    <Returns>Nothing.</Returns>
+    <Description>
+      Backtracking enumeration of straight words of length at most the
+      nonnegative integer limit, including the empty word and simple closed
+      words. Calls processor(word,result) for each. The search mutates and
+      reuses the word list, so a processor retaining a word must make a copy.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="SWP_Printer" Arg="word, result"/>
+    <Returns>Nothing.</Returns>
+    <Description>
+      A processor for StraightWords that prints the endpoint and the word.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="SWP_SimpleCollector" Arg="cargo"/>
+    <Returns>A function.</Returns>
+    <Description>
+      Returns a StraightWords processor that appends a shallow copy of each
+      word to the mutable list cargo.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="SWP_WordPointPairCollector" Arg="cargo"/>
+    <Returns>A function.</Returns>
+    <Description>
+      Returns a StraightWords processor that appends a pair consisting of a
+      shallow copy of the word and its endpoint to cargo.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="SWP_Search" Arg="l, finish"/>
+    <Returns>A function.</Returns>
+    <Description>
+      Returns a StraightWords processor that appends a copy of each word
+      ending at finish to the mutable list l.
+    </Description>
+  </ManSection>
+</Section>
+
+<Section Label="additional-api-6"><Heading>Cascade and Frobenius-Lagrange utilities</Heading>
+These functions supplement the cascade product and Frobenius-Lagrange chapters. The component domains and the order of the subgroup chain are part of the coordinate convention.
+<P/>
+  <ManSection>
+    <Filt Name="IsCascadeGroup" Arg="obj"/>
+    <Returns>true or false.</Returns>
+    <Description>
+      Filter for groups of permutation cascades, defined as the conjunction of
+      IsGroup and IsPermCascadeCollection.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Filt Name="IsCascadeSemigroup" Arg="obj"/>
+    <Returns>true or false.</Returns>
+    <Description>
+      Filter for semigroups of cascades, defined as the conjunction of
+      IsSemigroup and IsCascadeCollection.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Filt Name="IsCascadeProduct" Arg="obj"/>
+    <Returns>true or false.</Returns>
+    <Description>
+      Alias for IsCascadeSemigroup; it does not imply the full cascade
+      product.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Prop Name="IsFullCascadeProduct" Arg="obj"/>
+    <Returns>true or false when the property is known.</Returns>
+    <Description>
+      Property used to identify full cascade products. It should not be
+      interpreted as a general algorithm for recognizing an arbitrary
+      generated cascade subsemigroup.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Prop Name="IsFullCascadeGroup" Arg="obj"/>
+    <Returns>true or false when the property is known.</Returns>
+    <Description>
+      Property marking a full group cascade product, as constructed by
+      FullCascadeGroup.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Prop Name="IsFullCascadeSemigroup" Arg="obj"/>
+    <Returns>true or false when the property is known.</Returns>
+    <Description>
+      Property marking a full semigroup cascade product, as constructed by
+      FullCascadeSemigroup.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Filt Name="IsGroupWreathProduct" Arg="obj"/>
+    <Returns>true or false when the property is known.</Returns>
+    <Description>
+      Alias for IsFullCascadeGroup.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Filt Name="IsSemigroupWreathProduct" Arg="obj"/>
+    <Returns>true or false when the property is known.</Returns>
+    <Description>
+      Alias for IsFullCascadeSemigroup.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="GroupWreathProduct" Arg="G1, ..."/>
+    <Returns>A cascade group.</Returns>
+    <Description>
+      Alias for FullCascadeGroup, accepting permutation groups as separate
+      arguments or as one list.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="SemigroupWreathProduct" Arg="S1, ..."/>
+    <Returns>A cascade semigroup.</Returns>
+    <Description>
+      Alias for FullCascadeSemigroup, with the same arguments and conventions
+      as that constructor.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Filt Name="IsDependencyFunction" Arg="obj"/>
+    <Returns>true or false.</Returns>
+    <Description>
+      Category of dependency functions as constructed by DependencyFunction.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="CreateComponentDomains" Arg="comps"/>
+    <Returns>A list.</Returns>
+    <Description>
+      For each component of the list comps, uses [1..degree] for a
+      transformation semigroup, MovedPoints for a permutation group, [1..n]
+      for a positive integer n, or the supplied object itself otherwise. To
+      include fixed points not in a permutation group's moved-point set,
+      specify an explicit domain when appropriate.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="DependenciesOfCascade" Arg="ct"/>
+    <Returns>A list.</Returns>
+    <Description>
+      Concatenates the lists Dependencies(df) for all dependency functions df
+      in DependencyFunctionsOf(ct), in component order.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="SizeOfFullCascadeProduct" Arg="degrees, orders"/>
+    <Returns>A positive integer.</Returns>
+    <Description>
+      Given matching lists of component domain sizes and component semigroup
+      or group orders, multiplies orders[i] raised to the product of
+      degrees[1] through degrees[i-1] over all levels i. The exponent at the
+      first level is 1.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Prop Name="IsFLCascadeGroup" Arg="obj"/>
+    <Returns>true or false when the property is known.</Returns>
+    <Description>
+      Property identifying a Frobenius-Lagrange cascade group constructed
+      using FLCascadeGroup.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="FLTransversals" Arg="subgroupchain"/>
+    <Returns>A list of right transversals.</Returns>
+    <Description>
+      Computes the right transversals of each successive subgroup in its
+      predecessor. Supply a descending chain of permutation groups.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="FLComponents" Arg="subgroupchain"/>
+    <Returns>A record.</Returns>
+    <Description>
+      Returns a record with fields transversals and components, containing the
+      successive right transversals and the permutation groups induced by the
+      corresponding coset actions.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="BottomCosetActionRepsOf" Arg="FLG"/>
+    <Returns>A list of permutations, possibly sparse.</Returns>
+    <Description>
+      The representatives used for the bottom coset action, indexed by
+      original point labels if a stabilized point was supplied, or by
+      transversal positions otherwise.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="StabilizedPoint" Arg="FLG"/>
+    <Returns>A positive integer when stored.</Returns>
+    <Description>
+      The point supplied in the construction FLCascadeGroup(chain,x). Use
+      HasStabilizedPoint(FLG) before requesting it; the one-argument
+      subgroup-chain constructor does not set it.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="ValidPoints" Arg="FLG"/>
+    <Returns>A list of positive integers.</Returns>
+    <Description>
+      Indices of bound entries in BottomCosetActionRepsOf(FLG), the point
+      labels for which the coordinate conversion is defined.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="FLComponentActions" Arg="g, s, transversals"/>
+    <Returns>A list of permutations.</Returns>
+    <Description>
+      Computes the component actions of g at the coordinate tuple s using the
+      right transversals of the subgroup chain. The entries of s index the
+      transversal representatives.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="FLDependencies" Arg="g, transversals, dom"/>
+    <Returns>A list of pairs.</Returns>
+    <Description>
+      Enumerates the coordinate domain dom and records distinct pairs
+      [prefix,action] for the nonidentity component actions of g. The identity
+      returns the empty list.
+    </Description>
+  </ManSection>
+</Section>
+
+<Section Label="additional-api-7"><Heading>Holonomy coordinate utilities</Heading>
+Integer coordinates encode tiles in the slots of representative sets. The coordinate conversions below assume compatible skeletons and valid coordinates, not arbitrary lists of subsets or integers.
+<P/>
+  <ManSection>
+    <Prop Name="IsHolonomyCascadeSemigroup" Arg="obj"/>
+    <Returns>true or false when the property is known.</Returns>
+    <Description>
+      Property identifying a holonomy cascade semigroup constructed using
+      HolonomyCascadeSemigroup.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Attr Name="SkeletonOf" Arg="HCS"/>
+    <Returns>A skeleton.</Returns>
+    <Description>
+      The skeleton stored in the holonomy cascade semigroup HCS.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="RepTile" Arg="realtile, P, sk"/>
+    <Returns>A blist.</Returns>
+    <Description>
+      Transports a tile of P to a tile of its representative using
+      ToRep(sk,P).
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="RealTile" Arg="reptile, P, sk"/>
+    <Returns>A blist.</Returns>
+    <Description>
+      Transports a tile of the representative of P to a tile of P using
+      FromRep(sk,P).
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="EncodeChain" Arg="sk, chain"/>
+    <Returns>A list.</Returns>
+    <Description>
+      Encodes a tile chain beginning at the base set as representative tiles
+      indexed by component depth; unused depths contain the integer 1 as a
+      placeholder.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="PositionedChain" Arg="sk, chain"/>
+    <Returns>A list.</Returns>
+    <Description>
+      Places the actual successive tiles of a chain at the depth of their
+      predecessor, omitting the initial base set. Unused levels contain the
+      integer 1.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="DecodeCoords" Arg="sk, coordinates"/>
+    <Returns>A list of blists.</Returns>
+    <Description>
+      Decodes valid representative-tile coordinates (not their integer
+      encodings) into successive actual subsets of a chain, omitting the
+      initial base set. Can also decode a suitable prefix.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="HolonomyInts2Sets" Arg="sk, ints"/>
+    <Returns>A list of blists.</Returns>
+    <Description>
+      Converts integer coordinates into their tile values by indexing the
+      corresponding lists in CoordVals(sk).
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="HolonomySets2Ints" Arg="sk, sets"/>
+    <Returns>A list of integers.</Returns>
+    <Description>
+      Converts valid representative-tile coordinates as produced by
+      EncodeChain into integer coordinates in the appropriate slots, using the
+      integer 1 for skipped levels. Invalid tile coordinates are not
+      supported.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="Interpret" Arg="sk, level, state"/>
+    <Returns>A blist.</Returns>
+    <Description>
+      Returns the tile value CoordVals(sk)[level][state] of a given level and
+      integer coordinate.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="HolonomyRelationalMorphism" Arg="S"/>
+    <Returns>A GAP mapping.</Returns>
+    <Description>
+      Constructs the holonomy cascade semigroup of S and returns the
+      MappingByFunction whose function is the lift AsHolonomyCascade(t,sk).
+      This is the implementation's chosen lift, not a claim that it is a
+      single-valued semigroup homomorphism.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Var Name="HolonomyInfoClass"/>
+    <Returns>An information class.</Returns>
+    <Description>
+      Information class for diagnostics from holonomy calculations, controlled
+      using SetInfoLevel.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="OnHolonomyCoords" Arg="coords, ct"/>
+    <Returns>A list of integers.</Returns>
+    <Description>
+      Applies cascade ct to a holonomy coordinate tuple. Each output
+      coordinate is computed from the corresponding input coordinate and the
+      dependency function evaluated on the original input prefix, rather than
+      on the already transformed prefix.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="HolonomyComponentActions" Arg="sk, s, CP"/>
+    <Returns>A list of transformations.</Returns>
+    <Description>
+      Computes the component actions of s for a complete tile chain CP in sk.
+      Uses a dominating chain for the image of CP and encodes each action in
+      the relevant coordinate slot; unused levels initially have identity
+      actions.
+    </Description>
+  </ManSection>
+</Section>
+
+<Section Label="additional-api-8"><Heading>Relations, congruences and emulation</Heading>
+The relation utilities use set-valued HashMaps from the datastructures package. For the covering constructions, state and transformation relations must satisfy the relevant compatibility conditions; constructing two maps alone does not establish a surjective relational morphism.
+<P/>
+  <ManSection>
+    <Func Name="ImageOfHashMapRelation" Arg="hmr"/>
+    <Returns>A GAP set.</Returns>
+    <Description>
+      For a HashMap from keys to lists of related values, returns the union of
+      the value lists, with duplicates removed.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="InvertHashMapRelation" Arg="hmr"/>
+    <Returns>A HashMap.</Returns>
+    <Description>
+      Reverses the relation: for each value occurring in the input, stores the
+      set of original keys related to it. Empty image sets contribute no keys
+      to the inverse.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="IsInjectiveHashMapRelation" Arg="hmr"/>
+    <Returns>true or false.</Returns>
+    <Description>
+      Checks pairwise disjointness of the images of distinct keys of a
+      set-valued HashMap. A key may have several images or an empty image;
+      this test alone does not establish that the relation is a total
+      injective function.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="ElementwiseProduct" Arg="A, B, binop"/>
+    <Returns>A GAP set.</Returns>
+    <Description>
+      The set of all binop(a,b) for a in A and b in B, with duplicate results
+      removed.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="IsTSRelMorph" Arg="theta, phi, Sact, Tact"/>
+    <Returns>true or false.</Returns>
+    <Description>
+      For set-valued HashMaps theta on source states and phi on source
+      transformations, checks that every Tact(y,t) for y in theta[x] and t in
+      phi[s] belongs to theta[Sact(x,s)]. Requires all source-action results
+      to have entries. Prints the first failed compatibility check. Does not
+      separately establish totality, nonempty images, surjectivity or the
+      semigroup multiplication condition.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="IsSgpRelMorph" Arg="phi, Smul, Tmul"/>
+    <Returns>true or false.</Returns>
+    <Description>
+      Checks that every product Tmul(u,v), with u in phi[s1] and v in phi[s2],
+      belongs to phi[Smul(s1,s2)] for all source keys s1 and s2. Source
+      products must have entries. Reports the first failure; does not
+      separately test totality, nonempty images or surjectivity.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="StateSetCongruence" Arg="gens, seeds"/>
+    <Returns>A sorted list of sorted classes.</Returns>
+    <Description>
+      Computes the finest equivalence relation on
+      [1..DegreeOfTransformationCollection(gens)] invariant under the
+      transformations in gens that identifies all points within each seed set.
+      Supply a nonempty transformation collection and pairwise disjoint
+      nonempty seed subsets of the state set. Missing points are initially
+      singletons. Repeatedly merges classes whose identifications are forced
+      by the generator actions until stable. The result is a state-set
+      congruence, not a congruence on semigroup elements.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="ThetaForPermutationResets" Arg="n"/>
+    <Returns>A HashMap.</Returns>
+    <Description>
+      For every x in [1..n], stores [1..n] with x removed. Intended for the
+      permutation-reset covering construction; use n greater than one for
+      nonempty state images.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="PhiForPermutationResets" Arg="S"/>
+    <Returns>A HashMap.</Returns>
+    <Description>
+      For each transformation in S, stores a singleton containing it if it is
+      a permutation, otherwise the constant transformations to points outside
+      its image on the common state set. The construction uses
+      DegreeOfTransformationSemigroup(S) for the degree of that state set.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="ThetaForCongruence" Arg="partition"/>
+    <Returns>A HashMap.</Returns>
+    <Description>
+      Maps each point to the singleton containing the index of its class in
+      the supplied partition. Classes must be disjoint and cover the intended
+      domain.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="PhiForCongruence" Arg="partition, S"/>
+    <Returns>A HashMap.</Returns>
+    <Description>
+      For each transformation in the collection S, stores the singleton
+      containing its induced transformation on partition-class indices.
+      Requires the partition to be invariant under every supplied
+      transformation; this function does not check that condition.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="ThetaForConstant" Arg="states"/>
+    <Returns>A HashMap.</Returns>
+    <Description>
+      Maps each supplied state to [1], a singleton image.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="PhiForConstant" Arg="transformations"/>
+    <Returns>A HashMap.</Returns>
+    <Description>
+      Maps each supplied transformation to a singleton containing
+      IdentityTransformation.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="ThetaForLocalMonoid" Arg="states, e"/>
+    <Returns>A HashMap.</Returns>
+    <Description>
+      Maps each state x to the singleton containing x^e. Intended for an
+      idempotent e defining a local monoid.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="PhiForLocalMonoid" Arg="transformations, e"/>
+    <Returns>A HashMap.</Returns>
+    <Description>
+      Maps each transformation s to the singleton containing e*s*e. Intended
+      for idempotent e. The sandwich construction by itself does not prove the
+      compatibility conditions of a relational morphism.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="Psi" Arg="theta"/>
+    <Returns>A HashMap.</Returns>
+    <Description>
+      Constructs lifts of source states as pairs [y,z], one for each y related
+      to x by theta; z is the position of x in the sorted inverse image of y.
+      State labels are positive integers.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="Mu" Arg="theta, phi"/>
+    <Returns>A HashMap.</Returns>
+    <Description>
+      Constructs a list of two-level cascade lifts for each source
+      transformation s, one for each transformation related to s by phi. The
+      first component is the target action and the second uses the ordered
+      inverse images of theta as local coordinate domains. Requires compatible
+      state and transformation relations and target state labels in [1..n],
+      where n is the size of the image of theta.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="TestEmulationWithMorphism" Arg="S, theta, phi"/>
+    <Returns>true or false.</Returns>
+    <Description>
+      Checks action compatibility of the supplied relations, constructs
+      Psi(theta) and Mu(theta,phi), and checks action compatibility of the
+      resulting emulation and its inverse relations. Intended for finite
+      transformation semigroups and appropriate covering relations. Diagnostic
+      sizes are computed when the success information message is evaluated and
+      may be expensive.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="TestEmulation" Arg="S"/>
+    <Returns>true or false.</Returns>
+    <Description>
+      Calls TestEmulationWithMorphism using ThetaForPermutationResets and
+      PhiForPermutationResets for S. Intended for the permutation-reset
+      covering construction.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Var Name="EmulationInfoClass"/>
+    <Returns>An information class.</Returns>
+    <Description>
+      Controls progress and diagnostic output of the emulation tests. Use
+      SetInfoLevel with level 1 to see the reported failure stage or size
+      information.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="ThetaForHolonomy" Arg="sk"/>
+    <Returns>A HashMap.</Returns>
+    <Description>
+      Maps each original state of sk to the set of first coordinates of its
+      holonomy coordinate tuples. Enumerates the tile chains of each state;
+      intended for skeletons with at least one holonomy coordinate level.
+    </Description>
+  </ManSection>
+</Section>
+
+<Section Label="additional-api-9"><Heading>Visualizing actions and skeletons</Heading>
+The drawing functions return source strings for Graphviz or TikZ, not rendered images. External visualization facilities are needed only to render the strings.
+<P/>
+  <ManSection>
+    <Func Name="DotSemigroupAction" Arg="s, points, act"/>
+    <Returns>A DOT string.</Returns>
+    <Description>
+      Represents the action of the generators of s on the supplied list of
+      points or other objects, with edges given by act(object,generator). The
+      list should be invariant under these actions, with distinct entries.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="DotSemigroupActionWithNames" Arg="s, points, act, nodenames, generatornames"/>
+    <Returns>A DOT string.</Returns>
+    <Description>
+      As DotSemigroupAction, with explicit labels in the order of the supplied
+      points and semigroup generators.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="DotSkeletonForwardOrbit" Arg="sk[, params]"/>
+    <Returns>A DOT string.</Returns>
+    <Description>
+      Represents the generator-labelled orbit graph on ForwardOrbit(sk),
+      grouping subsets by strongly connected component. An optional record is
+      accepted; the states field is currently ignored.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="DotSkeleton" Arg="sk[, params]"/>
+    <Returns>A DOT string.</Returns>
+    <Description>
+      Represents the skeleton and its subset structure in Graphviz DOT syntax.
+      The optional record can include states, a list of state labels, and
+      symbols, a list of generator labels; see the implementation for the
+      remaining drawing parameters.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="DotSubductionEquivalencePoset" Arg="sk[, params]"/>
+    <Returns>A DOT string.</Returns>
+    <Description>
+      Represents the subduction cover relation on the forward-orbit
+      equivalence classes, using the class representatives. An optional record
+      can specify state labels in states.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="DotChainActions" Arg="sk, t"/>
+    <Returns>A DOT string.</Returns>
+    <Description>
+      Draws the action of t on the chain/coordinate structure of the skeleton
+      sk using DOT syntax.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="TikzChainActions" Arg="sk, t"/>
+    <Returns>A string of TikZ source.</Returns>
+    <Description>
+      Draws the chain/coordinate actions of t as TikZ source rather than DOT.
+      Rendering requires a suitable LaTeX installation.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="DotRepPermutatorGroups" Arg="sk[, params]"/>
+    <Returns>A list of DOT strings.</Returns>
+    <Description>
+      Draws the permutator groups of the representative sets. The optional
+      record supports state labels (states) and generator labels (symbols).
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="DotRepHolonomyGroups" Arg="sk[, params]"/>
+    <Returns>A list of DOT strings.</Returns>
+    <Description>
+      Draws the holonomy groups of the representative sets, with actions on
+      tiles. The optional record supports state labels (states) and generator
+      labels (symbols).
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="SplashList" Arg="dotlist"/>
+    <Returns>Nothing.</Returns>
+    <Description>
+      Calls Splash on every string in dotlist. Requires a working installation
+      providing Splash and the associated visualization facilities; these are
+      not required to generate DOT strings.
+    </Description>
+  </ManSection>
+
+  <ManSection>
+    <Func Name="DotCascadeAction" Arg="ct[, label]"/>
+    <Returns>A DOT string.</Returns>
+    <Description>
+      Draws the coordinate-prefix tree of cascade ct, with each edge labelled
+      by the image of its coordinate under the dependency at that prefix. The
+      optional string label is printed in a box above the tree.
+    </Description>
+  </ManSection>
+</Section>
