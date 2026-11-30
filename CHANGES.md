@@ -184,9 +184,11 @@
 
 ## 0.7.5 (2013-03-13)
 
--     Mixed components are allowed again, with minimal code changes. Further cleanups following the DependencyFunction separation. New test case for checking lifting as well.
-- 0.7.4.
--     Dependency functions are now separated for each level, thus cascades become tuples of dependency functions. Exactly as described mathematically.
+- Mixed components are allowed again, with minimal code changes. Further cleanups following the DependencyFunction separation. New test case for checking lifting as well.
+
+## 0.7.4 (2013-03-07)
+
+- Dependency functions are now separated for each level, thus cascades become tuples of dependency functions. Exactly as described mathematically.
 
 ## 0.7.3 (2013-03-05)
 
