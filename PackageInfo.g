@@ -1,5 +1,5 @@
 ##  <#GAPDoc Label="PKGVERSIONDATA">
-##  <!ENTITY VERSION "1.1.0">
+##  <!ENTITY VERSION "1.2.0">
 ##  <!ENTITY COPYRIGHTYEARS "2008-2025">
 ##  <#/GAPDoc>
 

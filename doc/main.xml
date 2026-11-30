@@ -48,10 +48,18 @@
 <#Include SYSTEM="fl.xml">
 </Chapter>
 
+<Chapter Label="ch:essential-dependency"><Heading>Essential-dependency lower bounds</Heading>
+<#Include SYSTEM="essential-dependency.xml">
+</Chapter>
+
 <Chapter Label="ch:holonomy"><Heading>Holonomy Decomposition</Heading>
 <#Include SYSTEM="holonomy.xml">
 </Chapter>
 
+
+<Chapter Label="ch:additional-api"><Heading>Additional mathematical and computational functions</Heading>
+<#Include SYSTEM="additional-api.xml">
+</Chapter>
 
 </Body>
 
