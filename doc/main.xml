@@ -53,7 +53,7 @@
 </Chapter>
 
 
-<Chapter Label="ch:lowerbound"><Heading>Essential-dependency lower bounds</Heading>
+<Chapter Label="ch:lowerbound"><Heading>Essential and critical dependency lower bounds</Heading>
 <#Include SYSTEM="lowerbound.xml">
 </Chapter>
 
