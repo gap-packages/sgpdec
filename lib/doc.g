@@ -5,13 +5,12 @@ SgpDecDocSourceFiles := ["../PackageInfo.g",
 MakeReadOnlyGVar("SgpDecDocSourceFiles");
 
 SgpDecMakeDoc := function()
-  MakeGAPDocDoc(
-    Concatenation(PackageInfo("sgpdec")[1]!.InstallationPath,"/doc"),
-    "main.xml",
-    SgpDecDocSourceFiles,
-    "SgpDec",
-    "MathJax",
-    "../../..");
+  local docdir;
+  docdir := Concatenation(PackageInfo("sgpdec")[1]!.InstallationPath, "/doc");
+  MakeGAPDocDoc(docdir, "main.xml", SgpDecDocSourceFiles, "SgpDec",
+                "MathJax", "../../..");
+  # the HTML refers to these, but they are not tracked
+  CopyHTMLStyleFiles(docdir);
 end;
 
 SgpDecRunManualExamples := function()

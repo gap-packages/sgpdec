@@ -1,0 +1,14 @@
+# generated documentation
+/doc/chap*.html
+/doc/chap*.txt
+/doc/chooser.html
+/doc/main.*
+!/doc/main.xml
+/doc/manual.lab
+/doc/manual.pdf
+/doc/manual.six
+/doc/SGPDECbib.xml.bib
+
+# style files copied in by GAPDoc
+/doc/*.css
+/doc/*.js
