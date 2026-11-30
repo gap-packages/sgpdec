@@ -8,12 +8,20 @@ no intermediate progress; level 1 reports every increase and a complete
 witness chain; level 2 additionally reports preparation, test-count
 heartbeats, and elapsed times.
 
+For interactive progress reporting, set the information level to 1 before
+calling the function. The executable examples below use level 0 during
+calculations so that elapsed times do not enter their expected output.
+
 <Example><![CDATA[
 gap> LoadPackage("SgpDec");;
 gap> sk := Skeleton(FullTransformationSemigroup(4));;
 gap> SetInfoLevel(InfoEssentialDependency, 1);;
-gap> lower := MaxChainOfEssentialDependency(sk);;
+gap> InfoLevel(InfoEssentialDependency);
+1
 gap> SetInfoLevel(InfoEssentialDependency, 0);;
+gap> lower := MaxChainOfEssentialDependencyWithProgress(sk, rec()).lower;;
+gap> lower;
+3
 ]]></Example>
 
 <P/>
@@ -25,12 +33,15 @@ It returns a record with fields <C>lower</C>, <C>upper</C>, <C>exact</C>,
 blists in SgpDec's usual convention.
 
 
+For detailed interactive progress, set the information level to 2 and
+optionally add <C>progressFile := "lowerbound-progress.log"</C> to the
+options record. The following example checks the numerical result without
+printing variable timing information or creating a progress file.
+
 <Example><![CDATA[
-gap> SetInfoLevel(InfoEssentialDependency, 2);;
-gap> r := MaxChainOfEssentialDependencyWithProgress(sk,
->      rec(useHolonomy := true, heartbeatPairs := 100,
->          progressFile := "lowerbound-progress.log"));;
 gap> SetInfoLevel(InfoEssentialDependency, 0);;
+gap> r := MaxChainOfEssentialDependencyWithProgress(sk,
+>      rec(useHolonomy := true, heartbeatPairs := 100));;
 gap> r.lower;
 3
 ]]></Example>

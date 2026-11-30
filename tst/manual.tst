@@ -23,6 +23,7 @@ gap> SgpDecRunManualExamples();
 # Running list 19 . . .
 # Running list 20 . . .
 # Running list 21 . . .
+# Running list 22 . . .
 
 #
 gap> STOP_TEST( "Sgpdec package: manual.tst", 10000);

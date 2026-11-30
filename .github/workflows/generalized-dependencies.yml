@@ -1,15 +1,29 @@
 name: Generalized dependency chains
 on:
   push:
-    branches: [feature/generalized-dependency-chains]
+    branches: [feature/generalized-dependency-chains, feature/orbit-class-dependencies]
   pull_request:
-    branches: [feature/generalized-dependency-chains]
+    branches: [feature/generalized-dependency-chains, feature/orbit-class-dependencies]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  finite-model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        id: checkout
+      - name: Independent generalized finite-model checks
+        run: python3 generalized-dependencies/tests/verify_model.py
+      - name: Independent kernel-translator finite-model checks
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' && (github.ref_name == 'feature/orbit-class-dependencies' || github.head_ref == 'feature/orbit-class-dependencies' || hashFiles('generalized-dependencies/orbit-classes/tests/test_kernel_model.py') != '') }}
+        run: python3 generalized-dependencies/orbit-classes/tests/test_kernel_model.py
+      - name: Independent orbit-class finite-model checks
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' && (github.ref_name == 'feature/orbit-class-dependencies' || github.head_ref == 'feature/orbit-class-dependencies' || hashFiles('generalized-dependencies/orbit-classes/tests/test_orbit_classes_model.py') != '') }}
+        run: python3 generalized-dependencies/orbit-classes/tests/test_orbit_classes_model.py
   native:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -24,14 +38,22 @@ jobs:
           GAP_PKGS_TO_BUILD: "datastructures digraphs json io profiling orb semigroups"
           GAPBRANCH: ${{ matrix.gap-branch }}
       - uses: gap-actions/build-pkg@v1
+        id: build
       - name: Existing SgpDec regressions
         uses: gap-actions/run-pkg-tests@v3
-      - name: Independent finite-model checks
-        run: python3 generalized-dependencies/tests/verify_model.py
       - name: Native generalized regression suite
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: bash generalized-dependencies/run_tests.sh "$GITHUB_WORKSPACE"
+      - name: Native kernel-translator and orbit-class regression suites
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && (github.ref_name == 'feature/orbit-class-dependencies' || github.head_ref == 'feature/orbit-class-dependencies' || hashFiles('generalized-dependencies/orbit-classes/run_orbit_tests.sh') != '') }}
+        working-directory: generalized-dependencies/orbit-classes
+        run: |
+          printf 'SetPackagePath("sgpdec", "%s");;\nRead("tests/test_kernel.g");;\nRead("tests/test_orbit_classes.g");;\nQUIT_GAP(0);\n' "$GITHUB_WORKSPACE" | gap -q -b -r --quitonbreak -o 8g 2>&1 | tee native_orbit_regressions.log
+          grep -q '^KERNEL REGRESSIONS PASSED' native_orbit_regressions.log
+          grep -q '^ORBIT CLASS REGRESSIONS PASSED' native_orbit_regressions.log
+        shell: bash
       - name: Compare with the pinned advanced implementation
-        if: matrix.gap-branch == 'stable-4.14'
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && matrix.gap-branch == 'stable-4.14' }}
         run: |
           git worktree add --detach "$RUNNER_TEMP/sgpdec-advanced" 748e3e9179493671a5327e3c8180c578fc819c32
           timeout 20m bash generalized-dependencies/compare.sh "$RUNNER_TEMP/sgpdec-advanced" "$GITHUB_WORKSPACE"
@@ -44,4 +66,5 @@ jobs:
             generalized-dependencies/native_test.log
             generalized-dependencies/native_test_runner.g
             generalized-dependencies/comparison/
+            generalized-dependencies/orbit-classes/native_orbit_regressions.log
           if-no-files-found: warn
