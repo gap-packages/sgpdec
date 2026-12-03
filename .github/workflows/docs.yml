@@ -19,14 +19,30 @@ concurrency:
 jobs:
   manual:
     name: Build manuals
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v7
       - uses: gap-actions/setup-gap@v3
       - run: |
           cd $GAPROOT/pkg
-          ../bin/BuildPackages.sh --strict datastructures digraphs orb semigroups
+          ../bin/BuildPackages.sh --strict datastructures digraphs io orb semigroups
+      - name: Register the checked-out SgpDec package
+        run: |
+          ln -s "$GITHUB_WORKSPACE" "$GAPROOT/pkg/sgpdec-ci"
+          echo "SGPDEC_DOC_PACKAGE_PATH=$GAPROOT/pkg/sgpdec-ci" >> "$GITHUB_ENV"
+          echo "GAP=gap -A -r --quitonbreak" >> "$GITHUB_ENV"
+      - name: Verify package loading before building the manual
+        run: |
+          gap -A -r -q -b --quitonbreak <<'GAP'
+          SetPackagePath("sgpdec", GAPInfo.SystemEnvironment.SGPDEC_DOC_PACKAGE_PATH);;
+          if LoadPackage("sgpdec") <> true then
+            DisplayPackageLoadingLog(PACKAGE_DEBUG);
+            Error("Cannot load the checked-out SgpDec package");
+          fi;
+          Print("SgpDec package: ", PackageInfo("sgpdec")[1].InstallationPath, "\n");
+          QUIT_GAP(0);
+          GAP
       - uses: gap-actions/build-pkg-docs@v2
         with:
           use-latex: 'true'

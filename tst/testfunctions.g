@@ -1,6 +1,11 @@
 #this gives some readable titles
 SgpDecTestInstall := function()
-local test;
+local tstdir, test, tests;
+  tstdir := Concatenation(PackageInfo("sgpdec")[1]!.InstallationPath, "/tst/");
+  # the manual examples extracted by AutoDoc, their number varies
+  tests := Filtered(DirectoryContents(tstdir),
+                    name -> StartsWith(name, "sgpdec") and EndsWith(name, ".tst"));
+  Sort(tests);
   for test in
       ["emulation",
        "surmorphism",
@@ -19,12 +24,13 @@ local test;
        "holonomy",
        "cartesianenum",
        "viz",
-       "straightword",
-       "manual"
+       "straightword"
       ] do
-    Test(Concatenation(PackageInfo("sgpdec")[1]!.InstallationPath,
-                       "/tst/",test,
-                       ".tst"),
+    Add(tests, Concatenation(test, ".tst"));
+  od;
+
+  for test in tests do
+    Test(Concatenation(tstdir, test),
          rec(compareFunction := "uptowhitespace",
              showProgess:=true));;
   od;

@@ -1,9 +1,9 @@
 name: Generalized dependency chains
 on:
   push:
-    branches: [feature/generalized-dependency-chains, feature/orbit-class-dependencies]
+    branches: [feature/generalized-dependency-chains, feature/orbit-class-dependencies, integration/dependency-autodoc, master]
   pull_request:
-    branches: [feature/generalized-dependency-chains, feature/orbit-class-dependencies]
+    branches: [feature/generalized-dependency-chains, feature/orbit-class-dependencies, master]
   workflow_dispatch:
 permissions:
   contents: read

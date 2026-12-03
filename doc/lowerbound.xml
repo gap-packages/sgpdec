@@ -1,3 +1,6 @@
+<Chapter Label="ch:lowerbound">
+<Heading>Essential and critical dependency lower bounds</Heading>
+
 <Section Label="lowerbound-mathematics"><Heading>Dependency chains and complexity lower bounds</Heading>
 
 Let <M>(X,S)</M> be a finite transformation semigroup and <M>c(S)</M> its
@@ -93,7 +96,24 @@ actual descending identities in <M>S</M> for its witnesses.
   final witness as <C>Maximum Chain Found:</C> followed by the image chain,
   and returns its length. The search may stop at a certified complexity
   upper bound. For the record-valued interface see
-  <Ref Func="MaxChainOfEssentialDependencyWithProgress"/>.</Description>
+  <Ref Func="MaxChainOfEssentialDependencyWithProgress"/>.
+  <P/>For the full transformation monoid on four points the bound is 3,
+  which is its known complexity. The following example uses the
+  traditional full-group interfaces.
+  <Example><![CDATA[
+gap> SgpDecFiniteSetDisplayOn();;
+gap> SetInfoLevel(InfoEssentialDependency, 0);;
+gap> sk := Skeleton(FullTransformationSemigroup(4));;
+gap> Size(IdempotentsForSubset(sk, FiniteSet([1,2,3],4)));
+3
+gap> StructureDescription(EssentialDependencyGroup(sk,
+>      FiniteSet([1,2,3,4],4), FiniteSet([1,2,3],4)));
+"S3"
+gap> MaxChainOfEssentialDependency(sk);
+Maximum Chain Found:{1,2,3,4} -> {1,2,3} -> {1,2}
+3
+]]></Example>
+  </Description>
 </ManSection>
 <ManSection>
   <Func Name="MaxChainCriticalDependencies" Arg="sk"/>
@@ -644,3 +664,5 @@ and verified witnesses, not just group orders or timings, when testing
 backends against one another.
 
 </Section>
+
+</Chapter>

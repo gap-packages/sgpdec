@@ -1,3 +1,5 @@
+<Chapter Label="ch:holonomy"><Heading>Holonomy Decomposition</Heading>
+
 <Section Label="finiteset"><Heading>Finite Sets</Heading>
 <Cite Key="holonomy_arxiv"/>
 The holonomy decomposition works by a detailed analysis how semigroup <M>S</M> acts on a set <M>X</M> and some of its subsets.
@@ -10,7 +12,7 @@ can create, display and act on finite sets.
 </Section>
 
 <Section Label="skeleton"><Heading>Skeleton</Heading>
-The skeleton of a transformation semigroup is a data structure containing information about the action on the state set. For instance, the set of images, their strongly connected components and mapping between and within these components. These details are calculated by the <Package>Semigrops</Package> package.
+The skeleton of a transformation semigroup is a data structure containing information about the action on the state set. For instance, the set of images, their strongly connected components and mapping between and within these components. These details are calculated by the <Package>Semigroups</Package> package.
 <#Include Label="Skeleton">
 <#Include Label="ExtendedImageSet">
 <#Include Label="SortedExtendedImageSet">
@@ -47,3 +49,5 @@ The <Ref Func="Skeleton"/> already contains lots of information on the component
 
 
 </Section>
+
+</Chapter>

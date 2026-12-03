@@ -1,3 +1,5 @@
+<Chapter Label="ch:cascade"><Heading>Cascade Products of Permutation Groups and Transformation Semigroups</Heading>
+
 <E>Cascade products</E> are transformation semigroups and permutation groups built from smaller components of the same kind using only unidirectional connections.
 The connections are explicitly represented by functions, generalizing the usual products (semidirect, wreath).
 In other words, with cascade products one can build substructures of the iterated wreath product directly, without constructing the wreath product itself, which is usually prohibitively large.
@@ -68,3 +70,5 @@ For displaying the details (the dependency) maps <Ref Func="Display" BookName="r
 
     <#Include Label="DotCascade">
 </Section>
+
+</Chapter>

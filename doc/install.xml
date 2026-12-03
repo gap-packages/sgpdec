@@ -1,3 +1,5 @@
+<Chapter Label="ch:install"><Heading>The &SgpDec; package</Heading>
+
 <Section Label="install"><Heading>Installing &SgpDec;</Heading>
 <Package>SgpDec</Package> is currently hosted on GitHub, as a member project of the gap-packages virtual organization.
 The latest release and the Git repository can be found at
@@ -33,8 +35,23 @@ This also loads the packages that <Package>SgpDec</Package> depends on.
  <HorLine/>
  <HorLine/>
   <Row>
+   <Item><Package>GAPDoc</Package> (at least 1.6.6)</Item>
+   <Item>Documentation and utilities</Item>
+  </Row>
+ <HorLine/>
+  <Row>
+   <Item><Package>orb</Package> (at least 4.9.0)</Item>
+   <Item>Orbit calculations</Item>
+  </Row>
+ <HorLine/>
+  <Row>
+   <Item><Package>datastructures</Package> (at least 0.3.0)</Item>
+   <Item>Data structures including hash maps</Item>
+  </Row>
+ <HorLine/>
+  <Row>
    <Item> <URL Text="Semigroups">https://gap-packages.github.io/Semigroups/
-   </URL></Item>
+   </URL> (at least 5.2.0)</Item>
    <Item>Calculating with transformation semigroups</Item>
   </Row>
  <HorLine/>
@@ -42,7 +59,7 @@ This also loads the packages that <Package>SgpDec</Package> depends on.
   <Row>
    <Item> <URL Text="Viz">https://bitbucket.org/james-d-mitchell/viz
    </URL></Item>
-   <Item>Visualising by GrapViz and LaTeX (optional)</Item>
+   <Item>Visualising by Graphviz and LaTeX (optional)</Item>
   </Row>
  <HorLine/>
 </Table>
@@ -54,16 +71,22 @@ DisplayPackageLoadingLog(PACKAGE_DEBUG);
 </Section>
 
 <Section Label="doc"><Heading>Compiling the documentation</Heading>
-  To compile the documentation use <Ref Func="SgpDecMakeDoc"/>. If you want
-  to use the help system, it is essential that you compile the documentation.
-  <#Include Label="SgpDecMakeDoc">
+  To compile the documentation, run the following command in the package's
+  root directory. If you want to use the help system, it is essential that you
+  compile the documentation.
+<Log>
+&gt; gap makedoc.g
+</Log>
+  This requires the <Package>AutoDoc</Package> package. The resulting manuals
+  (HTML, PDF) can be found in the <C>doc</C> folder.
 </Section>
 
 <Section Label="testing"><Heading>Testing the installation</Heading>
     In this section we describe how to test that &SgpDec; is working as
     intended and produces correct results.  To test that &SgpDec; is installed correctly use
-    <Ref Func="SgpDecTestInstall"/> or <Ref Func="SgpDecRunManualExamples"/>.
+    <Ref Func="SgpDecTestInstall"/>.
 
     <#Include Label="SgpDecTestInstall">
-    <#Include Label="SgpDecRunManualExamples">
 </Section>
+
+</Chapter>
