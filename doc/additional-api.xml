@@ -1,3 +1,5 @@
+<Chapter Label="ch:additional-api"><Heading>Additional mathematical and computational functions</Heading>
+
 <Section Label="additional-api-1"><Heading>Finite sets and transformation notation</Heading>
 Finite sets in the following entries are blists on a common state set. Attractor-cycle notation is a compact representation of a transformation, not just of its restriction to cyclic points.
 <P/>
@@ -1438,3 +1440,5 @@ The drawing functions return source strings for Graphviz or TikZ, not rendered i
     </Description>
   </ManSection>
 </Section>
+
+</Chapter>

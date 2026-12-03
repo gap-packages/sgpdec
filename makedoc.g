@@ -1,11 +1,37 @@
-# Build the manual for this checkout, not another installed SgpDec version.
-if IsBound(GAPInfo.SystemEnvironment.SGPDEC_DOC_PACKAGE_PATH) then
-  SetPackagePath("sgpdec", GAPInfo.SystemEnvironment.SGPDEC_DOC_PACKAGE_PATH);
-elif IsExistingFile("PackageInfo.g") then
-  SetPackagePath("sgpdec", Filename(DirectoryCurrent(), ""));
+#############################################################################
+##
+##  makedoc.g
+##
+##  Builds the package documentation with AutoDoc/GAPDoc.
+##
+#############################################################################
+
+# AutoDoc 2025.12.19 predefines the VERSION entity used by the title page.
+if fail = LoadPackage("AutoDoc", ">= 2025.12.19") then
+    Error("AutoDoc 2025.12.19 or newer is required");
 fi;
-if LoadPackage("sgpdec") <> true then
-  DisplayPackageLoadingLog(PACKAGE_DEBUG);
-  Error("Cannot load SgpDec; check its installation and dependencies");
-fi;
-SgpDecMakeDoc();
+
+# Run this from the package's root directory: gap makedoc.g
+AutoDoc(rec(
+    gapdoc := rec(
+        main := "main",
+        files := ["doc/mansections.xml"],
+        gap_root_relative_path := true,
+    ),
+    extract_examples := true,
+    scaffold := rec(
+        includes := [
+            "install.xml",
+            "basic.xml",
+            "depfunc.xml",
+            "cascade.xml",
+            "fl.xml",
+            "essential-dependency.xml",
+            "holonomy.xml",
+            "additional-api.xml",
+        ],
+        bib := "SGPDECbib.xml",
+    ),
+));
+
+QuitGap();

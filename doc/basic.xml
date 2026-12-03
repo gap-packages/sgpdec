@@ -1,3 +1,5 @@
+<Chapter Label="ch:basic"><Heading>Basic usage examples</Heading>
+
  We consider hierarchical decompositions of finite transformation semigroups
  and permutation groups, where hierarchical means that there are only
  unidirectional connections among the components, or saying it algebraically,
@@ -114,3 +116,5 @@ gap> DisplayHolonomyComponents(SkeletonOf(S));
 
 
 </Section>
+
+</Chapter>
