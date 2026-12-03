@@ -10,185 +10,77 @@
 #
 gap> START_TEST("sgpdec06.tst");
 
-# doc/../doc/mansections.xml:585-600
-gap> SgpDecFiniteSetDisplayOn();
-gap> P := FiniteSet([1,5]);
-{1,5}
-gap> Size(P);
-5
-gap> Cardinality(P);
-2
-gap> FiniteSetSize(P);
-2
-gap> SizeBlist(P);
-2
-gap> SgpDecFiniteSetDisplayOff();
-gap> P;
-[ true, false, false, false, true ]
+# doc/lowerbound.xml:103-115
+gap> SgpDecFiniteSetDisplayOn();;
+gap> SetInfoLevel(InfoEssentialDependency, 0);;
+gap> sk := Skeleton(FullTransformationSemigroup(4));;
+gap> Size(IdempotentsForSubset(sk, FiniteSet([1,2,3],4)));
+3
+gap> StructureDescription(EssentialDependencyGroup(sk,
+>      FiniteSet([1,2,3,4],4), FiniteSet([1,2,3],4)));
+"S3"
+gap> MaxChainOfEssentialDependency(sk);
+Maximum Chain Found:{1,2,3,4} -> {1,2,3} -> {1,2}
+3
 
-# doc/../doc/mansections.xml:602-608
-gap> P := FiniteSet([1,2],111);;
-gap> Cardinality(P);
-2
-gap> Size(P);
-111
+# doc/lowerbound.xml:199-211
+gap> LoadPackage("SgpDec");;
+gap> SetInfoLevel(InfoEssentialDependency, 0);;
+gap> lbsk := Skeleton(FullTransformationSemigroup(4));;
+gap> lbr := MaxChainOfEssentialDependencyWithProgress(lbsk,
+>           rec(certifiedUpper := 3));;
+gap> [lbr.lower, lbr.upper, lbr.exact, Length(lbr.path)];
+[ 3, 3, true, 3 ]
+gap> lbr := MaxChainOfEssentialDependencyWithProgress(lbsk,
+>           rec(useHolonomy := true, heartbeatPairs := 100));;
+gap> lbr.lower;
+3
 
-# doc/../doc/mansections.xml:863-873
-gap> SgpDecFiniteSetDisplayOn();
-gap> P := FiniteSet([2,3]);
-{2,3}
-gap> t := Transformation([1,1,4,3]);;
-gap> OnFiniteSet(P,t);
-{1,4}
-gap> SgpDecFiniteSetDisplayOff();
-gap> OnFiniteSet(P,t*t);
-[ true, false, true ]
-
-# doc/../doc/mansections.xml:1004-1008
-gap> Skeleton(FullTransformationSemigroup(4));
-<skeleton of Monoid( [ Transformation( [ 2, 3, 4, 1 ] ), Transformation( [ 2, \
-1 ] ), Transformation( [ 1, 2, 3, 1 ] ) ] )>
-
-# doc/../doc/mansections.xml:562-570
-gap> S := Semigroup(Transformation([1,1,3,3]));
-<commutative transformation semigroup of degree 4 with 1 generator>
-gap> sk := Skeleton(S);;
-gap> FiniteSet([1,3],4) in ExtendedImageSet(sk);
+# doc/lowerbound.xml:230-237
+gap> lbM := SymmetricGroup(4);;
+gap> lbP := Group((1,2)(3,4));;
+gap> Size(NormalClosure(lbM, lbP));
+4
+gap> GreatestCriticalLowerGroup(lbM, lbP) = lbP;
 true
-gap> FiniteSet([2,3],4) in ExtendedImageSet(sk);
-false
 
-# doc/../doc/mansections.xml:1019-1027
-gap> SgpDecFiniteSetDisplayOn();
-gap> S := Semigroup(Transformation([1,1,3,3]));
-<commutative transformation semigroup of degree 4 with 1 generator>
-gap> sk := Skeleton(S);;
-gap> SortedExtendedImageSet(sk);
-[ {1,2,3,4}, {1,3}, {1}, {2}, {3}, {4} ]
-gap> SgpDecFiniteSetDisplayOff();
+# doc/lowerbound.xml:293-303
+gap> lbsk := Skeleton(FullTransformationSemigroup(3));;
+gap> lbctx := DependencySearchContext(lbsk);;
+gap> lbU := FiniteSet([1,2,3],3);; lbV := FiniteSet([1,2],3);;
+gap> lbG := lbctx.FullGroup(lbctx.index[lbU]);;
+gap> lbedge := DependencyGroupMap(lbctx, lbU, lbV);;
+gap> Size(lbedge.Essential(lbG));
+2
+gap> lbedge.Critical(lbG) = lbctx.FullGroup(lbctx.index[lbV]);
+true
 
-# doc/../doc/mansections.xml:988-994
-gap> SgpDecFiniteSetDisplayOn();
-gap> sk := Skeleton(Semigroup(Transformation([1,1,1])));;
-gap> Singletons(sk);
-[ {1}, {2}, {3} ]
-gap> SgpDecFiniteSetDisplayOff();
+# doc/lowerbound.xml:486-497
+gap> lbsk := Skeleton(FullTransformationSemigroup(3));;
+gap> lbr := MaxChainOfEssentialDependencyGeneralWithProgress(lbsk);;
+gap> [lbr.lower, lbr.upper, lbr.chainExact, lbr.exact];
+[ 2, 2, true, true ]
+gap> Length(lbr.identities) = lbr.lower;
+true
+gap> lbr := MaxChainCriticalDependenciesGeneralWithProgress(lbsk,
+>           rec(maxTests := 0, useHolonomy := false));;
+gap> [lbr.lower, lbr.tests, lbr.exhausted];
+[ 1, 0, false ]
 
-# doc/../doc/mansections.xml:815-821
-gap> SgpDecFiniteSetDisplayOn();
-gap> sk := Skeleton(Semigroup(Transformation([6,2,6,6,6,2])));;
-gap> NonImageSingletons(sk);
-[ {1}, {3}, {4}, {5}, {6} ]
-gap> SgpDecFiniteSetDisplayOff();
-
-# doc/../doc/mansections.xml:935-942
-gap> SgpDecFiniteSetDisplayOn();
-gap> S := Semigroup([Transformation([6,2,6,5,6,2])],Transformation([3,3,3,2,1,3]));;
-gap> sk := Skeleton(S);;
-gap> RepresentativeSets(sk);
-[ [ {1,2,3,4,5,6} ], [ {2,5,6}, {1,2,3} ], [ {2,6}, {1,3} ], [ {3} ] ]
-gap> SgpDecFiniteSetDisplayOff();
-
-# doc/../doc/mansections.xml:793-803
-gap> SgpDecFiniteSetDisplayOn();
-gap> S := FullTransformationSemigroup(5);;
-gap> sk := Skeleton(S);;
-gap> RepresentativeSets(sk);
-[ [ {1,2,3,4,5} ], [ {1,2,3,4} ], [ {1,2,3} ], [ {1,3} ], [ {1}] ]
-gap> sk2 := MakeRepresentative(sk, FiniteSet([2,3,4],5));;
-gap> RepresentativeSets(sk2);
-[ [ {1,2,3,4,5} ], [ {1,2,3,4} ], [ {2,3,4} ], [ {1,3} ], [ {1}] ]
-gap> SgpDecFiniteSetDisplayOff();
-
-# doc/../doc/mansections.xml:733-740
-gap> SgpDecFiniteSetDisplayOn();
-gap> S := Semigroup([Transformation([6,2,6,5,6,2])],Transformation([3,3,3,2,1,3]));;
-gap> sk := Skeleton(S);;
-gap> RepresentativeSets(sk);
-[ [ {1,2,3,4,5,6} ], [ {2,5,6}, {1,2,3} ], [ {2,6}, {1,3} ], [ {3} ] ]
-gap> SgpDecFiniteSetDisplayOff();
-
-# doc/../doc/mansections.xml:533-550
-gap> T := FullTransformationMonoid(4);
-<full transformation monoid of degree 4>
-gap> Generators(T);
-[ Transformation( [ 2, 3, 4, 1 ] ), Transformation( [ 2, 1 ] ),
-  Transformation( [ 1, 2, 3, 1 ] ) ]
-gap> sk := Skeleton(T);;
-gap> EvalWordInSkeleton(sk,[]);
-()
-gap> EvalWordInSkeleton(sk,[1]);
-Transformation( [ 2, 3, 4, 1 ] )
-gap> EvalWordInSkeleton(sk,[2]);
-Transformation( [ 2, 1 ] )
-gap> EvalWordInSkeleton(sk,[3]);
-Transformation( [ 1, 2, 3, 1 ] )
-gap> EvalWordInSkeleton(sk,[1,2,3]);
-Transformation( [ 1, 3, 1, 2 ] )
-
-# doc/../doc/mansections.xml:1057-1063
-gap> SgpDecFiniteSetDisplayOn();
-gap> sk := Skeleton(FullTransformationSemigroup(5));;
-gap> TilesOf(sk, FiniteSet([1,2,4],5));
-[ {1,2}, {1,4}, {2,4} ]
-gap> SgpDecFiniteSetDisplayOff();
-
-# doc/../doc/mansections.xml:1040-1047
-gap> SgpDecFiniteSetDisplayOn();
-gap> sk := Skeleton(FullTransformationSemigroup(3));;
-gap> Chains(sk);
-[ [ {1,2,3}, {1,2}, {1} ], [ {1,2,3}, {1,3}, {1} ], [ {1,2,3}, {1,2}, {2} ],
-  [ {1,2,3}, {2,3}, {2} ], [ {1,2,3}, {1,3}, {3} ], [ {1,2,3}, {2,3}, {3} ] ]
-gap> SgpDecFiniteSetDisplayOff();
-
-# doc/../doc/mansections.xml:499-509
-gap> DisplayHolonomyComponents(Skeleton(Semigroup(
->                 [Transformation([1,1,2,3,5,4]),
->                  Transformation([3,4,1,6,1,5])])));
-1: 2
-2: 3
-3: 3
-4: 3 (4,A4)
-5: (3,S3)
-6: (2,C2)
-
-# doc/../doc/mansections.xml:156-161
-gap> S := Semigroup([Transformation([2,2,1,3,4]), Transformation([2,1,4,3,5])]);;
-gap> sk := Skeleton(S);;
-gap> AsHolonomyPoint(AsHolonomyCoords(1,sk),sk);
-1
-
-# doc/../doc/mansections.xml:137-144
-gap> S := Semigroup([Transformation([2,2,1,3,4]), Transformation([2,1,4,3,5])]);;
-gap> sk :=Skeleton(S);;
-gap> ct := AsHolonomyCascade(Generators(S)[1], sk);
-<trans cascade with 5 levels with (2, 2, 2, 2, 2) pts, 17 dependencies>
-gap> AsHolonomyTransformation(ct, sk);
-Transformation( [ 2, 2, 1, 3, 4 ] )
-
-# doc/../doc/mansections.xml:909-913
-gap> sk := Skeleton(FullTransformationSemigroup(5));;
-gap> PermutatorGroup(sk, FiniteSet([1,2,3],5));
-Group([ (2,3), (1,2), (1,2,3), (1,3,2), (1,3) ])
-
-# doc/../doc/mansections.xml:693-711
-gap> T4 := FullTransformationSemigroup(4);;
-gap> hcs := HolonomyCascadeSemigroup(T4);
-<cascade semigroup with 3 generators, 3 levels with (4, 3, 2) pts>
-gap> gens := Generators(hcs);
-[ <trans cascade with 3 levels with (4, 3, 2) pts, 3 dependencies>,
-  <trans cascade with 3 levels with (4, 3, 2) pts, 11 dependencies>,
-  <trans cascade with 3 levels with (4, 3, 2) pts, 10 dependencies> ]
-gap> surhom := HomomorphismTransformationSemigroup(hcs);
-MappingByFunction( <cascade semigroup with 3 generators, 3 levels with (4, 3, \
-2) pts>, <transformation semigroup of degree 4 with 3 generators>
- , function( ct ) ... end )
-gap> Image(surhom, gens[1]*gens[2]);
-Transformation( [ 1, 3, 4, 2 ] )
-gap> T := Range(surhom);
-<transformation semigroup of degree 4 with 3 generators>
-gap> Size(T);
-256
+# doc/lowerbound.xml:637-651
+gap> lbsk := Skeleton(FullTransformationSemigroup(3));;
+gap> lbopts := rec(translatorBackend := "kernel",
+>            inventoryBackend := "orbit-classes",
+>            groupBackend := "lambda", useHolonomy := false);;
+gap> lbr := MaxChainCriticalDependenciesGeneralWithProgress(lbsk, lbopts);;
+gap> [lbr.lower, lbr.chainExact, lbr.exact];
+[ 2, true, true ]
+gap> lbr.inventoryBackend;
+"orbit-classes"
+gap> lbref := MaxChainCriticalDependenciesGeneralWithProgress(lbsk,
+>             rec(useHolonomy := false));;
+gap> lbr.lower = lbref.lower and lbref.chainExact;
+true
 
 #
 gap> STOP_TEST("sgpdec06.tst", 1);

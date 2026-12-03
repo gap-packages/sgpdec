@@ -44,6 +44,15 @@ jobs:
       - uses: gap-actions/run-pkg-tests@v4
         with:
           mode: onlyneeded
+      - name: Collect specialized dependency regression coverage
+        if: matrix.gap-version == '4.16'
+        shell: bash
+        run: |
+          bash generalized-dependencies/run_coverage_tests.sh \
+            "$GAPROOT/gap" \
+            /tmp/gaproot \
+            "/tmp/gaproot/pkg/$(basename "$PWD")" \
+            "$PWD/coverage"
       - uses: gap-actions/process-coverage@v3
       - uses: codecov/codecov-action@v6
         with:
