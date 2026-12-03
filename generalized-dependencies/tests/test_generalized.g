@@ -181,4 +181,5 @@ GDCheck(MaxChainCriticalDependencies(GDSk)=2,"legacy critical changed");
 GDCheck(MaxChainOfEssentialDependencyGeneralWithProgress(GDSk,rec(restrictedOnly:=true)).lower=1,"restricted reference mismatch");
 GDSk := Skeleton(GDProduct(3,2,false));
 GDCheck(MaxChainCriticalDependenciesGeneralWithProgress(GDSk,rec(restrictedOnly:=true)).lower=1,"restricted critical product mismatch");
+Read("tests/test_search_optimizations.g");
 Print("GENERALIZED REGRESSIONS PASSED\n");
