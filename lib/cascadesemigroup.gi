@@ -86,6 +86,9 @@ function(arg)
 end);
 
 #@ this is a brute force implementation - better one needed
+# used in FullCascadeSemigroup - it is tested through that
+# history: there was a research code that tried to be better, but then we needed
+# something that worked, thus the research was postponed
 InstallGlobalFunction(MonomialGenerators,
 function(comps, compdoms, depdoms, dom)
   local nr, pts, prefix, gens, nrgens,
