@@ -34,7 +34,6 @@ DeclareAttribute("SubductionEquivClassCoverRelation",IsSkeleton);
 DeclareAttribute("SubductionEquivClassRelation",IsSkeleton);
 DeclareAttribute("Depths",IsSkeleton);
 DeclareAttribute("DepthOfSkeleton",IsSkeleton);
-DeclareAttribute("Heights",IsSkeleton);
 DeclareAttribute("RepresentativeSets",IsSkeleton);
 DeclareGlobalFunction("RepresentativeSetsOnDepth");
 
