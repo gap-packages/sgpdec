@@ -22,7 +22,6 @@ DeclareGlobalFunction("HolonomySets2Ints");
 DeclareGlobalFunction("Interpret");
 DeclareAttribute("SkeletonOf", IsHolonomyCascadeSemigroup);
 DeclareGlobalFunction("HolonomyComponentActions");
-DeclareGlobalFunction("OldHolonomyComponentActions");
 DeclareGlobalFunction("HolonomyRelationalMorphism");
 #TODO, put these back as synonyms
 #DeclareGlobalFunction("UnderlyingSetsForHolonomyGroups");

@@ -287,7 +287,6 @@ local i,state,actions,depfuncs,cst, cascade,tilechain,holdom;
     od;
   fi;
   cascade := Cascade(HolonomyPermutationResetComponents(sk),depfuncs);
-  #SetRestrictedDomain(cascade, holdom);
   return cascade;
 end);
 
