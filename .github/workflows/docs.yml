@@ -46,6 +46,10 @@ jobs:
       - uses: gap-actions/build-pkg-docs@v2
         with:
           use-latex: 'true'
+      - name: 'Check that tst/sgpdecNN.tst match the manual examples'
+        run: |
+          git add --intent-to-add tst
+          git diff --exit-code -- tst
       - name: 'Upload documentation'
         uses: actions/upload-artifact@v7
         with:
