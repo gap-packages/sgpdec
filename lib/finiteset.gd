@@ -29,4 +29,3 @@ DeclareGlobalFunction("OnFiniteSet");
 DeclareGlobalFunction("IsIdentityOnFiniteSet");
 DeclareGlobalFunction("IsSingleton");
 DeclareGlobalFunction("IsProperFiniteSubset");
-DeclareGlobalFunction("HashFunctionForBlist");
