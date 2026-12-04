@@ -17,7 +17,6 @@ DeclareGlobalFunction("EncodeChain");
 DeclareGlobalFunction("PositionedChain");
 DeclareGlobalFunction("DecodeCoords");
 DeclareGlobalFunction("OnHolonomyCoords");
-DeclareGlobalFunction("ChangeCoveredSet");
 DeclareGlobalFunction("HolonomyInts2Sets");
 DeclareGlobalFunction("HolonomySets2Ints");
 DeclareGlobalFunction("Interpret");
