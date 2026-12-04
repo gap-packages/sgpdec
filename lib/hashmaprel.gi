@@ -52,6 +52,8 @@ end);
 
 # it is injective if the inverse has singletons, i.e. the preimages are singletons
 # for testing purposes
+# different method fo IsInjectiveHashMapRelation - should give the same answer
+# it is also good for testing purposes
 InstallGlobalFunction(IsInjectiveHashMapRelation2,
 function(rel)
   return ForAll(Values(InvertHashMapRelation(rel)), coll -> Size(coll) = 1);
