@@ -234,6 +234,8 @@ function(sk,set)
                  imggens);
 end);
 
+# HolonomyGroup is defined in other package, hence we need HolonomyGroup@SgpDec
+# abbrevieted as HolonomyGroups@
 InstallGlobalFunction(HolonomyGroup@,
 function(sk,set)
   return Image(PermutatorHolonomyHomomorphism(sk,set));
