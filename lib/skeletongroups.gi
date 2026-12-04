@@ -82,6 +82,7 @@ ComputeToRep := function(sk, A)
     return EvalWordInSkeleton(sk,ToRepw(sk,A));
 end;
 
+# explicit caching/memoization
 InstallGlobalFunction(ComputeSkeletonNavigationTables,
 function(sk)
   FromRepwLookup(sk);
