@@ -57,7 +57,7 @@ Persons := [
 Status := "dev",
 
 PackageWWWHome := "https://gap-packages.github.io/sgpdec/",
-README_URL     := Concatenation(~.PackageWWWHome, "README"),
+README_URL     := Concatenation(~.PackageWWWHome, "README.md"),
 PackageInfoURL := Concatenation(~.PackageWWWHome, "PackageInfo.g"),
 ArchiveURL     := Concatenation("https://github.com/gap-packages/sgpdec/",
                            "releases/download/v", ~.Version,
