@@ -1,0 +1,610 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<script type="text/javascript"
+  src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+<title>GAP (SgpDec) - Chapter 7: Essential and critical dependency lower bounds</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap7"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chapBib_mj.html">Bib</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap6_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap8_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"><a href="chap7.html">[MathJax off]</a></p>
+<p><a id="X831797627872B56F" name="X831797627872B56F"></a></p>
+<div class="ChapSects"><a href="chap7_mj.html#X831797627872B56F">7 <span class="Heading">Essential and critical dependency lower bounds</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap7_mj.html#X844458447DF39A94">7.1 <span class="Heading">Dependency chains and complexity lower bounds</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap7_mj.html#X87CBEAE87E049DEB">7.2 <span class="Heading">Traditional full-group dependency tests</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X7CF0B24981372305">7.2-1 IdempotentsForSubset</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X81E136B881EEEBCC">7.2-2 EssentialDependencyGroup</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X833D2E167E4B7BF1">7.2-3 CriticalDependencyGroup</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X7810F6447BB874B6">7.2-4 MaxChainOfEssentialDependency</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X78C11B957A3356B3">7.2-5 MaxChainCriticalDependencies</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap7_mj.html#X806B4BB182B0819C">7.3 <span class="Heading">Progress reporting and traditional search options</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X7D2A5A2B87F04696">7.3-1 InfoEssentialDependency</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X8743AF677D13C357">7.3-2 MaxChainOfEssentialDependencyWithProgress</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X79DF03B27A86B8B2">7.3-3 MaxChainCriticalDependenciesWithProgress</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap7_mj.html#X7C48D6FD862DACD2">7.4 <span class="Heading">Group-valued dependency maps</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X81B07A5F80B04C68">7.4-1 GreatestCriticalLowerGroup</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X78681DE77DC28247">7.4-2 DependencySearchContext</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X80C35D5C7CB1C16C">7.4-3 DependencyGroupMap</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X8119F16381FA0D15">7.4-4 GreatestEssentialDependencyGroup</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X7BF566A280150AC1">7.4-5 GreatestCriticalDependencyGroup</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap7_mj.html#X84B09003846D8AB4">7.5 <span class="Heading">Generalized dependency-chain searches</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X7C9167677BD9814D">7.5-1 MaxChainOfEssentialDependencyGeneralWithProgress</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X7D8F87D480ADFC77">7.5-2 MaxChainCriticalDependenciesGeneralWithProgress</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X8539E97884F7DDBE">7.5-3 MaxChainOfEssentialDependencyGeneral</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7_mj.html#X7E7658ED78D10BD2">7.5-4 MaxChainCriticalDependenciesGeneral</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap7_mj.html#X7B9D84397B15F02A">7.6 <span class="Heading">Result records and witness certificates</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap7_mj.html#X876E7289812AC939">7.7 <span class="Heading">Translator, inventory and full-group backends</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap7_mj.html#X8179EBB17F9EBC0D">7.8 <span class="Heading">Genius jumps: a uniform family of examples</span></a>
+</span>
+</div>
+</div>
+
+<h3>7 <span class="Heading">Essential and critical dependency lower bounds</span></h3>
+
+<p><a id="X844458447DF39A94" name="X844458447DF39A94"></a></p>
+
+<h4>7.1 <span class="Heading">Dependency chains and complexity lower bounds</span></h4>
+
+<p>Let <span class="SimpleMath">\((X,S)\)</span> be a finite transformation semigroup and <span class="SimpleMath">\(c(S)\)</span> its Krohn--Rhodes group complexity. The Rhodes--Tilson essential-dependency lower bound and the Derets--Nehaniv critical-dependency lower bound count levels of nontrivial groups in descending chains of idempotents. The length of a chain is the number of group-bearing levels, not the number of edges. The empty chain has length zero. Every certified chain gives a lower bound for <span class="SimpleMath">\(c(S)\)</span>; a longest chain need not give the complexity itself.</p>
+
+<p>The generalized algorithms work with genuine idempotent images. For an idempotent image <span class="SimpleMath">\(U=Xe\)</span>, write <span class="SimpleMath">\(M(U)\)</span> for the full permutator group of <span class="SimpleMath">\(U\)</span>, equivalently the faithful permutation action on <span class="SimpleMath">\(U\)</span> of the maximal subgroup with identity <span class="SimpleMath">\(e\)</span>. Permutations use the original point labels and fix points outside their image domain. All image arguments are finite-set blists of length <code class="code">DegreeOfSkeleton(sk)</code>, not lists of point labels; use <code class="func">FiniteSet</code> (<a href="chap6_mj.html#X7B86679F86196543"><span class="RefLink">6.1-1</span></a>) to construct them.</p>
+
+<p>Suppose <span class="SimpleMath">\(V\subsetneq U\)</span> are idempotent images and <span class="SimpleMath">\(G\leq M(U)\)</span>. Let <span class="SimpleMath">\(\mathcal O=V^G\)</span> be the orbit of the lower image, and let <span class="SimpleMath">\(J\)</span> be the semigroup generated by the idempotents of <span class="SimpleMath">\(S\)</span> with image in <span class="SimpleMath">\(\mathcal O\)</span>. Define the translator group <span class="SimpleMath">\(P(G,V)\)</span> as the permutation action on <span class="SimpleMath">\(V\)</span> of elements of <span class="SimpleMath">\(J\)</span> preserving <span class="SimpleMath">\(V\)</span>. Equivalently, use closed walks at <span class="SimpleMath">\(V\)</span> in the rank-preserving graph of these idempotent transfers. In particular, <span class="SimpleMath">\(P(G,V)\leq M(V)\)</span>. If <span class="SimpleMath">\(f\)</span> is such an idempotent, then <span class="SimpleMath">\(Uf=Xf\)</span>, since <span class="SimpleMath">\(Xf\subseteq U\)</span> and <span class="SimpleMath">\(f\)</span> fixes its image.</p>
+
+<p>For a nontrivial lower subgroup <span class="SimpleMath">\(L\leq M(V)\)</span>, the essential condition is <span class="SimpleMath">\(L\leq P(G,V)\)</span>. The critical condition is <span class="SimpleMath">\(\langle(P(G,V)\cap L)^L\rangle=L\)</span>, i.e. the intersection normally generates <span class="SimpleMath">\(L\)</span> within <span class="SimpleMath">\(L\)</span>. Essential dependency implies critical dependency. Critical dependency can give a strictly larger lower bound, since normal generation can renew the support of the delivered subgroup.</p>
+
+<p>The traditional interfaces test for delivery of the entire lower permutator group. The generalized interfaces also allow proper nontrivial subgroups at intermediate levels. They compute the greatest lower group satisfying the specified condition and pass this actual group to the next edge. These transfers are monotone under upper-group inclusion, so greatest choices suffice along a fixed image chain and the initial group may be full. One must not replace an intermediate delivered group by the full permutator group unless that full group has actually been certified.</p>
+
+<p>For nested images, sandwiching an idempotent <span class="SimpleMath">\(f\)</span> of the lower image by the preceding idempotent <span class="SimpleMath">\(e\)</span> gives <span class="SimpleMath">\(efe\)</span> with the same image and the same restriction to <span class="SimpleMath">\(U\)</span>. It lies below <span class="SimpleMath">\(e\)</span> in the natural idempotent order. The generalized search uses this to reconstruct actual descending identities in <span class="SimpleMath">\(S\)</span> for its witnesses.</p>
+
+<p><a id="X87CBEAE87E049DEB" name="X87CBEAE87E049DEB"></a></p>
+
+<h4>7.2 <span class="Heading">Traditional full-group dependency tests</span></h4>
+
+<p><a id="X7CF0B24981372305" name="X7CF0B24981372305"></a></p>
+
+<h5>7.2-1 IdempotentsForSubset</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IdempotentsForSubset</code>( <var class="Arg">sk</var>, <var class="Arg">set</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: A list of idempotent transformations.</p>
+
+<p>Returns all idempotents of the transformation semigroup underlying <var class="Arg">sk</var> whose image of the base set is exactly <var class="Arg">set</var>. The finite set must use the skeleton's ambient degree. This operation may enumerate all idempotents; the implicit inventory backends described below avoid that enumeration.</p>
+
+<p><a id="X81E136B881EEEBCC" name="X81E136B881EEEBCC"></a></p>
+
+<h5>7.2-2 EssentialDependencyGroup</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; EssentialDependencyGroup</code>( <var class="Arg">sk</var>, <var class="Arg">x1</var>, <var class="Arg">x2</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: A permutation group.</p>
+
+<p>The historical essential-dependency predicate. For nested idempotent images, it seeks the full lower permutator group on <var class="Arg">x2</var> in the translator semigroup generated using the full upper group on <var class="Arg">x1</var>. Returns the group found by this test, or the trivial group if no dependency is found. At assertion level at least 1, equality with the original lower group is checked upon a successful test. Supply proper nested idempotent images for dependency-chain use.</p>
+
+<p>This legacy predicate is retained for compatibility. Its translator skeleton may have a smaller GAP degree if trailing points are fixed; the historical test does not re-encode the lower image in that degree. Use the generalized restricted interface for the corrected shared translator calculation, particularly on such relabelled examples.</p>
+
+<p><a id="X833D2E167E4B7BF1" name="X833D2E167E4B7BF1"></a></p>
+
+<h5>7.2-3 CriticalDependencyGroup</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; CriticalDependencyGroup</code>( <var class="Arg">sk</var>, <var class="Arg">x1</var>, <var class="Arg">x2</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: A permutation group.</p>
+
+<p>For proper nested idempotent images with nontrivial full groups, computes the translator group for the full upper group and tests whether its intersection with the full lower group normally generates that lower group. Returns the full lower group when successful and the trivial group otherwise. It returns the trivial group for nonproper inclusion or missing idempotent images. The translator skeleton's degree is accounted for when trailing fixed points are omitted.</p>
+
+<p><a id="X7810F6447BB874B6" name="X7810F6447BB874B6"></a></p>
+
+<h5>7.2-4 MaxChainOfEssentialDependency</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MaxChainOfEssentialDependency</code>( <var class="Arg">sk</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: A nonnegative integer lower bound for complexity.</p>
+
+<p>Uses the historical full-group essential search, prints the final witness as <code class="code">Maximum Chain Found:</code> followed by the image chain, and returns its length. The search may stop at a certified complexity upper bound. For the record-valued interface see <code class="func">MaxChainOfEssentialDependencyWithProgress</code> (<a href="chap7_mj.html#X8743AF677D13C357"><span class="RefLink">7.3-2</span></a>).</p>
+
+<p>For the full transformation monoid on four points the bound is 3, which is its known complexity. The following example uses the traditional full-group interfaces.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOn();;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetInfoLevel(InfoEssentialDependency, 0);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sk := Skeleton(FullTransformationSemigroup(4));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(IdempotentsForSubset(sk, FiniteSet([1,2,3],4)));</span>
+3
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">StructureDescription(EssentialDependencyGroup(sk,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">     FiniteSet([1,2,3,4],4), FiniteSet([1,2,3],4)));</span>
+"S3"
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">MaxChainOfEssentialDependency(sk);</span>
+Maximum Chain Found:{1,2,3,4} -&gt; {1,2,3} -&gt; {1,2}
+3
+</pre></div>
+
+<p><a id="X78C11B957A3356B3" name="X78C11B957A3356B3"></a></p>
+
+<h5>7.2-5 MaxChainCriticalDependencies</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MaxChainCriticalDependencies</code>( <var class="Arg">sk</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: A nonnegative integer lower bound for complexity.</p>
+
+<p>The corresponding full-group critical search, with the same integer return and final-chain output conventions. It does not search proper intermediate subgroups. For that search use <code class="func">MaxChainCriticalDependenciesGeneral</code> (<a href="chap7_mj.html#X7E7658ED78D10BD2"><span class="RefLink">7.5-4</span></a>).</p>
+
+<p><a id="X806B4BB182B0819C" name="X806B4BB182B0819C"></a></p>
+
+<h4>7.3 <span class="Heading">Progress reporting and traditional search options</span></h4>
+
+<p><a id="X7D2A5A2B87F04696" name="X7D2A5A2B87F04696"></a></p>
+
+<h5>7.3-1 InfoEssentialDependency</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; InfoEssentialDependency</code></td><td class="tdright">(&nbsp;global variable&nbsp;)</td></tr></table></div>
+<p>Returns: A GAP information class.</p>
+
+<p>Controls progress messages from both essential and critical searches, including generalized searches. Use <code class="code">SetInfoLevel</code> with level 0 (default) to suppress intermediate messages, level 1 for new certified lower bounds and witness chains, or level 2 for preparation, periodic edge-test heartbeats, timings and final statistics. Generalized witnesses also report group orders. Integer wrappers print the final chain even at level 0.</p>
+
+<p><a id="X8743AF677D13C357" name="X8743AF677D13C357"></a></p>
+
+<h5>7.3-2 MaxChainOfEssentialDependencyWithProgress</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MaxChainOfEssentialDependencyWithProgress</code>( <var class="Arg">sk</var>[, <var class="Arg">options</var>] )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: A record.</p>
+
+<p>Runs the traditional essential-dependency search with progress reporting and returns the result record described below. The optional argument is a record, defaulting to <code class="code">rec()</code>. The option <code class="code">criticalDependencies := true</code> selects the traditional critical predicate instead; the default is false.</p>
+
+<p><a id="X79DF03B27A86B8B2" name="X79DF03B27A86B8B2"></a></p>
+
+<h5>7.3-3 MaxChainCriticalDependenciesWithProgress</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MaxChainCriticalDependenciesWithProgress</code>( <var class="Arg">sk</var>[, <var class="Arg">options</var>] )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: A record.</p>
+
+<p>The corresponding traditional critical search. It uses the same options and result fields, forcing <code class="code">criticalDependencies</code> to true in a copy of the supplied options record.</p>
+
+<p>The common progress and complexity-bound options are also understood by the new generalized interfaces (except <code class="code">criticalDependencies</code>, for which one selects the appropriate generalized function directly).</p>
+
+
+<ul>
+<li><p><code class="code">certifiedUpper</code>: a mathematically proven integer upper bound for complexity, between zero and degree minus one. The search takes its minimum with other available complexity upper bounds. Never supply a conjectural value as a certified bound.</p>
+
+</li>
+<li><p><code class="code">useHolonomy</code>: a boolean. By default use cached holonomy group components if present on the skeleton. True computes them if necessary; false avoids the holonomy bound. The bound counts levels with a nontrivial group component, not the number of individual groups.</p>
+
+</li>
+<li><p><code class="code">heartbeatPairs</code>: nonnegative integer, default 100. Zero disables heartbeats. A heartbeat counts completed edge requests, not elapsed time. There is no heartbeat within a single expensive algebraic edge test.</p>
+
+</li>
+<li><p><code class="code">progressFile</code>: a filename. The file is opened for writing (and an existing file overwritten) at the start of each run. Subsequent progress messages sent through the search's reporting routine are appended and the stream is closed after each message, independently of the information level. Some backend-specific <code class="code">Info</code> messages go only to GAP's normal output. Use a separate terminal log if these are needed. Logging preserves completed witnesses but does not serialize or resume a search.</p>
+
+</li>
+</ul>
+<p>Traditional record fields:</p>
+
+
+<ul>
+<li><p><code class="code">lower</code>, <code class="code">upper</code>: certified lower and upper bounds on complexity; <code class="code">exact</code> is true precisely when these are equal.</p>
+
+</li>
+<li><p><code class="code">path</code>: the best certified chain of finite-set blists found so far (empty if the lower bound is zero).</p>
+
+</li>
+<li><p><code class="code">tests</code>, <code class="code">successfulEdges</code>: respectively the number of algebraic edge tests executed and the number returning a nontrivial group. Pruned pairs are not counted.</p>
+
+</li>
+<li><p><code class="code">exhausted</code>: the search finished without the early stop at the certified upper bound; it does not imply <code class="code">exact</code>. An upper bound of zero returns without a search.</p>
+
+</li>
+<li><p><code class="code">elapsedMS</code>: elapsed GAP <code class="code">Runtime()</code> in milliseconds (CPU time, not a guaranteed wall-clock duration).</p>
+
+</li>
+</ul>
+<p>The traditional searches do not accept a cooperative test or time budget; use the generalized searches for those controls.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage("SgpDec");;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetInfoLevel(InfoEssentialDependency, 0);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbsk := Skeleton(FullTransformationSemigroup(4));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbr := MaxChainOfEssentialDependencyWithProgress(lbsk,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">          rec(certifiedUpper := 3));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[lbr.lower, lbr.upper, lbr.exact, Length(lbr.path)];</span>
+[ 3, 3, true, 3 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbr := MaxChainOfEssentialDependencyWithProgress(lbsk,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">          rec(useHolonomy := true, heartbeatPairs := 100));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbr.lower;</span>
+3
+</pre></div>
+
+<p><a id="X7C48D6FD862DACD2" name="X7C48D6FD862DACD2"></a></p>
+
+<h4>7.4 <span class="Heading">Group-valued dependency maps</span></h4>
+
+<p><a id="X81B07A5F80B04C68" name="X81B07A5F80B04C68"></a></p>
+
+<h5>7.4-1 GreatestCriticalLowerGroup</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; GreatestCriticalLowerGroup</code>( <var class="Arg">M</var>, <var class="Arg">P</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: A permutation group.</p>
+
+<p>Given permutation groups <span class="SimpleMath">\(P\leq M\)</span>, returns the greatest subgroup <span class="SimpleMath">\(Q\leq M\)</span> satisfying <span class="SimpleMath">\(\langle(P\cap Q)^Q\rangle=Q\)</span>. It starts with <span class="SimpleMath">\(Q_0=M\)</span> and iterates <span class="SimpleMath">\(Q_{i+1}=\langle P^{Q_i}\rangle\)</span> until stable. Every iterate contains <span class="SimpleMath">\(P\)</span>, and any subgroup satisfying the critical condition is contained in every iterate. The terminal group is thus the greatest permissible lower group. No enumeration of all subgroups is necessary. The function signals an error if <var class="Arg">P</var> is not a subgroup of <var class="Arg">M</var>. A single normal closure in <var class="Arg">M</var> is sufficient for the full-group test, but is not generally sufficient for this greatest-subgroup calculation.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbM := SymmetricGroup(4);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbP := Group((1,2)(3,4));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(NormalClosure(lbM, lbP));</span>
+4
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">GreatestCriticalLowerGroup(lbM, lbP) = lbP;</span>
+true
+</pre></div>
+
+<p><a id="X78681DE77DC28247" name="X78681DE77DC28247"></a></p>
+
+<h5>7.4-2 DependencySearchContext</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; DependencySearchContext</code>( <var class="Arg">sk</var>[, <var class="Arg">options</var>] )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: A mutable context record.</p>
+
+<p>Constructs a reusable inventory of nonsingleton idempotent images and caches for dependency maps. The backend options are described in the last section of this chapter. Full groups are computed lazily on request. Reuse a context for multiple subgroup or image-pair tests on the same skeleton and with the same backend selection.</p>
+
+<p>Useful record fields are <code class="code">images</code> (finite-set blists), <code class="code">points</code> (corresponding point lists), <code class="code">index</code> (hash map from blist to inventory index), <code class="code">FullGroup(i)</code> (full permutator group), <code class="code">PointOrbits(i)</code> (orbits on the image points), <code class="code">idems</code> (all idempotents of each image for explicit inventory, one genuine representative for implicit inventory), and <code class="code">stats</code> (counters). Trivial-group images can be present. The context is stateful; do not mutate its inventory or caches. Its internal representation is not a stable interchange or checkpoint format.</p>
+
+<p><a id="X80C35D5C7CB1C16C" name="X80C35D5C7CB1C16C"></a></p>
+
+<h5>7.4-3 DependencyGroupMap</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; DependencyGroupMap</code>( <var class="Arg">C</var>, <var class="Arg">U</var>, <var class="Arg">V</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: A cached edge record.</p>
+
+<p>For proper nested nonsingleton idempotent images <var class="Arg">U</var> and <var class="Arg">V</var> in context <var class="Arg">C</var>, returns a monotone map on subgroups, not a group homomorphism. The record provides the following methods taking a subgroup <code class="code">G</code> of the full group on <var class="Arg">U</var>:</p>
+
+
+<ul>
+<li><p><code class="code">edge.Translator(G)</code>: returns the translator group <span class="SimpleMath">\(P(G,V)\)</span>.</p>
+
+</li>
+<li><p><code class="code">edge.Essential(G)</code>: returns <span class="SimpleMath">\(P(G,V)\)</span>, the greatest essential lower group.</p>
+
+</li>
+<li><p><code class="code">edge.Critical(G)</code>: returns the greatest critical lower group, using iterated normal closure in the full lower group.</p>
+
+</li>
+<li><p><code class="code">edge.Evaluate(G)</code>: returns a cached record with <code class="code">P</code> and <code class="code">orbit</code>, and possibly a cached <code class="code">Q</code> after a critical calculation. A fast rejection may give the trivial group and an empty orbit rather than materializing the actual orbit. Do not modify the record.</p>
+
+</li>
+</ul>
+<p>Equal input groups reuse their cached entries; equal computed orbits for this pair reuse translator calculations. An invalid image pair or a group not contained in the full upper group is an error. Trivial output means no nontrivial lower dependency.</p>
+
+<p><a id="X8119F16381FA0D15" name="X8119F16381FA0D15"></a></p>
+
+<h5>7.4-4 GreatestEssentialDependencyGroup</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; GreatestEssentialDependencyGroup</code>( <var class="Arg">sk</var>, <var class="Arg">U</var>, <var class="Arg">G</var>, <var class="Arg">V</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: A permutation group.</p>
+
+<p>Creates a fresh default dependency context and returns the greatest essential lower group on <var class="Arg">V</var> delivered by <var class="Arg">G</var> on <var class="Arg">U</var>. Reuse <code class="func">DependencyGroupMap</code> (<a href="chap7_mj.html#X80C35D5C7CB1C16C"><span class="RefLink">7.4-3</span></a>) for multiple tests or explicit backend selection.</p>
+
+<p><a id="X7BF566A280150AC1" name="X7BF566A280150AC1"></a></p>
+
+<h5>7.4-5 GreatestCriticalDependencyGroup</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; GreatestCriticalDependencyGroup</code>( <var class="Arg">sk</var>, <var class="Arg">U</var>, <var class="Arg">G</var>, <var class="Arg">V</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: A permutation group.</p>
+
+<p>As above, but returns the greatest critical lower group rather than just the translator group. Uses a fresh default context.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbsk := Skeleton(FullTransformationSemigroup(3));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbctx := DependencySearchContext(lbsk);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbU := FiniteSet([1,2,3],3);; lbV := FiniteSet([1,2],3);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbG := lbctx.FullGroup(lbctx.index[lbU]);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbedge := DependencyGroupMap(lbctx, lbU, lbV);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(lbedge.Essential(lbG));</span>
+2
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbedge.Critical(lbG) = lbctx.FullGroup(lbctx.index[lbV]);</span>
+true
+</pre></div>
+
+<p><a id="X84B09003846D8AB4" name="X84B09003846D8AB4"></a></p>
+
+<h4>7.5 <span class="Heading">Generalized dependency-chain searches</span></h4>
+
+<p><a id="X7C9167677BD9814D" name="X7C9167677BD9814D"></a></p>
+
+<h5>7.5-1 MaxChainOfEssentialDependencyGeneralWithProgress</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MaxChainOfEssentialDependencyGeneralWithProgress</code>( <var class="Arg">sk</var>[, <var class="Arg">options</var>] )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: A record with bounds, witness and search statistics.</p>
+
+<p>Searches essential-dependency chains allowing proper nontrivial intermediate subgroups. Without a budget, target stop or restricted-only request, it determines the maximum length of such chains, subject to the validity of any supplied certified ceilings. It can stop earlier when a certified ceiling is attained. The optional options record defaults to <code class="code">rec()</code>.</p>
+
+<p><a id="X7D8F87D480ADFC77" name="X7D8F87D480ADFC77"></a></p>
+
+<h5>7.5-2 MaxChainCriticalDependenciesGeneralWithProgress</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MaxChainCriticalDependenciesGeneralWithProgress</code>( <var class="Arg">sk</var>[, <var class="Arg">options</var>] )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: A record with bounds, witness and search statistics.</p>
+
+<p>The corresponding generalized critical-dependency search. It propagates the greatest critical lower group when continuation is needed. A nontrivial translator group alone is a valid terminal lower group, so its normal closure need not be calculated at a terminal level. Both generalized algorithms use the same options and result schema.</p>
+
+<p><a id="X8539E97884F7DDBE" name="X8539E97884F7DDBE"></a></p>
+
+<h5>7.5-3 MaxChainOfEssentialDependencyGeneral</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MaxChainOfEssentialDependencyGeneral</code>( <var class="Arg">sk</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: A nonnegative integer complexity lower bound.</p>
+
+<p>Runs the generalized essential search with default options, prints the final image chain and returns <code class="code">lower</code>. Use the record-returning interface to obtain witness groups or set options.</p>
+
+<p><a id="X7E7658ED78D10BD2" name="X7E7658ED78D10BD2"></a></p>
+
+<h5>7.5-4 MaxChainCriticalDependenciesGeneral</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MaxChainCriticalDependenciesGeneral</code>( <var class="Arg">sk</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: A nonnegative integer complexity lower bound.</p>
+
+<p>The analogous generalized critical search with default options and final-chain output.</p>
+
+<p>The search uses a directed acyclic graph of strict image inclusions, with actual states consisting of an image and a subgroup. It first tries a bounded full-group search using image-only dynamic programming. If all full groups have prime order (essential) or are simple (critical), no proper nontrivial canonical lower group can arise, and full-group search suffices. Otherwise, the search can fall back to group-aware search. A state with a containing group and no shorter prefix dominates one with a contained group on the same image. Symmetry under the current upper group and necessary support conditions also reduce the work.</p>
+
+<p>The optimistic graph is a relaxed dependency graph on images; it can include edges not realizable by any one consistent chain of subgroups. Its longest paths bound chain length above, not complexity above, and are not lower-bound witnesses. Optional group-join relaxation likewise uses joins of delivered groups only for upper bounds, never as witnessed groups. Essential dependency consumes support, whereas critical dependency can renew support through normal closure. Accordingly the essential support ceilings do not apply to critical continuation.</p>
+
+<p><em>Search controls</em></p>
+
+<p>In addition to the common progress options above, the following fields are accepted. Counts and limits are nonnegative integers or <code class="code">infinity</code> where indicated; <code class="code">targetLower</code> must be positive if finite.</p>
+
+
+<ul>
+<li><p><code class="code">certifiedChainUpper</code>: a proven integer upper bound on the maximum chain length in the selected scope, defaulting to the certified complexity upper bound. This does not decrease the complexity upper bound. The engine may tighten the chain ceiling further using rank, support or relaxed search bounds.</p>
+
+</li>
+<li><p><code class="code">targetLower</code>: stop once a witness of at least this length is found (default <code class="code">infinity</code>). This is a search target, not an upper bound or a proof of maximality.</p>
+
+</li>
+<li><p><code class="code">maxTests</code>: total edge-request budget, default <code class="code">infinity</code>. Includes requests served from caches and optimistic phases. A zero budget can still certify a single group-bearing image during preparation.</p>
+
+</li>
+<li><p><code class="code">timeLimitMS</code>: cooperative CPU-time budget, default <code class="code">infinity</code>. Preparation and a single algebraic operation can exceed it; checks occur between operations. This is not a hard timeout. Use an external process-level timeout if required.</p>
+
+</li>
+<li><p><code class="code">restrictedOnly</code>: boolean, default false. Only allow full permutator groups at every level, using the new translator engine. An exact chain result then refers only to this restricted search scope.</p>
+
+</li>
+<li><p><code class="code">restrictedBudget</code>: cap on edge requests in the initial full-group phase, default 100. Zero skips the initial phase unless restricted-only mode or the full-group shortcut applies; <code class="code">infinity</code> removes the phase cap. Global budgets still apply. The phase cap is not an overall stopping condition.</p>
+
+</li>
+<li><p><code class="code">fullGroupShortcut</code>: boolean, default true. Enables the all-prime-order essential or all-simple critical shortcut.</p>
+
+</li>
+<li><p><code class="code">orbitRepresentatives</code>: boolean, default true. Search one representative per orbit of lower images under the current upper group.</p>
+
+</li>
+<li><p><code class="code">prune</code>: boolean, default true. Enables dominance and continuation pruning. False still uses global certified ceilings and necessary point-orbit rejection.</p>
+
+</li>
+<li><p><code class="code">optimisticGraph</code>: boolean, default true. Computes a cheap optimistic image DAG for continuation bounds, if needed and pruning is enabled.</p>
+
+</li>
+<li><p><code class="code">refineOptimisticGraph</code>: boolean, default false. Refines that DAG using additional full-group translator calculations.</p>
+
+</li>
+<li><p><code class="code">optimisticJoin</code>: boolean, default false. Enables optional upper-bound relaxation by joining groups at a given image and depth. Used only when pruning is enabled and further search is needed.</p>
+
+</li>
+<li><p><code class="code">smallSubsetChildren</code>: boolean, default true for kernel translators and false otherwise. Allows exact subset enumeration for small upper images (rank at most ten) when cheaper than scanning candidate images; the same inventory and group-bearing conditions apply.</p>
+
+</li>
+<li><p><code class="code">useRankUpper</code>: boolean, default true for kernel translators and false otherwise. Uses the number of distinct ranks of idempotent images carrying nontrivial groups as a certified complexity upper bound, via the nonaperiodic regular Green J-depth bound. Comparable distinct regular J-classes have distinct ranks in a transformation semigroup. This is separate from chain-only support and graph ceilings.</p>
+
+</li>
+</ul>
+<p>Backend options are described in <a href="chap7_mj.html#X876E7289812AC939"><span class="RefLink">7.7</span></a>.</p>
+
+<p><a id="X7B9D84397B15F02A" name="X7B9D84397B15F02A"></a></p>
+
+<h4>7.6 <span class="Heading">Result records and witness certificates</span></h4>
+
+<p>The generalized record includes the following fields (in addition to the traditional progress fields described above):</p>
+
+
+<ul>
+<li><p><code class="code">lower</code>, <code class="code">upper</code>, <code class="code">exact</code>: complexity interval and its equality flag. The upper bound may use the rank upper bound when requested. A chain search does not generally decide complexity.</p>
+
+</li>
+<li><p><code class="code">chainUpper</code>, <code class="code">chainExact</code>: the chain-length upper bound in the selected scope and the flag that <code class="code">lower = chainUpper</code>. An exhausted search or an attained certified chain ceiling proves maximality in that scope. <code class="code">chainExact</code> can be true while <code class="code">exact</code> is false.</p>
+
+</li>
+<li><p><code class="code">scope</code>: <code class="code">"general"</code> or <code class="code">"restricted"</code>. In the restricted scope, <code class="code">chainExact</code> is not a claim of maximum length among generalized subgroup chains.</p>
+
+</li>
+<li><p><code class="code">targetReached</code>: true if a finite <code class="code">targetLower</code> has been attained. Not a certificate of maximality by itself.</p>
+
+</li>
+<li><p><code class="code">stopReason</code>: <code class="code">"chain-ceiling"</code>, <code class="code">"target"</code>, <code class="code">"test-budget"</code>, <code class="code">"time-budget"</code>, <code class="code">"exhausted"</code> or <code class="code">"stopped"</code>. The tests for stopping prioritize the chain ceiling, then target, then test and time budgets. An exhausted search sets <code class="code">chainUpper</code> to the best witnessed length.</p>
+
+</li>
+<li><p><code class="code">exhausted</code>: true when the selected exact search scope has been completed, including safe pruning. It does not mean every subgroup or every chain was enumerated. It may be false for a certified exact chain result if the ceiling was attained early.</p>
+
+</li>
+<li><p><code class="code">path</code>, <code class="code">witnessGroups</code>, <code class="code">identities</code>: parallel lists of images, actual nontrivial permutation groups and idempotent identities in the original semigroup. All have length <code class="code">lower</code>. The groups act on original point labels, not compact coordinates. In critical mode the terminal group may be the translator group itself instead of its greatest critical enlargement; it is still a valid terminal witness.</p>
+
+</li>
+<li><p><code class="code">tests</code>: total edge requests, including cache hits and optimistic requests. <code class="code">successfulEdges</code> counts successful requests used in actual search phases, not optimistic-only computations; it is not a count of distinct edges. <code class="code">elapsedMS</code> uses GAP CPU time.</p>
+
+</li>
+<li><p><code class="code">restrictedLower</code>, <code class="code">restrictedFinished</code>, <code class="code">restrictedAttempted</code>: the incumbent at the end of the full-group phase, and flags for finishing and attempting that phase. These flags do not certify generalized optimality by themselves.</p>
+
+</li>
+<li><p><code class="code">allFullShortcut</code>, <code class="code">optimisticGraphBuilt</code>: flags for whether the full-group shortcut applies and whether the optimistic graph was completed.</p>
+
+</li>
+<li><p><code class="code">inventoryBackend</code>, <code class="code">translatorBackend</code>, <code class="code">groupBackend</code>: the effective backend names, useful for provenance.</p>
+
+</li>
+<li><p><code class="code">stats</code>: counters and preparation timings, described below.</p>
+
+</li>
+</ul>
+<p>An externally certified zero chain ceiling returns immediately without building a context. Its record omits the backend names and the two shortcut/graph flags and has an empty <code class="code">stats</code> record. Test for bound fields when writing generic reporting code.</p>
+
+<p>To check a witness independently, for each image <span class="SimpleMath">\(U_i\)</span> verify its identity <span class="SimpleMath">\(e_i\in S\)</span> is idempotent and <span class="SimpleMath">\(Xe_i=U_i\)</span>, and <span class="SimpleMath">\(e_ie_{i+1}=e_{i+1}e_i=e_{i+1}\)</span>. Verify that the permutation group <span class="SimpleMath">\(G_i\)</span> is nontrivial and contained in <span class="SimpleMath">\(M(U_i)\)</span>. For each adjacent pair, calculate <span class="SimpleMath">\(P(G_i,U_{i+1})\)</span> and test inclusion of <span class="SimpleMath">\(G_{i+1}\)</span> in that translator group (essential), or normal generation by the intersection within <span class="SimpleMath">\(G_{i+1}\)</span> (critical). The permutation <span class="SimpleMath">\(g\in G_i\)</span> lifts to a transformation in the maximal subgroup with identity <span class="SimpleMath">\(e_i\)</span> by <span class="SimpleMath">\(x\mapsto (xe_i)g\)</span>. In GAP syntax, for a permutation <code class="code">g</code> and idempotent <code class="code">e</code>, use <code class="code">Transformation(List([1..n], x -&gt; (x^e)^g))</code> where <code class="code">n</code> is the full degree. Witness lists certify a lower bound, not by themselves exhaustion or an upper bound.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbsk := Skeleton(FullTransformationSemigroup(3));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbr := MaxChainOfEssentialDependencyGeneralWithProgress(lbsk);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[lbr.lower, lbr.upper, lbr.chainExact, lbr.exact];</span>
+[ 2, 2, true, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Length(lbr.identities) = lbr.lower;</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbr := MaxChainCriticalDependenciesGeneralWithProgress(lbsk,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">          rec(maxTests := 0, useHolonomy := false));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[lbr.lower, lbr.tests, lbr.exhausted];</span>
+[ 1, 0, false ]
+</pre></div>
+
+<p>Useful statistical fields include <code class="code">translatorComputations</code>, <code class="code">orbitCacheHits</code>, <code class="code">groupCacheHits</code>, <code class="code">normalClosures</code>, <code class="code">restrictedTests</code>, <code class="code">optimisticTests</code>, <code class="code">generalizedTests</code>, <code class="code">states</code>, <code class="code">dominated</code>, <code class="code">boundPrunes</code>, <code class="code">pointOrbitRejects</code>, <code class="code">symmetrySkips</code>, and <code class="code">groupBearingRanks</code>. Preparation timings include <code class="code">inventoryMS</code>, <code class="code">groupPreparationMS</code>, <code class="code">lambdaOrbitMS</code>, <code class="code">rhoOrbitMS</code> and <code class="code">representativeMS</code>. The corresponding orbit-size fields exclude the artificial seed. <code class="code">representativeIdempotents</code> counts inventory images (with one representative per image in the implicit backends), not all idempotents of the semigroup. Backend-specific counters can be zero if that algorithm was not used. Counters are events during the particular run, not counts of globally distinct objects, and timing comparisons require care with cache state and preparation costs.</p>
+
+<p><a id="X876E7289812AC939" name="X876E7289812AC939"></a></p>
+
+<h4>7.7 <span class="Heading">Translator, inventory and full-group backends</span></h4>
+
+<p>The backend options are passed to <code class="func">DependencySearchContext</code> (<a href="chap7_mj.html#X78681DE77DC28247"><span class="RefLink">7.4-2</span></a>) or to either generalized record-returning search. These alternatives compute the same mathematical transfers and do not change the chain definitions. The defaults are unchanged; the kernel and orbit-class algorithms are opt-in development implementations. They use the acting methods of Semigroups and orbit-graph facilities of orb, developed against Semigroups 5.3.7 and orb 4.9.0. No modification to those packages is required. Native tests across supported GAP/package versions are required before changing the defaults. No general polynomial complexity or universal speed advantage is claimed.</p>
+
+<p><em>Translator calculation</em></p>
+
+
+<ul>
+<li><p><code class="code">translatorBackend := "graph"</code> (default): enumerate idempotent transfers from the lower-image orbit, deduplicate restrictions on the upper image, and build the rank-preserving labelled graph. Paths from the base image label bijections; the associated closed-walk permutations generate its translator group.</p>
+
+</li>
+<li><p><code class="code">translatorBackend := "skeleton"</code>: reference calculation using the skeleton of the semigroup generated by the translator idempotents. It explicitly accounts for omitted trailing fixed points. It may be expensive and is intended primarily for comparison.</p>
+
+</li>
+<li><p><code class="code">translatorBackend := "kernel"</code>: exploit the fact that a compatible image/kernel pair in a regular Green D-class determines an idempotent. For the orbit of lower images, restrict kernels to the union of the orbit images; discard kernels with no transversal in the orbit and deduplicate the remaining partition restrictions. For each retained kernel, transfers between all compatible images are generated by a bidirectional labelled star on these images. An online labelled spanning forest computes the loop groups, transporting them by conjugation on merges. This avoids storing the full labelled graph or enumerating all translator transformations. The action is converted back to original point labels. The calculation can stop when the group equals the full lower group. The skeleton must have the full transformation degree.</p>
+
+</li>
+</ul>
+<p><em>Inventory of regular images</em></p>
+
+
+<ul>
+<li><p><code class="code">inventoryBackend := "legacy"</code> (default): for kernel translators and a regular semigroup, enumerate image and kernel orbits, using one compatible idempotent representative per nonsingleton image and the corresponding kernel strongly connected component (SCC). For nonregular semigroups or the other translator backends, fall back to explicit inventory. The effective implicit name is <code class="code">"regular-kernel"</code>. The preliminary global regularity test can be expensive.</p>
+
+</li>
+<li><p><code class="code">inventoryBackend := "explicit"</code>: enumerate all idempotents and group them by image. Works with any translator backend.</p>
+
+</li>
+<li><p><code class="code">inventoryBackend := "orbit-classes"</code>: requires kernel translators. Discover regular image SCCs exactly, without assuming that the entire semigroup is regular or calling the global regularity test. Retain one genuine representative idempotent for every nonsingleton image in a certified regular SCC. Kernel SCCs describe all compatible kernels implicitly.</p>
+
+</li>
+</ul>
+<p>The image orbit (Lambda) has images as vertices and original generator actions as edges. The kernel orbit (Rho) has kernel partitions as vertices with generator-induced pullbacks. A strongly connected component is a maximal set of mutually reachable vertices. These two orbit graphs are not the translator graph, whose vertices are the orbit of a selected lower image under a selected upper subgroup.</p>
+
+<p>For orbit-class inventory, first test whether an image in the image SCC is a transversal of the kernel of a Schreier representative. If so, moving the representative to that image and taking an idempotent power certifies regularity. A failed representative test alone is not a proof of nonregularity. The fallback is a paired-image reachability search starting from the artificial full-set seed and the selected actual image <span class="SimpleMath">\(A\)</span>, advancing both coordinates under a common positive word <span class="SimpleMath">\(w\)</span>, with the second coordinate remaining in the SCC. Reaching a diagonal <span class="SimpleMath">\((Xw,Aw)=(B,B)\)</span> certifies an idempotent image. The word <span class="SimpleMath">\(w\)</span> need not permute <span class="SimpleMath">\(B\)</span>. Choose a return word <span class="SimpleMath">\(v\)</span> with <span class="SimpleMath">\(Bv=A\)</span> within the SCC. Then <span class="SimpleMath">\(wv\)</span> has image <span class="SimpleMath">\(A\)</span>, permutes <span class="SimpleMath">\(A\)</span>, and has the same kernel as <span class="SimpleMath">\(w\)</span>, since <span class="SimpleMath">\(v\)</span> is bijective on <span class="SimpleMath">\(B\)</span>. An idempotent power of <span class="SimpleMath">\(wv\)</span> therefore certifies the kernel SCC of <span class="SimpleMath">\(w\)</span>. Conversely, an idempotent whose image is <span class="SimpleMath">\(A\)</span> gives a diagonal <span class="SimpleMath">\((A,A)\)</span> without leaving the SCC in the second coordinate. Exhausting the paired search without a diagonal excludes the SCC. The paired search may be large. After certification, a compatible image/kernel pair determines a genuine idempotent in the corresponding regular D-class.</p>
+
+<p>The artificial seed is never treated as an actual image, and singleton images cannot carry nontrivial groups. The full Rho orbit may itself consume substantial memory, even with implicit idempotent inventory.</p>
+
+<p><em>Full permutator groups</em></p>
+
+
+<ul>
+<li><p><code class="code">groupBackend := "auto"</code> (default): choose lambda for orbit-class inventory and schutz otherwise.</p>
+
+</li>
+<li><p><code class="code">groupBackend := "schutz"</code>: compute the Schuetzenberger group of the Green H-class at a representative idempotent. This can require expensive semigroup data or stabilizer calculations.</p>
+
+</li>
+<li><p><code class="code">groupBackend := "lambda"</code>: compute a compact closed-walk permutation group once per image SCC using original generator edge labels and bijective paths within the SCC. If <span class="SimpleMath">\(p_B\)</span> and <span class="SimpleMath">\(p_C\)</span> are paths from the root to images <span class="SimpleMath">\(B\)</span> and <span class="SimpleMath">\(C\)</span>, an internal edge <span class="SimpleMath">\(B\stackrel{f}{\longrightarrow}C\)</span> yields a root permutation <span class="SimpleMath">\(p_B f p_C^{-1}\)</span>. An actual return path from <span class="SimpleMath">\(C\)</span> to the root expresses this as a quotient of two closed walks; conversely, products along closed paths telescope. For a path from the root to another image, the full group at that image is obtained by conjugating by the path permutation and converting compact coordinates to original point labels. This uses neither LambdaOrbMults nor RhoOrbMults, and also works with explicit inventory.</p>
+
+</li>
+</ul>
+<p>For an idempotent image <span class="SimpleMath">\(A=Xe\)</span>, a word preserving <span class="SimpleMath">\(A\)</span> induces a permutation there; <span class="SimpleMath">\(ew\)</span> has the same image and kernel as <span class="SimpleMath">\(e\)</span> and lies in its maximal subgroup. Conversely any member of that maximal subgroup preserves <span class="SimpleMath">\(A\)</span>. Thus the closed-walk action is precisely the required full permutator group, not just a group of the same order.</p>
+
+<p>Example of the opt-in orbit-class configuration and a small comparison with the default reference path. Do not assume the reference calculation is feasible for large cases.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbsk := Skeleton(FullTransformationSemigroup(3));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbopts := rec(translatorBackend := "kernel",</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">           inventoryBackend := "orbit-classes",</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">           groupBackend := "lambda", useHolonomy := false);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbr := MaxChainCriticalDependenciesGeneralWithProgress(lbsk, lbopts);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[lbr.lower, lbr.chainExact, lbr.exact];</span>
+[ 2, true, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbr.inventoryBackend;</span>
+"orbit-classes"
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbref := MaxChainCriticalDependenciesGeneralWithProgress(lbsk,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">            rec(useHolonomy := false));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lbr.lower = lbref.lower and lbref.chainExact;</span>
+true
+</pre></div>
+
+<p>For the kernel and orbit-class algorithms, further statistics include <code class="code">kernelCandidates</code>, <code class="code">kernelNoTransversal</code>, <code class="code">kernelDuplicates</code>, <code class="code">kernelRestrictions</code>, <code class="code">starEdges</code>, <code class="code">kernelFullStops</code>, <code class="code">graphVertices</code>, <code class="code">graphEdges</code>, <code class="code">inventoryPairTests</code>, <code class="code">regularImageSCCs</code>, <code class="code">nonregularImageSCCs</code>, <code class="code">classSeedTests</code>, <code class="code">pairedSearches</code>, <code class="code">pairedStates</code>, <code class="code">lambdaGroupSCCs</code> and <code class="code">lambdaGroupEdges</code>. A kernel candidate can be visited in multiple edge computations; a star edge counts each of the two directions. SCC inventory counts refer to nonsingleton actual images, not all Green classes. Compare actual groups and verified witnesses, not just group orders or timings, when testing backends against one another.</p>
+
+<p><a id="X8179EBB17F9EBC0D" name="X8179EBB17F9EBC0D"></a></p>
+
+<h4>7.8 <span class="Heading">Genius jumps: a uniform family of examples</span></h4>
+
+<p>For every positive integer <span class="SimpleMath">\(n\)</span>, Nehaniv <a href="chapBib_mj.html#biBgeniusjumps2026">[Neh26]</a> constructs a transformation monoid <span class="SimpleMath">\(S_n\)</span> with a maximal proper subsemigroup <span class="SimpleMath">\(M_n\)</span> of Krohn-Rhodes complexities <span class="SimpleMath">\(2n+1\)</span> and <span class="SimpleMath">\(n\)</span>, respectively. These examples attain Rhodes' maximal-subsemigroup bound. Their transformation degree is <span class="SimpleMath">\(2(n+2)3^{n+1}+1\)</span>, including a common fixed point.</p>
+
+<p>The separately loadable research script <code class="file">genius_jumps.g</code> constructs this family for arbitrary positive integers. It is not loaded by default and requires only <strong class="pkg">GAP</strong> for the construction itself. After loading <strong class="pkg">SgpDec</strong>, for example:</p>
+
+
+<div class="example"><pre>
+ReadPackage("sgpdec", Concatenation(
+    "generalized-dependencies/",
+    "orbit-classes/tests/generators/",
+    "genius_jumps.g"));;
+gj := GeniusJump(1);;
+S := gj.S;;
+M := gj.M;;
+</pre></div>
+
+<p><code class="code">GeniusJump(n)</code> returns a record containing the transformation monoids <code class="code">S</code> and <code class="code">M</code>, their generator lists <code class="code">SGenerators</code> and <code class="code">MGenerators</code>, the degree, the middle class rank and size, and explicit subgroup and translator-word witnesses for <code class="code">S</code>. <code class="code">GeniusJumpData(n)</code> constructs <span class="SimpleMath">\(S_n\)</span> and its witnesses without constructing <span class="SimpleMath">\(M_n\)</span>; <code class="code">GJBuildM(data)</code> subsequently constructs <span class="SimpleMath">\(M_n\)</span> using one-sided orbit saturation and adds it to the record. Neither constructor explicitly enumerates the two full monoids.</p>
+
+<p><code class="code">GJCheckDependencies(data)</code> checks the displayed subgroup and translator word certificates for <span class="SimpleMath">\(S_n\)</span>. At steps marked essential it checks ordinary generation, and at the critical interface it checks normal generation. It does not exhaust all translator words or prove that the interface fails essential dependency. The record's <code class="code">expectedComplexities</code> field contains theorem-based expectations, not independently computed bounds.</p>
+
+<p><code class="code">GJCheckEnumeration(data)</code> optionally enumerates both monoids and checks that <span class="SimpleMath">\(M_n=S_n\setminus J_n\)</span> by equality of element sets, where <span class="SimpleMath">\(J_n\)</span> is the middle class. This check is recommended only for <span class="SimpleMath">\(n=1,2\)</span>; it does not independently test maximality. The helper <code class="code">GJStrictExample(4)</code> or <code class="code">GJStrictExample(5)</code> constructs and checks small examples of strict critical dependency. The other GJ-prefixed functions are implementation helpers of the standalone script.</p>
+
+<p>The explicit generator files for <span class="SimpleMath">\(n=1,\ldots,5\)</span> remain available as benchmark fixtures. Construction and dependency searches have different resource requirements; even construction of <span class="SimpleMath">\(M_n\)</span> can be expensive for large <span class="SimpleMath">\(n\)</span>. See the README in <code class="file">generalized-dependencies/orbit-classes</code> for benchmark instructions.</p>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap6_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap8_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chapBib_mj.html">Bib</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>

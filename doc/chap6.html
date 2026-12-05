@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<title>GAP (SgpDec) - Chapter 6: Holonomy Decomposition</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap6"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap5.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap7.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"><a href="chap6_mj.html">[MathJax on]</a></p>
+<p><a id="X8177086A782608EE" name="X8177086A782608EE"></a></p>
+<div class="ChapSects"><a href="chap6.html#X8177086A782608EE">6 <span class="Heading">Holonomy Decomposition</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap6.html#X84728AF479EBE0AE">6.1 <span class="Heading">Finite Sets</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X7B86679F86196543">6.1-1 <span class="Heading">Creating finite sets</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X7EB9A27787ABAC01">6.1-2 <span class="Heading">Acting on finite sets</span></a>
+</span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap6.html#X80281A1B7B36C3D0">6.2 <span class="Heading">Skeleton</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X80281A1B7B36C3D0">6.2-1 Skeleton</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X7C31888D83D34A33">6.2-2 ExtendedImageSet</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X807470F779B6AB1D">6.2-3 SortedExtendedImageSet</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X7C89E0E181053D22">6.2-4 Singletons</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X7D45CA167CEE8596">6.2-5 NonImageSingletons</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X7C6613748137407E">6.2-6 RepresentativeSets</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X7FC6BD0180C20B20">6.2-7 MakeRepresentative</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X7B3697DF7BC00AB8">6.2-8 ImageWitness</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X8257099579EFC281">6.2-9 EvalWordInSkeleton</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X7DC04A627AA35FA0">6.2-10 TilesOf</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X7E105EA37EDD9D3B">6.2-11 Chains</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X7D78A8C887D66E36">6.2-12 DisplayHolonomyComponents</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X78909A76822DDF4F">6.2-13 AsHolonomyCoords</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X8028156381C6F1A7">6.2-14 AsHolonomyPoint</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X7E4C179480FA2FE8">6.2-15 AsHolonomyCascade</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X84F425737985F5E8">6.2-16 AsHolonomyTransformation</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X7D0AB0FD7C2F8685">6.2-17 PermutatorGroup</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap6.html#X8177086A782608EE">6.3 <span class="Heading">Holonomy Decomposition</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6.html#X8274F01A8699C51C">6.3-1 HolonomyCascadeSemigroup</a></span>
+</div></div>
+</div>
+
+<h3>6 <span class="Heading">Holonomy Decomposition</span></h3>
+
+<p><a id="X84728AF479EBE0AE" name="X84728AF479EBE0AE"></a></p>
+
+<h4>6.1 <span class="Heading">Finite Sets</span></h4>
+
+<p><a href="chapBib.html#biBholonomy_arxiv">[EN15]</a> The holonomy decomposition works by a detailed analysis how semigroup <span class="SimpleMath">S</span> acts on a set <span class="SimpleMath">X</span> and some of its subsets. These subsets can be numerous, therefore we would like to store them efficiently. We store these finite sets as lists of bits using <code class="func">BlistList</code> (<a href="https://docs.gap-system.org/doc/ref/chap22.html#X7C597B2D87CA2E6E"><span class="RefLink">Reference: BlistList</span></a>). For readability we include a few functions to create an illusion that we have a dedicated data structure, thus we can create, display and act on finite sets.</p>
+
+<p><a id="X7B86679F86196543" name="X7B86679F86196543"></a></p>
+
+<h5>6.1-1 <span class="Heading">Creating finite sets</span></h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; FiniteSet</code>( <var class="Arg">list</var>[, <var class="Arg">n</var>] )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: finite set.</p>
+
+<p>The underlying boolean list defines the size of the universe of which the finite set is a subset. somewhat misleadingly <code class="code">Size</code> returns the size of the universe, but the number of elements can be obtained by <code class="func">SizeBlist</code> (<a href="https://docs.gap-system.org/doc/ref/chap22.html#X85AD5EF77EFD7451"><span class="RefLink">Reference: SizeBlist</span></a>), or using synonyms <code class="code">Cardinality</code>,<code class="code">FiniteSetSize</code>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOn();</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P := FiniteSet([1,5]);</span>
+{1,5}
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(P);</span>
+5
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Cardinality(P);</span>
+2
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">FiniteSetSize(P);</span>
+2
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SizeBlist(P);</span>
+2
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOff();</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P;</span>
+[ true, false, false, false, true ]
+</pre></div>
+
+<p>If the size of the universe is important, then it can be explicitly given.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P := FiniteSet([1,2],111);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Cardinality(P);</span>
+2
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(P);</span>
+111
+</pre></div>
+
+<p><a id="X7EB9A27787ABAC01" name="X7EB9A27787ABAC01"></a></p>
+
+<h5>6.1-2 <span class="Heading">Acting on finite sets</span></h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; OnFiniteSet</code>( <var class="Arg">finset</var>, <var class="Arg">transformation</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: finite set.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOn();</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P := FiniteSet([2,3]);</span>
+{2,3}
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">t := Transformation([1,1,4,3]);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">OnFiniteSet(P,t);</span>
+{1,4}
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOff();</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">OnFiniteSet(P,t*t);</span>
+[ true, false, true ]
+</pre></div>
+
+<p><a id="X80281A1B7B36C3D0" name="X80281A1B7B36C3D0"></a></p>
+
+<h4>6.2 <span class="Heading">Skeleton</span></h4>
+
+<p>The skeleton of a transformation semigroup is a data structure containing information about the action on the state set. For instance, the set of images, their strongly connected components and mapping between and within these components. These details are calculated by the <strong class="pkg">Semigroups</strong> package.</p>
+
+<p><a id="X80281A1B7B36C3D0" name="X80281A1B7B36C3D0"></a></p>
+
+<h5>6.2-1 Skeleton</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; Skeleton</code>( <var class="Arg">ts</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: Skeleton of a transformation semigroup.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Skeleton(FullTransformationSemigroup(4));</span>
+&lt;skeleton of Monoid( [ Transformation( [ 2, 3, 4, 1 ] ), Transformation( [ 2, \
+1 ] ), Transformation( [ 1, 2, 3, 1 ] ) ] )&gt;
+</pre></div>
+
+<p><a id="X7C31888D83D34A33" name="X7C31888D83D34A33"></a></p>
+
+<h5>6.2-2 ExtendedImageSet</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExtendedImageSet</code>( <var class="Arg">skeleton</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: The extended set of images of the semigroup action.</p>
+
+<p>The state set, the singletons and all image sets <span class="SimpleMath">X^s, s∈ S</span>. Stored in a HashSet, thus it is useful for quick checks for the existence of an image.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := Semigroup(Transformation([1,1,3,3]));</span>
+&lt;commutative transformation semigroup of degree 4 with 1 generator&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sk := Skeleton(S);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">FiniteSet([1,3],4) in ExtendedImageSet(sk);</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">FiniteSet([2,3],4) in ExtendedImageSet(sk);</span>
+false
+</pre></div>
+
+<p><a id="X807470F779B6AB1D" name="X807470F779B6AB1D"></a></p>
+
+<h5>6.2-3 SortedExtendedImageSet</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; SortedExtendedImageSet</code>( <var class="Arg">skeleton</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: The extended set of images of the semigroup action sorted in descending order.</p>
+
+<p>The state set, the singletons and all image sets <span class="SimpleMath">X^s, s∈ S</span>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOn();</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := Semigroup(Transformation([1,1,3,3]));</span>
+&lt;commutative transformation semigroup of degree 4 with 1 generator&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sk := Skeleton(S);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SortedExtendedImageSet(sk);</span>
+[ {1,2,3,4}, {1,3}, {1}, {2}, {3}, {4} ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOff();</span>
+</pre></div>
+
+<p><a id="X7C89E0E181053D22" name="X7C89E0E181053D22"></a></p>
+
+<h5>6.2-4 Singletons</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; Singletons</code>( <var class="Arg">skeleton</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: The states as singleton sets.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOn();</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sk := Skeleton(Semigroup(Transformation([1,1,1])));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Singletons(sk);</span>
+[ {1}, {2}, {3} ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOff();</span>
+</pre></div>
+
+<p><a id="X7D45CA167CEE8596" name="X7D45CA167CEE8596"></a></p>
+
+<h5>6.2-5 NonImageSingletons</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; NonImageSingletons</code>( <var class="Arg">skeleton</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: Th singleton sets that are not images of the state set.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOn();</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sk := Skeleton(Semigroup(Transformation([6,2,6,6,6,2])));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">NonImageSingletons(sk);</span>
+[ {1}, {3}, {4}, {5}, {6} ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOff();</span>
+</pre></div>
+
+<p><a id="X7C6613748137407E" name="X7C6613748137407E"></a></p>
+
+<h5>6.2-6 RepresentativeSets</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; RepresentativeSets</code>( <var class="Arg">skeleton</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: Chosen representative sets for each subduction class grouped according to their depths.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOn();</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := Semigroup([Transformation([6,2,6,5,6,2])],Transformation([3,3,3,2,1,3]));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sk := Skeleton(S);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">RepresentativeSets(sk);</span>
+[ [ {1,2,3,4,5,6} ], [ {2,5,6}, {1,2,3} ], [ {2,6}, {1,3} ], [ {3} ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOff();</span>
+</pre></div>
+
+<p><a id="X7FC6BD0180C20B20" name="X7FC6BD0180C20B20"></a></p>
+
+<h5>6.2-7 MakeRepresentative</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MakeRepresentative</code>( <var class="Arg">skeleton</var>, <var class="Arg">set</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: A new skeleton in which the given set is a representative in its class.</p>
+
+<p>During the computation of a skeleton, the representative sets are chosen automatically (the first ones in the orbit). This function allows to change those, one at a time. It creates a new skeleton, but retains as much as possible from the old orbit (e.g., the orbit is not calculated again).</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOn();</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := FullTransformationSemigroup(5);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sk := Skeleton(S);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">RepresentativeSets(sk);</span>
+[ [ {1,2,3,4,5} ], [ {1,2,3,4} ], [ {1,2,3} ], [ {1,3} ], [ {1}] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sk2 := MakeRepresentative(sk, FiniteSet([2,3,4],5));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">RepresentativeSets(sk2);</span>
+[ [ {1,2,3,4,5} ], [ {1,2,3,4} ], [ {2,3,4} ], [ {1,3} ], [ {1}] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOff();</span>
+</pre></div>
+
+<p><a id="X7B3697DF7BC00AB8" name="X7B3697DF7BC00AB8"></a></p>
+
+<h5>6.2-8 ImageWitness</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ImageWitness</code>( <var class="Arg">skeleton</var>, <var class="Arg">P</var>, <var class="Arg">Q</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: The factorization of <span class="SimpleMath">s∈ S</span> such that <span class="SimpleMath">P^s=Q</span></p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOn();</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := Semigroup([Transformation([6,2,6,5,6,2])],Transformation([3,3,3,2,1,3]));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sk := Skeleton(S);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">RepresentativeSets(sk);</span>
+[ [ {1,2,3,4,5,6} ], [ {2,5,6}, {1,2,3} ], [ {2,6}, {1,3} ], [ {3} ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOff();</span>
+</pre></div>
+
+<p><a id="X8257099579EFC281" name="X8257099579EFC281"></a></p>
+
+<h5>6.2-9 EvalWordInSkeleton</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; EvalWordInSkeleton</code>( <var class="Arg">skeleton</var>, <var class="Arg">word</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: The transformation represented by the given word.</p>
+
+<p>In the skeleton transformation are often represented as lists of integers indexing the generators, the so called <em>words</em>. This function evaluates of a word in the skeleton. Added for convenience, no sanity check is done at the moment.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">T := FullTransformationMonoid(4);</span>
+&lt;full transformation monoid of degree 4&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Generators(T);</span>
+[ Transformation( [ 2, 3, 4, 1 ] ), Transformation( [ 2, 1 ] ),
+  Transformation( [ 1, 2, 3, 1 ] ) ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sk := Skeleton(T);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">EvalWordInSkeleton(sk,[]);</span>
+()
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">EvalWordInSkeleton(sk,[1]);</span>
+Transformation( [ 2, 3, 4, 1 ] )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">EvalWordInSkeleton(sk,[2]);</span>
+Transformation( [ 2, 1 ] )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">EvalWordInSkeleton(sk,[3]);</span>
+Transformation( [ 1, 2, 3, 1 ] )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">EvalWordInSkeleton(sk,[1,2,3]);</span>
+Transformation( [ 1, 3, 1, 2 ] )
+</pre></div>
+
+<p><a id="X7DC04A627AA35FA0" name="X7DC04A627AA35FA0"></a></p>
+
+<h5>6.2-10 TilesOf</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; TilesOf</code>( <var class="Arg">skeleton</var>, <var class="Arg">finiteset</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: The set of tiles of <var class="Arg">finiteset</var>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOn();</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sk := Skeleton(FullTransformationSemigroup(5));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">TilesOf(sk, FiniteSet([1,2,4],5));</span>
+[ {1,2}, {1,4}, {2,4} ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOff();</span>
+</pre></div>
+
+<p><a id="X7E105EA37EDD9D3B" name="X7E105EA37EDD9D3B"></a></p>
+
+<h5>6.2-11 Chains</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; Chains</code>( <var class="Arg">skeleton</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: The set of all tile chains in the <var class="Arg">skeleton</var>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOn();</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sk := Skeleton(FullTransformationSemigroup(3));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Chains(sk);</span>
+[ [ {1,2,3}, {1,2}, {1} ], [ {1,2,3}, {1,3}, {1} ], [ {1,2,3}, {1,2}, {2} ],
+  [ {1,2,3}, {2,3}, {2} ], [ {1,2,3}, {1,3}, {3} ], [ {1,2,3}, {2,3}, {3} ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SgpDecFiniteSetDisplayOff();</span>
+</pre></div>
+
+<p><a id="X7D78A8C887D66E36" name="X7D78A8C887D66E36"></a></p>
+
+<h5>6.2-12 DisplayHolonomyComponents</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; DisplayHolonomyComponents</code>( <var class="Arg">skeleton</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Display a concise textual summary of the holonomy decomposition components.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">DisplayHolonomyComponents(Skeleton(Semigroup(</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                [Transformation([1,1,2,3,5,4]),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                 Transformation([3,4,1,6,1,5])])));</span>
+1: 2
+2: 3
+3: 3
+4: 3 (4,A4)
+5: (3,S3)
+6: (2,C2)
+</pre></div>
+
+<p><a id="X78909A76822DDF4F" name="X78909A76822DDF4F"></a></p>
+
+<h5>6.2-13 AsHolonomyCoords</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AsHolonomyCoords</code>( <var class="Arg">point</var>, <var class="Arg">skeleton</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: Coordinatized form of a <var class="Arg">point</var> (state) in a holonomy decomposition.</p>
+
+<p>The returned coordinate tuple is a random one chosen from the possible lifts.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := Semigroup([Transformation([2,2,1,3,4]), Transformation([2,1,4,3,5])]);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sk := Skeleton(S);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AsHolonomyPoint(AsHolonomyCoords(1,sk),sk);</span>
+1
+</pre></div>
+
+<p><a id="X8028156381C6F1A7" name="X8028156381C6F1A7"></a></p>
+
+<h5>6.2-14 AsHolonomyPoint</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AsHolonomyPoint</code>( <var class="Arg">coords</var>, <var class="Arg">skeleton</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: The state the coordinates map down to.</p>
+
+<p>The inverse of <code class="func">AsHolonomyCoords</code> (<a href="chap6.html#X78909A76822DDF4F"><span class="RefLink">6.2-13</span></a>)</p>
+
+<p><a id="X7E4C179480FA2FE8" name="X7E4C179480FA2FE8"></a></p>
+
+<h5>6.2-15 AsHolonomyCascade</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AsHolonomyCascade</code>( <var class="Arg">t</var>, <var class="Arg">skeleton</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: Cascade transformation lift of a transformation <var class="Arg">t</var> (state) in a holonomy decomposition described by its skeleton.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := Semigroup([Transformation([2,2,1,3,4]), Transformation([2,1,4,3,5])]);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sk :=Skeleton(S);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ct := AsHolonomyCascade(Generators(S)[1], sk);</span>
+&lt;trans cascade with 5 levels with (2, 2, 2, 2, 2) pts, 17 dependencies&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AsHolonomyTransformation(ct, sk);</span>
+Transformation( [ 2, 2, 1, 3, 4 ] )
+</pre></div>
+
+<p><a id="X84F425737985F5E8" name="X84F425737985F5E8"></a></p>
+
+<h5>6.2-16 AsHolonomyTransformation</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AsHolonomyTransformation</code>( <var class="Arg">ct</var>, <var class="Arg">skeleton</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: Transformation as a result of mapping down a cascade transformation <var class="Arg">ct</var> in a holonomy decomposition described by its skeleton.</p>
+
+<p>The inverse of <code class="func">AsHolonomyCascade</code> (<a href="chap6.html#X7E4C179480FA2FE8"><span class="RefLink">6.2-15</span></a>)</p>
+
+<p><a id="X7D0AB0FD7C2F8685" name="X7D0AB0FD7C2F8685"></a></p>
+
+<h5>6.2-17 PermutatorGroup</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; PermutatorGroup</code>( <var class="Arg">sk</var>, <var class="Arg">set</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: Returns the permutator group induced by the transformation semigroup acting on the given subset of the state set.</p>
+
+<p>It does not give a small generating set.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sk := Skeleton(FullTransformationSemigroup(5));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PermutatorGroup(sk, FiniteSet([1,2,3],5));</span>
+Group([ (2,3), (1,2), (1,2,3), (1,3,2), (1,3) ])
+</pre></div>
+
+<p><a id="X8177086A782608EE" name="X8177086A782608EE"></a></p>
+
+<h4>6.3 <span class="Heading">Holonomy Decomposition</span></h4>
+
+<p>The <code class="func">Skeleton</code> (<a href="chap6.html#X80281A1B7B36C3D0"><span class="RefLink">6.2-1</span></a>) already contains lots of information on the components of the decomposition but we still need to put them together in a form of a cascade semigroup.</p>
+
+<p><a id="X8274F01A8699C51C" name="X8274F01A8699C51C"></a></p>
+
+<h5>6.3-1 HolonomyCascadeSemigroup</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; HolonomyCascadeSemigroup</code>( <var class="Arg">skeleton</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; HolonomyCascadeSemigroup</code>( <var class="Arg">ts</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Returns: Cascade semigroup that has a surjective homomorphism to <code class="code">ts</code>.</p>
+
+<p>It can take a precomputed skeleton, or a transformation semigroup (computes the skeleton).</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">T4 := FullTransformationSemigroup(4);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">hcs := HolonomyCascadeSemigroup(T4);</span>
+&lt;cascade semigroup with 3 generators, 3 levels with (4, 3, 2) pts&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">gens := Generators(hcs);</span>
+[ &lt;trans cascade with 3 levels with (4, 3, 2) pts, 3 dependencies&gt;,
+  &lt;trans cascade with 3 levels with (4, 3, 2) pts, 11 dependencies&gt;,
+  &lt;trans cascade with 3 levels with (4, 3, 2) pts, 10 dependencies&gt; ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">surhom := HomomorphismTransformationSemigroup(hcs);</span>
+MappingByFunction( &lt;cascade semigroup with 3 generators, 3 levels with (4, 3, \
+2) pts&gt;, &lt;transformation semigroup of degree 4 with 3 generators&gt;
+ , function( ct ) ... end )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Image(surhom, gens[1]*gens[2]);</span>
+Transformation( [ 1, 3, 4, 2 ] )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">T := Range(surhom);</span>
+&lt;transformation semigroup of degree 4 with 3 generators&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(T);</span>
+256
+</pre></div>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap5.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap7.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>
