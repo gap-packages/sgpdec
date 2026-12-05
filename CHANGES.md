@@ -1,3 +1,9 @@
+## 1.3.1 (2026-12-05)
+
+- Replace the obsolete GAP operation `Tuple` with `DirectProductElement` in skeleton construction.
+- Add CI testing with obsolete GAP operations disabled.
+- Correct the README URL in package metadata.
+
 ## 1.3.0 (2026-12-05)
 
 - Rename `Mu` and `Psi` to `SgpDecMu` and `SgpDecPsi` to avoid global namespace conflicts with other GAP packages, in particular SCO. The mathematical constructions are unchanged.

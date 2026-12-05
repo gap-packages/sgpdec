@@ -122,7 +122,7 @@ local x,y,dom,tups;
   tups := [];
   for x in dom do
     for y in coverfunc(x) do
-      Add(tups, Tuple([x, y]));
+      Add(tups, DirectProductElement([x, y]));
     od;
   od;
   return BinaryRelationByElements(dom, tups);

@@ -44,6 +44,20 @@ jobs:
       - uses: gap-actions/run-pkg-tests@v4
         with:
           mode: onlyneeded
+      - name: Test with obsolete GAP operations disabled
+        if: matrix.gap-version == '4.16' || matrix.gap-version == 'devel'
+        shell: bash
+        run: |
+          "$GAPROOT/gap" -l '/tmp/gaproot;' -q -b -A -r -O --quitonbreak <<'GAP'
+          SetPackagePath("sgpdec", GAPInfo.SystemEnvironment.GITHUB_WORKSPACE);;
+          Assert(0, LoadPackage("sgpdec" : OnlyNeeded) = true);
+          SetInfoLevel(InfoSemigroups, 0);;
+          if IsBound(libsemigroups.set_report) then
+              libsemigroups.set_report(false);
+          fi;
+          Assert(0, TestPackage("sgpdec") = true);
+          QUIT_GAP(0);
+          GAP
       - name: Collect specialized dependency regression coverage
         if: matrix.gap-version == '4.16'
         shell: bash
