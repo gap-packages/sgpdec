@@ -81,12 +81,15 @@ MakeReadOnlyGlobal("CosetRep");
 InstallMethod(Perm2Reps, "for a permutation and a list of transversals",
               [IsPerm, IsList],
 function(g, transversals)
-  local reps,i;
-  #on the top level we have simply g
-  reps := [g];
-  #then going down to deeper levels
-  for i in [1..Length(transversals)-1] do
-    Add(reps, reps[i] * Inverse(CosetRep(reps[i],transversals[i])));
+  local reps, residual, t, transversal;
+  reps := [];
+  residual := g;
+  # Choose a canonical right-coset representative before passing down
+  # the residual in the next subgroup.
+  for transversal in transversals do
+    t := CosetRep(residual, transversal);
+    Add(reps, t);
+    residual := residual * Inverse(t);
   od;
   return reps;
 end);
@@ -207,7 +210,8 @@ InstallOtherMethod(FLCascadeGroup,
                    "for a group",
                    [IsGroup],
 function(G)
-  return FLCascadeGroup(ChiefSeries(G),1);
+  # The chief series coordinatizes the regular action, not an arbitrary orbit.
+  return FLCascadeGroup(ChiefSeries(G));
 end);
 
 #gives a coordinate representation of an original point
@@ -254,12 +258,63 @@ function(co, FLG)
 end);
 
 InstallMethod(IsomorphismPermGroup, "for a Frobenius-Lagrange cascade group",
-[IsFLCascadeGroup],
+[IsCascadeGroup and IsFLCascadeGroup and IsFinite],
 function(FLG)
-  local H,f,invf;
-  f := co -> AsFLPermutation(co, FLG);
-  invf := g -> AsFLCascade(g,FLG);
-  H := Group(List(GeneratorsOfGroup(FLG),f));
+  local H, f, invf, dom, compdoms, depdoms, points, labels, indices, j;
+  dom := DomainOf(FLG);
+  compdoms := ComponentDomains(FLG);
+  depdoms := DependencyDomains(compdoms);
+  points := ValidPoints(FLG);
+
+  # Use the existing point/coset labels when they coordinatize the entire
+  # domain bijectively. A projection to a smaller orbit need not be faithful.
+  labels := [1..Length(dom)];
+  if Length(points) = Length(dom) then
+    labels := List(dom, coords -> AsFLPoint(coords, FLG));
+    if Set(labels) <> Set(points) then
+      labels := [1..Length(dom)];
+    fi;
+  fi;
+  indices := [];
+  for j in [1..Length(labels)] do
+    indices[labels[j]] := j;
+  od;
+
+  f := function(co)
+    local images, i, target;
+    images := [1..Maximum(labels)];
+    for i in [1..Length(dom)] do
+      target := PositionCanonical(dom, OnCoordinates(dom[i], co));
+      images[labels[i]] := labels[target];
+    od;
+    return PermList(images);
+  end;
+
+  # Invert the action on the same labelled coordinate domain. A permutation
+  # of coset indices need not be an element of the original permutation group.
+  # At each prefix, any completion gives the required component action.
+  invf := function(p)
+    local deps, i, prefix, suffix, images, x, source, target, j, action;
+    deps := [];
+    for i in [1..Length(compdoms)] do
+      suffix := List(compdoms{[i+1..Length(compdoms)]}, D -> D[1]);
+      for prefix in depdoms[i] do
+        images := [1..Maximum(compdoms[i])];
+        for x in compdoms[i] do
+          source := Concatenation(prefix, [x], suffix);
+          j := PositionCanonical(dom, source);
+          target := dom[indices[labels[j]^p]];
+          images[x] := target[i];
+        od;
+        action := PermList(images);
+        if not IsOne(action) then
+          Add(deps, [prefix, action]);
+        fi;
+      od;
+    od;
+    return Cascade(compdoms, deps, PermCascadeType);
+  end;
+  H := Group(List(GeneratorsOfGroup(FLG), f));
   return MagmaIsomorphismByFunctionsNC(FLG, H, f, invf);
 end);
 

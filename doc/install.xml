@@ -6,7 +6,12 @@ The latest release and the Git repository can be found at
 <URL Text="https://github.com/gap-packages/sgpdec">https://github.com/gap-packages/sgpdec</URL>.
 
 
-Given that you have a working copy of the latest complete &GAP; system on a UNIX
+This release requires &GAP; 4.12.2 or later. The test matrix covers
+&GAP; 4.12 through 4.16 and the development branch. Local validation of
+the dependency integration also used &GAP; 4.13.1 and 4.16.1.
+Released archives include the built manual.
+<P/>
+Given that you have a working copy of a compatible complete &GAP; system on a UNIX
 machine you can install SgpDec with the following commands. <C>GAPROOT</C>
 should be substituted with the main &GAP; directory (the
 one containing the folders `bin', `lib', and so on), and '*' by the latest
@@ -72,12 +77,12 @@ DisplayPackageLoadingLog(PACKAGE_DEBUG);
 
 <Section Label="doc"><Heading>Compiling the documentation</Heading>
   To compile the documentation, run the following command in the package's
-  root directory. If you want to use the help system, it is essential that you
-  compile the documentation.
+  root directory when working from a source checkout. Released archives
+  already contain the built documentation for the help system.
 <Log>
 &gt; gap makedoc.g
 </Log>
-  This requires the <Package>AutoDoc</Package> package. The resulting manuals
+  This requires <Package>AutoDoc</Package> 2025.12.19 or later. The resulting manuals
   (HTML, PDF) can be found in the <C>doc</C> folder.
 </Section>
 

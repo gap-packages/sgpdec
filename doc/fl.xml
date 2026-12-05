@@ -1,6 +1,122 @@
 <Chapter Label="ch:fl"><Heading>Frobenius-Lagrange Decomposition</Heading>
 
 <Section Label="FLdecomposition"><Heading>Frobenius-Lagrange Decompositions</Heading>
+<P/>
+Let <M>G=G_0\geq G_1\geq\cdots\geq G_k=H</M> be a chain of
+finite permutation groups. Choose a right transversal <M>T_i</M> of
+<M>G_i</M> in <M>G_{i-1}</M> for each level. Every <M>g\in G</M>
+can be written uniquely as
+<M>g=h t_k\cdots t_1</M>, with <M>h\in H</M> and <M>t_i\in T_i</M>.
+The indices of <M>t_1,\ldots,t_k</M> give the hierarchical coordinates
+of the right coset <M>Hg</M>. For <M>H=1</M> these are coordinates of
+individual group elements. Right multiplication induces a cascade action:
+the action at each level depends on the preceding coordinates.
+No normality assumption is needed on the subgroups.
+<P/>
+The number of coordinate tuples is
+<M>\prod_{i=1}^k [G_{i-1}:G_i]=[G:H]</M>.
+The kernel of the right-coset action is the core
+<M>\mathrm{Core}_G(H)=\bigcap_{g\in G}g^{-1}Hg</M>.
+Thus the cascade group represents <M>G/\mathrm{Core}_G(H)</M>.
+For <M>H=1</M> it is a faithful regular representation of <M>G</M>.
+If <M>H=G_x</M> is a point stabilizer, the correspondence
+<M>Hg\mapsto x^g</M> identifies the coset space with the orbit of
+<M>x</M>. This action need not be faithful for a nontransitive original
+permutation representation.
+<P/>
+<E>Computing the coordinates.</E> Starting with <M>r_0=g</M>,
+choose <M>t_i\in T_i</M> representing <M>G_i r_{i-1}</M> and put
+<M>r_i=r_{i-1}t_i^{-1}\in G_i</M>. The last residual is
+<M>h=r_k\in H</M>. This gives the stated factorization in reverse
+level order. The operations <Ref Oper="Perm2Reps"/> and
+<Ref Oper="Perm2FLCoords"/> return the representatives and their
+integer indices, respectively. <Ref Func="Reps2Perm"/> reconstructs
+from representatives. <Ref Oper="LevelKillers"/> gives their inverses
+in top-down order, so right multiplication eliminates the coordinates
+one level at a time. <Ref Oper="LevelBuilders"/> gives the representatives
+in top-down order; apply them in reverse order to build the element.
+<P/>
+<E>Computing the cascade action.</E> To act on a tuple of representatives
+by <M>a\in G</M>, start with <M>a_0=a</M>. At level <M>i</M>, choose
+<M>t'_i\in T_i</M> representing the right coset
+<M>G_i t_i a_{i-1}</M>, and put
+<M>a_i=t_i a_{i-1}(t'_i)^{-1}\in G_i</M>.
+The updated representative is <M>t'_i</M>. The residual passed to
+level <M>i+1</M> depends only on the preceding coordinates and on
+<M>a</M>. Consequently the action is a cascade, with local actions
+in the component coset-action groups. The image of <M>G</M> is a
+subgroup of the corresponding full wreath product; the local actions
+are not independent in general.
+<P/>
+<E>Choosing a constructor.</E> Use <C>FLCascadeGroup(G)</C> for the
+chief-series decomposition and the regular action, or supply a
+particular chain to choose the components. With a chain ending in a
+point stabilizer, the additional point argument preserves the labels
+of that orbit. For an arbitrary proper subgroup at the bottom, the
+chain-only form uses coset indices.
+<P/>
+The following example uses the chief series of the symmetric group
+of degree four, with successive indices 2, 3 and 4. The coordinate
+space therefore has 24 points, rather than the four points of the
+usual permutation representation. The group form represents the
+right regular action.
+<Example><![CDATA[
+gap> flExampleG := SymmetricGroup(4);;
+gap> flExampleChain := ChiefSeries(flExampleG);;
+gap> flExample := FLCascadeGroup(flExampleG);;
+gap> List(ComponentsOfCascadeProduct(flExample), StructureDescription);
+[ "C2", "C3", "C2 x C2" ]
+gap> flExampleElement := (1,2,3,4);;
+gap> flExampleCoords := Perm2FLCoords(flExampleElement, flExample);;
+gap> flExampleReps := Perm2Reps(flExampleElement, flExample);;
+gap> Reps2Perm(flExampleReps) = flExampleElement;
+true
+gap> FLCoords2Perm(flExampleCoords, flExample) = flExampleElement;
+true
+gap> flExampleIso := IsomorphismPermGroup(flExample);;
+gap> flExampleLift := AsFLCascade(flExampleElement, flExample);;
+gap> PreImagesRepresentative(flExampleIso,
+>      Image(flExampleIso, flExampleLift)) = flExampleLift;
+true
+gap> Product(Reversed(LevelBuilders(flExampleCoords, flExample)))
+>      = flExampleElement;
+true
+gap> flExampleElement * Product(LevelKillers(flExampleCoords, flExample))
+>      = ();
+true
+]]></Example>
+<P/>
+To preserve a faithful transitive action on its original points, choose
+a chain ending at a point stabilizer instead. For example, a dihedral
+group acting on the four vertices of a square has a two-level decomposition.
+<Example><![CDATA[
+gap> flExampleD := Group((1,2,3,4), (1,2)(3,4));;
+gap> flExampleDChain := [flExampleD,
+>     Stabilizer(flExampleD, [1,3], OnSets), Stabilizer(flExampleD,1)];;
+gap> flExampleDGroup := FLCascadeGroup(flExampleDChain,1);;
+gap> List(TransversalsOf(flExampleDGroup), Size);
+[ 2, 2 ]
+gap> ForAll([1..4], x -> AsFLPoint(AsFLCoords(x,flExampleDGroup),
+>      flExampleDGroup) = x);
+true
+gap> ForAll([1..4], x -> ForAll(GeneratorsOfGroup(flExampleD), g ->
+>      AsFLPoint(OnCoordinates(AsFLCoords(x,flExampleDGroup),
+>      AsFLCascade(g,flExampleDGroup)),flExampleDGroup) = x^g));
+true
+]]></Example>
+
+<P/>
+The same group has a two-point coset action on the right cosets of
+its alternating subgroup. This action is not faithful: the kernel
+is the alternating group, and the resulting cascade group has order two.
+<Example><![CDATA[
+gap> flExampleQ := FLCascadeGroup([flExampleG, AlternatingGroup(4)]);;
+gap> Size(flExampleQ);
+2
+gap> AsFLCascade((1,2,3), flExampleQ) = One(flExampleQ);
+true
+]]></Example>
+<P/>
 <#Include Label="FLCascadeGroup">
 <#Include Label="TransversalsOf">
 <#Include Label="DisplayFLComponents">

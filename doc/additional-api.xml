@@ -947,9 +947,12 @@ These functions supplement the cascade product and Frobenius-Lagrange chapters. 
     <Func Name="FLComponentActions" Arg="g, s, transversals"/>
     <Returns>A list of permutations.</Returns>
     <Description>
-      Computes the component actions of g at the coordinate tuple s using the
-      right transversals of the subgroup chain. The entries of s index the
-      transversal representatives.
+For a coordinate tuple <A>s</A> and a group element <A>g</A>,
+      computes the component coset permutations induced by the successive
+      residuals. The local permutation at level <M>i</M> depends only on
+      <A>g</A> and the first <M>i-1</M> coordinates. The entries of
+      <A>s</A> index the supplied right transversals. See the derivation
+      in Chapter <Ref Chap="ch:fl"/>.
     </Description>
   </ManSection>
 
@@ -957,9 +960,11 @@ These functions supplement the cascade product and Frobenius-Lagrange chapters. 
     <Func Name="FLDependencies" Arg="g, transversals, dom"/>
     <Returns>A list of pairs.</Returns>
     <Description>
-      Enumerates the coordinate domain dom and records distinct pairs
-      [prefix,action] for the nonidentity component actions of g. The identity
-      returns the empty list.
+Enumerates the coordinate domain <A>dom</A> and records the
+      distinct pairs <C>[prefix,action]</C> for the nonidentity local
+      actions computed by <Ref Func="FLComponentActions"/>. The identity
+      returns the empty list. The result specifies the dependencies of
+      the corresponding permutation cascade.
     </Description>
   </ManSection>
 </Section>
@@ -1264,7 +1269,7 @@ The relation utilities use set-valued HashMaps from the datastructures package. 
   </ManSection>
 
   <ManSection>
-    <Func Name="Psi" Arg="theta"/>
+    <Func Name="SgpDecPsi" Arg="theta"/>
     <Returns>A HashMap.</Returns>
     <Description>
       Constructs lifts of source states as pairs [y,z], one for each y related
@@ -1274,7 +1279,7 @@ The relation utilities use set-valued HashMaps from the datastructures package. 
   </ManSection>
 
   <ManSection>
-    <Func Name="Mu" Arg="theta, phi"/>
+    <Func Name="SgpDecMu" Arg="theta, phi"/>
     <Returns>A HashMap.</Returns>
     <Description>
       Constructs a list of two-level cascade lifts for each source
@@ -1291,7 +1296,7 @@ The relation utilities use set-valued HashMaps from the datastructures package. 
     <Returns>true or false.</Returns>
     <Description>
       Checks action compatibility of the supplied relations, constructs
-      Psi(theta) and Mu(theta,phi), and checks action compatibility of the
+      SgpDecPsi(theta) and SgpDecMu(theta,phi), and checks action compatibility of the
       resulting emulation and its inverse relations. Intended for finite
       transformation semigroups and appropriate covering relations. Diagnostic
       sizes are computed when the success information message is evaluated and
@@ -1403,6 +1408,7 @@ The drawing functions return source strings for Graphviz or TikZ, not rendered i
 
   <ManSection>
     <Func Name="DotRepPermutatorGroups" Arg="sk[, params]"/>
+    <Func Name="DotNaturalSubsystems" Arg="sk[, params]"/>
     <Returns>A list of DOT strings.</Returns>
     <Description>
       Draws the permutator groups of the representative sets. The optional
@@ -1438,6 +1444,70 @@ The drawing functions return source strings for Graphviz or TikZ, not rendered i
       by the image of its coordinate under the dependency at that prefix. The
       optional string label is printed in a box above the tree.
     </Description>
+  </ManSection>
+</Section>
+
+
+<Section Label="sec:additional-display-and-testing"><Heading>Additional display, coordinate and testing utilities</Heading>
+  <ManSection>
+    <Func Name="DisplayStringHolonomyComponents" Arg="sk"/>
+    <Returns>A string.</Returns>
+    <Description>Returns the textual summary printed by
+      <Ref Func="DisplayHolonomyComponents"/>, without printing it.
+      Useful for recording results in files. The group display depends
+      on <Ref Var="SgpDecOptionsRec"/>.</Description>
+  </ManSection>
+  <ManSection>
+    <Func Name="AllHolonomyCoords" Arg="k, sk"/>
+    <Returns>A list of integer coordinate tuples.</Returns>
+    <Description>Encodes all maximal chains from the base set to the
+      singleton containing point <A>k</A>. Each tuple maps down to
+      <A>k</A> under <Ref Func="AsHolonomyPoint"/>. Unlike
+      <Ref Func="AsHolonomyCoords"/>, this enumerates all lifts and
+      may require substantial time and memory.</Description>
+  </ManSection>
+  <ManSection>
+    <Var Name="SgpDecOptionsRec"/>
+    <Returns>A mutable configuration record.</Returns>
+    <Description>
+      <C>SMALL_GROUPS</C> controls whether the component displays show
+      group structure descriptions (true, the default) or just orders
+      (false). <C>STRAIGHTWORD_REDUCTION</C> enables straight-word
+      reduction in skeleton navigation and round trips (default true).
+      <C>ATTRACTOR_CYCLE_NOTATION</C> is consulted when the transformation display method is installed at
+      package load time (default false); changing it after loading does
+      not install or remove that method.
+      These settings are global; restore changed runtime settings after
+      experiments. Change navigation options before constructing or
+      caching a skeleton. Other fields of the record are internal and
+      not supported configuration options.
+    </Description>
+  </ManSection>
+  <ManSection>
+    <Func Name="SgpDecTestInstall2" Arg=""/>
+    <Returns>Does not return to the interactive session.</Returns>
+    <Description>Runs the package test driver <F>tst/testall.g</F>,
+      with test timings and memory-allocation information, and exits
+      GAP. Use a separate GAP process. For interactive testing see
+      <Ref Func="SgpDecTestInstall"/>.</Description>
+  </ManSection>
+  <ManSection>
+    <Oper Name="HomomorphismTransformationSemigroup" Arg="hcs" Label="SgpDecHolonomyHomomorphism"/>
+    <Returns>A mapping from a holonomy cascade semigroup onto the original transformation semigroup.</Returns>
+    <Description>Uses <Ref Func="AsHolonomyTransformation"/> on the
+      cascade generators to construct the image semigroup, then maps
+      each cascade down. See the example for
+      <Ref Oper="HolonomyCascadeSemigroup"/>.</Description>
+  </ManSection>
+  <ManSection>
+    <Filt Name="IsCascadeCollection" Arg="obj"/>
+    <Filt Name="IsPermCascadeCollection" Arg="obj"/>
+    <Filt Name="IsTransCascadeCollection" Arg="obj"/>
+    <Returns>true or false.</Returns>
+    <Description>GAP collection filters associated with cascades,
+      permutation cascades and transformation cascades, respectively.
+      They classify collections by their element categories, not by
+      closure under multiplication.</Description>
   </ManSection>
 </Section>
 

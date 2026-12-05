@@ -20,6 +20,8 @@ local tstdir, test, tests;
        "cascade",
        "depfunc",
        "fl",
+       "fl_coordinates",
+       "documented_utilities",
        "skeleton",
        "holonomy",
        "cartesianenum",

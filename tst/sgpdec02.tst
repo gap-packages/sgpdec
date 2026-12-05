@@ -10,7 +10,7 @@
 #
 gap> START_TEST("sgpdec02.tst");
 
-# doc/../doc/mansections.xml:362-375
+# doc/../doc/mansections.xml:389-402
 gap> G := SymmetricGroup(IsPermGroup, 3);
 Sym( [ 1 .. 3 ] )
 gap> S := Semigroup([Transformation([2,2,4,4]),Transformation([3,2,3,2])]);
@@ -24,7 +24,7 @@ gap> dd3 := DependencyDomains([[1..3],[1..4]]);
 gap> dd1 = dd2 and dd2  = dd3;
 true
 
-# doc/../doc/mansections.xml:378-387
+# doc/../doc/mansections.xml:405-414
 gap> depdoms := DependencyDomains([3,2,2]);
 [ [ [  ] ], <enumerator>, <enumerator> ]
 gap> AsList(depdoms[1]);
@@ -34,7 +34,7 @@ gap> AsList(depdoms[2]);
 gap> AsList(depdoms[3]);
 [ [ 1, 1 ], [ 1, 2 ], [ 2, 1 ], [ 2, 2 ], [ 3, 1 ], [ 3, 2 ] ]
 
-# doc/../doc/mansections.xml:400-414
+# doc/../doc/mansections.xml:427-441
 gap> depdoms := DependencyDomains([2,3]);
 [ [ [  ] ], <enumerator> ]
 gap> df := DependencyFunction(depdoms[1], [[[],(1,2)]] );
@@ -49,7 +49,7 @@ Dependency function of depth 2 with 2 dependencies.
 [ 1 ] -> (1,3)
 [ 2 ] -> (1,2)
 
-# doc/../doc/mansections.xml:426-438
+# doc/../doc/mansections.xml:453-465
 gap> depdoms := DependencyDomains([5,3,2,4]);;
 gap> deps :=
 >       [
@@ -62,7 +62,7 @@ gap>  depfuncs := DependencyFunctions(depdoms, deps);
 [ <depfunc of depth 1 with 1 deps>, <depfunc of depth 2 with 0 deps>,
   <depfunc of depth 3 with 2 deps>, <depfunc of depth 4 with 1 deps> ]
 
-# doc/../doc/mansections.xml:333-342
+# doc/../doc/mansections.xml:360-369
 gap> s1 := Transformation([1,1,2]);;
 gap> s2 := Transformation([2,3,2]);;
 gap> depdom := DependencyDomains([2,3])[2];;
@@ -72,7 +72,7 @@ gap> Dependencies(df);
 [ [ [ 1 ], Transformation( [ 1, 1, 2 ] ) ],
   [ [ 2 ], Transformation( [ 2, 2 ] ) ] ]
 
-# doc/../doc/mansections.xml:458-467
+# doc/../doc/mansections.xml:485-494
 gap> t1 := Transformation([2,2,2,4]);;
 gap> t2 := Transformation([4,3,2,1]);;
 gap> depdom := DependencyDomains([2,3,4])[3];;

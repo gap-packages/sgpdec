@@ -4,9 +4,9 @@ PackageName := "SgpDec",
 
 Subtitle := "Hierarchical Decompositions of Finite Groups and Semigroups",
 
-Version := "1.2.0",
+Version := "1.3.0",
 
-Date := "20/06/2025", # dd/mm/yyyy format
+Date := "05/12/2026", # dd/mm/yyyy format
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -33,8 +33,8 @@ Persons := [
     Email         := "chrystopher.nehaniv@uwaterloo.ca",
     WWWHome       := "https://uwaterloo.ca/systems-design-engineering/profile/cnehaniv",
     PostalAddress := Concatenation( [
-                       "University of Waterloo\n",
-                       "Waterloo Institute for Complexity and Innovation (WICI)" ] ),
+                       "Waterloo Algebraic Intelligence &amp; Computation Lab\n",
+                       "University of Waterloo" ] ),
     Place         := "Waterloo, Canada",
     Institution   := "UW"
   ),
@@ -118,6 +118,9 @@ AutoDoc := rec(
       "dependency functions between the components or can be obtained by ",
       "the decomposition algorithms (holonomy for semigroups and ",
       "Lagrange-Frobenius decomposition for groups).\n",
+      "The package also implements essential and generalized critical ",
+      "dependency searches for lower bounds on Krohn-Rhodes complexity, ",
+      "with certified witnesses and optional orbit-based algorithms.\n",
       "<P/>\n",
       "To get a quick impression about what &SgpDec; is capable of, ",
       "reading <Ref Chap=\"ch:basic\" Style=\"Text\"/> or the paper ",
@@ -130,7 +133,7 @@ AutoDoc := rec(
       "Those papers also provide an extensive list of related monographs ",
       "and research papers." ]),
     Copyright := Concatenation([
-      "&copyright; 2008-2025 Attila Egri-Nagy, Chrystopher L. Nehaniv, ",
+      "&copyright; 2008-2026 Attila Egri-Nagy, Chrystopher L. Nehaniv, ",
       "James Mitchell.<P/>\n",
       "&SgpDec; is free software; you can redistribute it and/or modify it ",
       "under the terms of the <URL Text=\"GNU General Public License\">",

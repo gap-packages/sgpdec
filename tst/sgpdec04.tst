@@ -10,14 +10,61 @@
 #
 gap> START_TEST("sgpdec04.tst");
 
-# doc/../doc/mansections.xml:625-631
+# doc/fl.xml:63-87
+gap> flExampleG := SymmetricGroup(4);;
+gap> flExampleChain := ChiefSeries(flExampleG);;
+gap> flExample := FLCascadeGroup(flExampleG);;
+gap> List(ComponentsOfCascadeProduct(flExample), StructureDescription);
+[ "C2", "C3", "C2 x C2" ]
+gap> flExampleElement := (1,2,3,4);;
+gap> flExampleCoords := Perm2FLCoords(flExampleElement, flExample);;
+gap> flExampleReps := Perm2Reps(flExampleElement, flExample);;
+gap> Reps2Perm(flExampleReps) = flExampleElement;
+true
+gap> FLCoords2Perm(flExampleCoords, flExample) = flExampleElement;
+true
+gap> flExampleIso := IsomorphismPermGroup(flExample);;
+gap> flExampleLift := AsFLCascade(flExampleElement, flExample);;
+gap> PreImagesRepresentative(flExampleIso,
+>      Image(flExampleIso, flExampleLift)) = flExampleLift;
+true
+gap> Product(Reversed(LevelBuilders(flExampleCoords, flExample)))
+>      = flExampleElement;
+true
+gap> flExampleElement * Product(LevelKillers(flExampleCoords, flExample))
+>      = ();
+true
+
+# doc/fl.xml:92-106
+gap> flExampleD := Group((1,2,3,4), (1,2)(3,4));;
+gap> flExampleDChain := [flExampleD,
+>     Stabilizer(flExampleD, [1,3], OnSets), Stabilizer(flExampleD,1)];;
+gap> flExampleDGroup := FLCascadeGroup(flExampleDChain,1);;
+gap> List(TransversalsOf(flExampleDGroup), Size);
+[ 2, 2 ]
+gap> ForAll([1..4], x -> AsFLPoint(AsFLCoords(x,flExampleDGroup),
+>      flExampleDGroup) = x);
+true
+gap> ForAll([1..4], x -> ForAll(GeneratorsOfGroup(flExampleD), g ->
+>      AsFLPoint(OnCoordinates(AsFLCoords(x,flExampleDGroup),
+>      AsFLCascade(g,flExampleDGroup)),flExampleDGroup) = x^g));
+true
+
+# doc/fl.xml:112-118
+gap> flExampleQ := FLCascadeGroup([flExampleG, AlternatingGroup(4)]);;
+gap> Size(flExampleQ);
+2
+gap> AsFLCascade((1,2,3), flExampleQ) = One(flExampleQ);
+true
+
+# doc/../doc/mansections.xml:672-678
 gap> S4 := SymmetricGroup(IsPermGroup,4);;
 gap> flS4 := FLCascadeGroup(S4);
 <cascade group with 2 generators, 3 levels with (2, 3, 4) pts>
 gap> List(ComponentsOfCascadeProduct(flS4),StructureDescription);
 [ "C2", "C3", "C2 x C2" ]
 
-# doc/../doc/mansections.xml:478-489
+# doc/../doc/mansections.xml:505-516
 gap> FLG := FLCascadeGroup(SymmetricGroup(4));
 <cascade group with 2 generators, 3 levels with (2, 3, 4) pts>
 gap> DisplayFLComponents(FLG);
@@ -29,7 +76,7 @@ gap> DisplayFLComponents(ChiefSeries(SymmetricGroup(4)));
 2: (3,C3)
 3: (4,C2 x C2)
 
-# doc/../doc/mansections.xml:91-106
+# doc/../doc/mansections.xml:99-114
 gap> D4 := Group([(1,2,3,4), (1,2)(3,4)]);
 Group([ (1,2,3,4), (1,2)(3,4) ])
 gap> FLD4 := FLCascadeGroup([D4, Stabilizer(D4, [1,3], OnSets), Stabilizer(D4, 1)],1);
@@ -45,7 +92,7 @@ gap> AsFLCoords(4,FLD4);
 gap> AsFLPoint([1,1],FLD4);
 1
 
-# doc/../doc/mansections.xml:66-80
+# doc/../doc/mansections.xml:70-84
 gap> D4 := Group([(1,2,3,4), (1,2)(3,4)]);
 Group([ (1,2,3,4), (1,2)(3,4) ])
 gap> FLD4 := FLCascadeGroup([D4, Stabilizer(D4, [1,3], OnSets), Stabilizer(D4, 1)],1);

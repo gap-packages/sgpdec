@@ -1,3 +1,15 @@
+## 1.3.0 (2026-12-05)
+
+- Rename `Mu` and `Psi` to `SgpDecMu` and `SgpDecPsi` to avoid global namespace conflicts with other GAP packages, in particular SCO. The mathematical constructions are unchanged.
+- Add critical dependencies and generalized dependency-chain searches for lower bounds on Krohn-Rhodes complexity, including subgroup-specific translator groups, normal-closure computations, certified witnesses, progress reporting and early termination.
+- Add graph and kernel translator algorithms, orbit-class inventories, compact full permutator group calculations and search optimizations, with extensive independent and native regression tests.
+- Include the uniform Genius Jumps construction for arbitrary positive n, alongside the existing n=1,...,5 benchmark generator files (arXiv:2612.02521v1).
+- Expand the manual, convert its build to AutoDoc and automatically check the consistency of extracted manual tests. Modernize CI for GAP 4.12 through 4.16 and development GAP.
+- Remove obsolete declarations: ChangeCoveredSet, HashFunctionForBlist, Heights, OldHolonomyComponentActions, RestrictedDomain and the unimplemented CascadeGroup. These names are no longer provided by SgpDec (minor API change under BreakVer).
+- Update maintainer information and record the AI-assistance disclosure.
+- Correct Frobenius-Lagrange coordinates: `Perm2Reps` now returns canonical right-coset representatives instead of residual permutations; `Perm2FLCoords` retains its integer coordinates. **BREAKING:** `FLCascadeGroup(G)` now uses the regular action of the chief series, not the orbit of point 1. Use an explicit point-stabilizer chain and point to retain original point labels. Correct the inverse of `IsomorphismPermGroup` for coset-labelled cascades and use the full coordinate action when the stored point labels are not bijective.
+- Expand the mathematical documentation and deterministic regression tests for Frobenius-Lagrange decomposition, and document the supported configuration and holonomy reporting utilities.
+
 ## 1.2.0 (2025-06-20)
 
 - Fixing an issue in the holonomy skeleton: when the orbit of the state set did not contain any singleton set, DepthOfSkeleton missed the last level. Consequently, DisplayHolonomyComponents missed the last level too, and the emulation did not work. BREAKING: some previous examples may report an extra level.

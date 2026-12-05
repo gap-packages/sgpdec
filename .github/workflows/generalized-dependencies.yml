@@ -52,6 +52,8 @@ jobs:
           grep -q '^KERNEL REGRESSIONS PASSED' native_orbit_regressions.log
           grep -q '^ORBIT CLASS REGRESSIONS PASSED' native_orbit_regressions.log
         shell: bash
+      - name: Uniform Genius Jumps generator smoke test
+        run: gap -q -b -A -r --quitonbreak generalized-dependencies/orbit-classes/tests/test_genius_jumps_generator.g
       - name: Compare with the pinned advanced implementation
         if: ${{ !cancelled() && steps.build.outcome == 'success' && matrix.gap-branch == 'stable-4.14' }}
         run: |

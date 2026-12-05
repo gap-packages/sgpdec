@@ -10,7 +10,7 @@
 #
 gap> START_TEST("sgpdec05.tst");
 
-# doc/../doc/mansections.xml:585-600
+# doc/../doc/mansections.xml:612-627
 gap> SgpDecFiniteSetDisplayOn();
 gap> P := FiniteSet([1,5]);
 {1,5}
@@ -26,14 +26,14 @@ gap> SgpDecFiniteSetDisplayOff();
 gap> P;
 [ true, false, false, false, true ]
 
-# doc/../doc/mansections.xml:602-608
+# doc/../doc/mansections.xml:629-635
 gap> P := FiniteSet([1,2],111);;
 gap> Cardinality(P);
 2
 gap> Size(P);
 111
 
-# doc/../doc/mansections.xml:863-873
+# doc/../doc/mansections.xml:923-933
 gap> SgpDecFiniteSetDisplayOn();
 gap> P := FiniteSet([2,3]);
 {2,3}
@@ -44,12 +44,12 @@ gap> SgpDecFiniteSetDisplayOff();
 gap> OnFiniteSet(P,t*t);
 [ true, false, true ]
 
-# doc/../doc/mansections.xml:1004-1008
+# doc/../doc/mansections.xml:1088-1092
 gap> Skeleton(FullTransformationSemigroup(4));
 <skeleton of Monoid( [ Transformation( [ 2, 3, 4, 1 ] ), Transformation( [ 2, \
 1 ] ), Transformation( [ 1, 2, 3, 1 ] ) ] )>
 
-# doc/../doc/mansections.xml:562-570
+# doc/../doc/mansections.xml:589-597
 gap> S := Semigroup(Transformation([1,1,3,3]));
 <commutative transformation semigroup of degree 4 with 1 generator>
 gap> sk := Skeleton(S);;
@@ -58,7 +58,7 @@ true
 gap> FiniteSet([2,3],4) in ExtendedImageSet(sk);
 false
 
-# doc/../doc/mansections.xml:1019-1027
+# doc/../doc/mansections.xml:1103-1111
 gap> SgpDecFiniteSetDisplayOn();
 gap> S := Semigroup(Transformation([1,1,3,3]));
 <commutative transformation semigroup of degree 4 with 1 generator>
@@ -67,21 +67,21 @@ gap> SortedExtendedImageSet(sk);
 [ {1,2,3,4}, {1,3}, {1}, {2}, {3}, {4} ]
 gap> SgpDecFiniteSetDisplayOff();
 
-# doc/../doc/mansections.xml:988-994
+# doc/../doc/mansections.xml:1072-1078
 gap> SgpDecFiniteSetDisplayOn();
 gap> sk := Skeleton(Semigroup(Transformation([1,1,1])));;
 gap> Singletons(sk);
 [ {1}, {2}, {3} ]
 gap> SgpDecFiniteSetDisplayOff();
 
-# doc/../doc/mansections.xml:815-821
+# doc/../doc/mansections.xml:875-881
 gap> SgpDecFiniteSetDisplayOn();
 gap> sk := Skeleton(Semigroup(Transformation([6,2,6,6,6,2])));;
 gap> NonImageSingletons(sk);
 [ {1}, {3}, {4}, {5}, {6} ]
 gap> SgpDecFiniteSetDisplayOff();
 
-# doc/../doc/mansections.xml:935-942
+# doc/../doc/mansections.xml:1010-1017
 gap> SgpDecFiniteSetDisplayOn();
 gap> S := Semigroup([Transformation([6,2,6,5,6,2])],Transformation([3,3,3,2,1,3]));;
 gap> sk := Skeleton(S);;
@@ -89,7 +89,7 @@ gap> RepresentativeSets(sk);
 [ [ {1,2,3,4,5,6} ], [ {2,5,6}, {1,2,3} ], [ {2,6}, {1,3} ], [ {3} ] ]
 gap> SgpDecFiniteSetDisplayOff();
 
-# doc/../doc/mansections.xml:793-803
+# doc/../doc/mansections.xml:853-863
 gap> SgpDecFiniteSetDisplayOn();
 gap> S := FullTransformationSemigroup(5);;
 gap> sk := Skeleton(S);;
@@ -100,7 +100,7 @@ gap> RepresentativeSets(sk2);
 [ [ {1,2,3,4,5} ], [ {1,2,3,4} ], [ {2,3,4} ], [ {1,3} ], [ {1}] ]
 gap> SgpDecFiniteSetDisplayOff();
 
-# doc/../doc/mansections.xml:733-740
+# doc/../doc/mansections.xml:785-792
 gap> SgpDecFiniteSetDisplayOn();
 gap> S := Semigroup([Transformation([6,2,6,5,6,2])],Transformation([3,3,3,2,1,3]));;
 gap> sk := Skeleton(S);;
@@ -108,7 +108,7 @@ gap> RepresentativeSets(sk);
 [ [ {1,2,3,4,5,6} ], [ {2,5,6}, {1,2,3} ], [ {2,6}, {1,3} ], [ {3} ] ]
 gap> SgpDecFiniteSetDisplayOff();
 
-# doc/../doc/mansections.xml:533-550
+# doc/../doc/mansections.xml:560-577
 gap> T := FullTransformationMonoid(4);
 <full transformation monoid of degree 4>
 gap> Generators(T);
@@ -126,14 +126,14 @@ Transformation( [ 1, 2, 3, 1 ] )
 gap> EvalWordInSkeleton(sk,[1,2,3]);
 Transformation( [ 1, 3, 1, 2 ] )
 
-# doc/../doc/mansections.xml:1057-1063
+# doc/../doc/mansections.xml:1141-1147
 gap> SgpDecFiniteSetDisplayOn();
 gap> sk := Skeleton(FullTransformationSemigroup(5));;
 gap> TilesOf(sk, FiniteSet([1,2,4],5));
 [ {1,2}, {1,4}, {2,4} ]
 gap> SgpDecFiniteSetDisplayOff();
 
-# doc/../doc/mansections.xml:1040-1047
+# doc/../doc/mansections.xml:1124-1131
 gap> SgpDecFiniteSetDisplayOn();
 gap> sk := Skeleton(FullTransformationSemigroup(3));;
 gap> Chains(sk);
@@ -141,7 +141,7 @@ gap> Chains(sk);
   [ {1,2,3}, {2,3}, {2} ], [ {1,2,3}, {1,3}, {3} ], [ {1,2,3}, {2,3}, {3} ] ]
 gap> SgpDecFiniteSetDisplayOff();
 
-# doc/../doc/mansections.xml:499-509
+# doc/../doc/mansections.xml:526-536
 gap> DisplayHolonomyComponents(Skeleton(Semigroup(
 >                 [Transformation([1,1,2,3,5,4]),
 >                  Transformation([3,4,1,6,1,5])])));
@@ -152,13 +152,13 @@ gap> DisplayHolonomyComponents(Skeleton(Semigroup(
 5: (3,S3)
 6: (2,C2)
 
-# doc/../doc/mansections.xml:156-161
+# doc/../doc/mansections.xml:183-188
 gap> S := Semigroup([Transformation([2,2,1,3,4]), Transformation([2,1,4,3,5])]);;
 gap> sk := Skeleton(S);;
 gap> AsHolonomyPoint(AsHolonomyCoords(1,sk),sk);
 1
 
-# doc/../doc/mansections.xml:137-144
+# doc/../doc/mansections.xml:164-171
 gap> S := Semigroup([Transformation([2,2,1,3,4]), Transformation([2,1,4,3,5])]);;
 gap> sk :=Skeleton(S);;
 gap> ct := AsHolonomyCascade(Generators(S)[1], sk);
@@ -166,12 +166,12 @@ gap> ct := AsHolonomyCascade(Generators(S)[1], sk);
 gap> AsHolonomyTransformation(ct, sk);
 Transformation( [ 2, 2, 1, 3, 4 ] )
 
-# doc/../doc/mansections.xml:909-913
+# doc/../doc/mansections.xml:984-988
 gap> sk := Skeleton(FullTransformationSemigroup(5));;
 gap> PermutatorGroup(sk, FiniteSet([1,2,3],5));
 Group([ (2,3), (1,2), (1,2,3), (1,3,2), (1,3) ])
 
-# doc/../doc/mansections.xml:693-711
+# doc/../doc/mansections.xml:745-763
 gap> T4 := FullTransformationSemigroup(4);;
 gap> hcs := HolonomyCascadeSemigroup(T4);
 <cascade semigroup with 3 generators, 3 levels with (4, 3, 2) pts>

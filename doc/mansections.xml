@@ -61,8 +61,12 @@ gap> AsCoords(79,hcs);
 <#GAPDoc Label="AsFLCascade">
   <ManSection>
     <Func Name="AsFLCascade" Arg="p, FLG"/>
-    <Returns>Coordinatized form of permutation p in an FL cascade group.</Returns>
+    <Returns>The permutation cascade inducing the action of p on the coordinate tuples.</Returns>
     <Description>
+Lift an element <A>p</A> of the top permutation group into
+      the cascade representation determined by <A>FLG</A>. The lift
+      respects multiplication. Two elements can have the same lift
+      when the right-coset action has a nontrivial kernel.
 <Example><![CDATA[
 gap> D4 := Group([(1,2,3,4), (1,2)(3,4)]);
 Group([ (1,2,3,4), (1,2)(3,4) ])
@@ -78,7 +82,6 @@ Dependency function of depth 2 with 1 dependencies.
 gap> AsFLPermutation(c, FLD4);
 (1,2,3,4)
 ]]></Example>
-
     </Description>
   </ManSection>
 <#/GAPDoc>
@@ -86,8 +89,13 @@ gap> AsFLPermutation(c, FLD4);
 <#GAPDoc Label="AsFLCoords">
   <ManSection>
     <Func Name="AsFLCoords" Arg="x, FLG"/>
-    <Returns>Coordinatized form of state x in an FL cascade group.</Returns>
+    <Returns>An integer coordinate tuple for a valid point or right-coset index.</Returns>
     <Description>
+With a point-stabilizer chain, <A>x</A> is an original point
+      in the chosen orbit. With the chain-only constructor, it is an
+      index into <Ref Attr="BottomCosetActionRepsOf"/>. The valid
+      indices are given by <Ref Attr="ValidPoints"/>. Use
+      <Ref Oper="Perm2FLCoords"/> instead to coordinatize a group element.
 <Example><![CDATA[
 gap> D4 := Group([(1,2,3,4), (1,2)(3,4)]);
 Group([ (1,2,3,4), (1,2)(3,4) ])
@@ -112,9 +120,23 @@ gap> AsFLPoint([1,1],FLD4);
 <#GAPDoc Label="AsFLPermutation">
   <ManSection>
     <Func Name="AsFLPermutation" Arg="cp, FLG"/>
-    <Returns>Mapping a permutation cascade down to a permutation. </Returns>
+    <Returns>A permutation on the valid point or right-coset labels of FLG.</Returns>
     <Description>
-      The inverse of <Ref Func="AsFLCascade"/>.
+Maps a cascade down by applying it to the lifted valid points.
+      For a chain-only decomposition (including the one-argument group
+      constructor) this is the right-coset action on the indexed cosets,
+      not in general the original permutation representation.
+      With a point-stabilizer chain it recovers the action on the selected
+      orbit and fixes labels outside that orbit. If a chain ends strictly
+      below the stabilizer, this can be a nonfaithful projection.
+      <P/>
+      For a faithful permutation representation of the entire cascade
+      group, use <C>IsomorphismPermGroup(FLG)</C>. It uses the stored point
+      or coset labels when these coordinatize the entire cascade domain
+      bijectively; otherwise it acts on the full coordinate domain.
+      Its inverse reconstructs the cascade from the action on that same
+      domain, rather than interpreting a coset permutation as an element
+      of the original group.
     </Description>
   </ManSection>
 <#/GAPDoc>
@@ -122,9 +144,14 @@ gap> AsFLPoint([1,1],FLD4);
 <#GAPDoc Label="AsFLPoint">
   <ManSection>
     <Func Name="AsFLPoint" Arg="coords, FLG"/>
-    <Returns>State x that the given coordinates map down to in an FL cascade group.</Returns>
+    <Returns>The original point or right-coset index represented by the tuple.</Returns>
     <Description>
-      The inverse of <Ref Func="AsFLCoords"/>
+Decodes the coordinate tuple using the stored transversals.
+      For the chain-only constructor it returns a right-coset index.
+      For a point-stabilizer chain it returns an original point in the
+      chosen orbit. In these cases it is inverse to <Ref Func="AsFLCoords"/>.
+      If a point was supplied but the chain ends below its stabilizer,
+      distinct tuples can map to the same point.
     </Description>
   </ManSection>
 <#/GAPDoc>
@@ -615,13 +642,33 @@ gap> Size(P);
     <Oper Name="FLCascadeGroup" Arg="chain, point"/>
     <Oper Name="FLCascadeGroup" Arg="chain" Label="FLCascadeGroupOnlyChain"/>
     <Oper Name="FLCascadeGroup" Arg="group" Label="FLCascadeGroupOnlyGroup"/>
-    <Returns>Cascade group isomorphic to <C>G</C>.</Returns>
+    <Returns>A permutation cascade group realizing the action on right cosets of the last subgroup in the chain.</Returns>
     <Description>
-      The decomposition is done based on a subgroup chain. If the subgroup chain ends in a stabilizer of a point, then the decomposition is isomorphic as a permutation group, i.e. the states are coordinatized as well. In that case the stabilized point needs to be explicitly given. the decomposition will only contain the orbit of this point, so for non-transitive actions the orbits have to be handled separately.
-
-      An arbitrary chain also can be given as an input. If the chain goes down to trivial group, then the right regular representation is coordinatized.
-
-      If only a group is given, then the decomposition is done for the chief series and for the orbit of 1.
+Supply a descending chain <M>G=G_0\geq G_1\geq\cdots\geq G_k=H</M>
+      of finite permutation groups with proper inclusions. Each component
+      is the group induced by right multiplication on the right cosets of
+      <M>G_i</M> in <M>G_{i-1}</M>. The cascade group acts on the product
+      of these coset spaces and is isomorphic to
+      <M>G/\mathrm{Core}_G(H)</M>. Normality of the intermediate
+      subgroups is not required.
+      <P/>
+      <C>FLCascadeGroup(G)</C> uses <C>ChiefSeries(G)</C> and represents
+      the right regular action, just as <C>FLCascadeGroup(ChiefSeries(G))</C>.
+      In this case there is one tuple for every group element, and
+      <Ref Oper="Perm2FLCoords"/> and <Ref Oper="FLCoords2Perm"/>
+      convert between the original permutations and their coordinates.
+      The point labels used by <Ref Func="AsFLCoords"/> are coset indices,
+      not necessarily the original permutation point labels.
+      <P/>
+      Use <C>FLCascadeGroup(chain,x)</C> with the final subgroup equal
+      to the stabilizer of <A>x</A> to coordinatize its orbit using the
+      original point labels. This represents the whole group faithfully
+      precisely when that orbit action is faithful. The constructor does
+      not check the point-stabilizer condition. If the chain ends strictly
+      below the stabilizer, the map to the original orbit can be many-to-one.
+      <P/>
+      See Chapter <Ref Chap="ch:fl"/> for the mathematical construction
+      and examples.
 <Example>
 gap> S4 := SymmetricGroup(IsPermGroup,4);;
 gap> flS4 := FLCascadeGroup(S4);
@@ -637,10 +684,13 @@ gap> List(ComponentsOfCascadeProduct(flS4),StructureDescription);
   <ManSection>
       <Oper Name="FLCoords2Perm" Arg="coords, transversals"/>
       <Oper Name="FLCoords2Perm" Arg="coords, FLG" Label="FLCoords2PermFLG"/>
-    <Returns>The permutation corresponding to  <Arg>coords</Arg>.</Returns>
+    <Returns>A representative of the right coset encoded by coords.</Returns>
     <Description>
-        The combination of <Ref Func="FLCoords2Reps"/> and <Ref Func="Reps2Perm"/>.
-</Description>
+Decodes each coordinate with <Ref Oper="FLCoords2Reps"/> and
+      multiplies the representatives in reverse order using
+      <Ref Func="Reps2Perm"/>. It inverts <Ref Oper="Perm2FLCoords"/>
+      on group elements when the bottom subgroup is trivial.
+    </Description>
   </ManSection>
 <#/GAPDoc>
 
@@ -649,10 +699,12 @@ gap> List(ComponentsOfCascadeProduct(flS4),StructureDescription);
   <ManSection>
       <Oper Name="FLCoords2Reps" Arg="coords, transversals"/>
       <Oper Name="FLCoords2Reps" Arg="coords, FLG" Label="FLCoords2RepsFLG"/>
-    <Returns>Coset representatives for  <Arg>coords</Arg>.</Returns>
+    <Returns>The canonical right-coset representatives indexed by the given coordinates.</Returns>
     <Description>
-        Inverse of <Ref Func="Reps2FLCoords"/>
-</Description>
+For each level, selects the representative at the supplied index
+      in the corresponding right transversal. Inverse to
+      <Ref Oper="Reps2FLCoords"/> on tuples of canonical representatives.
+    </Description>
   </ManSection>
 <#/GAPDoc>
 
@@ -762,8 +814,12 @@ Similarly to transformations and permutations we distinguish between transformat
   <ManSection>
       <Oper Name="LevelBuilders" Arg="coords, transversals"/>
       <Oper Name="LevelBuilders" Arg="coords, FLG" Label="LevelBuildersFLG"/>
-    <Returns></Returns>
+    <Returns>The list of canonical coset representatives, in top-down level order.</Returns>
     <Description>
+Decodes the coordinates into representatives <M>[t_1,\ldots,t_k]</M>.
+      Applying them to the identity in reverse order builds the
+      representative <M>t_k\cdots t_1</M>. This equals the original
+      group element when the chain ends at the trivial subgroup.
     </Description>
   </ManSection>
 <#/GAPDoc>
@@ -773,8 +829,12 @@ Similarly to transformations and permutations we distinguish between transformat
   <ManSection>
       <Oper Name="LevelKillers" Arg="coords, transversals"/>
       <Oper Name="LevelKillers" Arg="coords, FLG" Label="LevelKillersFLG"/>
-    <Returns></Returns>
+    <Returns>The inverses of the canonical representatives, in top-down level order.</Returns>
     <Description>
+Right multiply an element encoded by <A>coords</A> successively
+      by these permutations to eliminate one level at a time. After
+      step <M>i</M> the residual is in <M>G_i</M>. For a chain ending
+      at the trivial group, their product takes the element to the identity.
     </Description>
   </ManSection>
 <#/GAPDoc>
@@ -881,10 +941,12 @@ gap> OnFiniteSet(P,t*t);
   <ManSection>
       <Oper Name="Perm2FLCoords" Arg="g, transversals"/>
       <Oper Name="Perm2FLCoords" Arg="g, FLG" Label="Perm2FLCoordsFLG"/>
-    <Returns>Encoded integer coordinates corresponding to  <Arg>g</Arg>.</Returns>
+    <Returns>The integer coordinates of the right coset containing g.</Returns>
     <Description>
-        The combination of <Ref Func="Perm2Reps"/> and <Ref Func="Reps2FLCoords"/>.
-</Description>
+Combines <Ref Oper="Perm2Reps"/> and <Ref Oper="Reps2FLCoords"/>.
+      For a chain ending at the trivial subgroup the coordinates uniquely
+      represent <A>g</A>. Otherwise they represent its bottom right coset.
+    </Description>
   </ManSection>
 <#/GAPDoc>
 
@@ -893,9 +955,22 @@ gap> OnFiniteSet(P,t*t);
   <ManSection>
       <Oper Name="Perm2Reps" Arg="g, transversals"/>
       <Oper Name="Perm2Reps" Arg="g, FLG" Label="Perm2RepsFLG"/>
-    <Returns>List of coset representatives at each level corresponding to the permutation <Arg>g</Arg></Returns>
-<Description>
-</Description>
+    <Returns>The canonical right-coset representatives at the successive levels.</Returns>
+    <Description>
+Put <M>r_0=g</M>. At level <M>i</M>, choose the unique
+      <M>t_i\in T_i</M> in the right coset of <M>r_{i-1}</M> and set
+      <M>r_i=r_{i-1}t_i^{-1}\in G_i</M>. Returns the list
+      <M>[t_1,\ldots,t_k]</M>, not the list of residual permutations.
+      The representatives are actual members of the supplied transversals.
+      When the chain ends in the trivial subgroup, applying
+      <Ref Func="Reps2Perm"/> to this list recovers <A>g</A>.
+      For arbitrary bottom subgroup <M>H</M> it recovers a representative
+      of <M>Hg</M>.
+      <P/>
+      Before version 1.3.0 this function returned residual permutations
+      instead. The integer coordinates from <Ref Oper="Perm2FLCoords"/>
+      are unchanged by the correction.
+    </Description>
   </ManSection>
 <#/GAPDoc>
 
@@ -948,9 +1023,14 @@ gap> SgpDecFiniteSetDisplayOff();
   <ManSection>
       <Oper Name="Reps2FLCoords" Arg="reps, transversals"/>
       <Oper Name="Reps2FLCoords" Arg="reps, FLG" Label="Reps2FLCoordsFLG"/>
-    <Returns>Encoded integer coordinates for  <Arg>reps</Arg>.</Returns>
+    <Returns>A list of integer coset indices.</Returns>
     <Description>
-</Description>
+For each entry, finds its canonical right-coset representative
+      in the corresponding transversal and returns the representative's
+      position. The entries may be canonical representatives or other
+      elements of their respective parent groups. For canonical
+      representatives this is inverse to <Ref Oper="FLCoords2Reps"/>.
+    </Description>
   </ManSection>
 <#/GAPDoc>
 
@@ -958,10 +1038,14 @@ gap> SgpDecFiniteSetDisplayOff();
 <#GAPDoc Label="Reps2Perm">
   <ManSection>
 <Func Name="Reps2Perm" Arg="reps"/>
-    <Returns>A permutation coordinatized by <Arg>reps</Arg>.</Returns>
+    <Returns>The product of the supplied representatives in reverse list order.</Returns>
     <Description>
-        Inverse of <Ref Func="Perm2Reps"/>
-</Description>
+For canonical representatives <M>[t_1,\ldots,t_k]</M>, returns
+      <M>t_k\cdots t_1</M>. With bottom subgroup <M>H</M>, this
+      is the distinguished representative of the right coset encoded
+      by the tuple. If <M>H=1</M>, it is the original group element and
+      inverts <Ref Oper="Perm2Reps"/> on group elements.
+    </Description>
   </ManSection>
 <#/GAPDoc>
 
@@ -1068,9 +1152,12 @@ gap> SgpDecFiniteSetDisplayOff();
 <#GAPDoc Label="TransversalsOf">
   <ManSection>
     <Attr Name="TransversalsOf" Arg="FLG"/>
-    <Returns>The transversals of an FL cascade group decomposition <Arg>FLG</Arg>.</Returns>
+    <Returns>The list of right transversals used in the decomposition.</Returns>
     <Description>
-      These are lists of lists of coset representatives on each level. This is the data structure needed for most computations in the decomposition.
+The entries may be lazy enumerators, not necessarily ordinary
+      lists. Each transversal provides a representative of every right
+      coset of the next subgroup in the current subgroup. Their positions
+      define the integer coordinates.
     </Description>
   </ManSection>
 <#/GAPDoc>

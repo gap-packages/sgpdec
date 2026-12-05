@@ -3,8 +3,8 @@
 ##  Copyright (C) 2024                                  Attila Egri-Nagy et.al
 ################################################################################
 
-DeclareGlobalFunction("Psi");
-DeclareGlobalFunction("Mu");
+DeclareGlobalFunction("SgpDecPsi");
+DeclareGlobalFunction("SgpDecMu");
 
 DeclareGlobalFunction("TestEmulationWithMorphism");
 DeclareGlobalFunction("TestEmulation");

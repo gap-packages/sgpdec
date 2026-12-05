@@ -21,4 +21,13 @@ Since states are represented by integers, coordinates are lists of integers.
     <#Include Label="AsPoint">
 </Section>
 
+<Section Label="sec:dependency-standard-operations"><Heading>Standard operations on dependency functions</Heading>
+<E>Comparison of dependency functions.</E> Equality compares their
+argument domains and stored values. For functions on the same domain,
+ordering compares their stored values; for different domains, the
+ordering method returns <K>fail</K>. The expression <C>a^d</C> applies
+the dependency function <C>d</C> to its argument tuple <C>a</C>, as
+with <C>OnDepArg(a,d)</C>.
+</Section>
+
 </Chapter>

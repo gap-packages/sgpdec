@@ -10,7 +10,7 @@
 #
 gap> START_TEST("sgpdec03.tst");
 
-# doc/../doc/mansections.xml:209-222
+# doc/../doc/mansections.xml:236-249
 gap> FlipFlop := SemigroupByGenerators([Transformation([1,1]),Transformation([2,2]),
 >              Transformation([1,2])]);;
 gap> T3 := FullTransformationSemigroup(3);;
@@ -24,7 +24,7 @@ Dependency function of depth 2 with 2 dependencies.
 [ 1 ] -> Transformation( [ 3, 3, 2 ] )
 [ 2 ] -> Transformation( [ 2, 3, 2 ] )
 
-# doc/../doc/mansections.xml:837-845
+# doc/../doc/mansections.xml:897-905
 gap> c := Cascade([2,3], [ [[],Transformation([2,1])],
 >                          [[2],Transformation([3,2,3])],
 >                          [[1],Transformation([1,1,2])] ]);;
@@ -33,7 +33,7 @@ gap> OnCoordinates([2,1],c);
 gap> OnCoordinates([1,3],c);
 [ 2, 2 ]
 
-# doc/../doc/mansections.xml:255-274
+# doc/../doc/mansections.xml:282-301
 gap> c1 := Cascade([2,3], [ [[],Transformation([2,1])],
 >                          [[2],Transformation([3,1,3])],
 >                          [[1],Transformation([2,1,2])] ]);;
@@ -77,7 +77,7 @@ gap> tS := Range(iso);
 gap> Size(tS);
 264
 
-# doc/../doc/mansections.xml:295-305
+# doc/../doc/mansections.xml:322-332
 gap> s1 := Transformation([1,1,2]);;
 gap> s2 := Transformation([2,3,2]);;
 gap> t1 := Transformation([2,2,2,4]);;

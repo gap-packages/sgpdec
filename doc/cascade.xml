@@ -71,4 +71,16 @@ For displaying the details (the dependency) maps <Ref Func="Display" BookName="r
     <#Include Label="DotCascade">
 </Section>
 
+<Section Label="sec:cascade-standard-operations"><Heading>Standard operations on cascades</Heading>
+Multiplication <C>c*d</C> is cascade composition, using right actions.
+Equality compares the lists of dependency functions. The ordering of
+cascades is the ordering of those lists, not an order on their actions.
+<P/>
+<E>Cascade list interface.</E> The entry <C>c[i]</C> is the list of
+nonidentity dependencies of the dependency function at level <C>i</C>,
+not that dependency-function object itself. Use
+<C>DependencyFunctionsOf(c)[i]</C> to obtain the object. The expression
+<C>IsBound(c[i])</C> tests whether that level exists.
+</Section>
+
 </Chapter>

@@ -665,4 +665,57 @@ backends against one another.
 
 </Section>
 
+<Section Label="sec:genius-jumps"><Heading>Genius jumps: a uniform family of examples</Heading>
+For every positive integer <M>n</M>, Nehaniv <Cite Key="geniusjumps2026"/>
+constructs a transformation monoid <M>S_n</M> with a maximal proper
+subsemigroup <M>M_n</M> of Krohn-Rhodes complexities <M>2n+1</M> and
+<M>n</M>, respectively. These examples attain Rhodes' maximal-subsemigroup
+bound. Their transformation degree is <M>2(n+2)3^{n+1}+1</M>, including a
+common fixed point.
+<P/>
+The separately loadable research script
+<F>genius_jumps.g</F> constructs this family for arbitrary positive integers. It is not loaded
+by default and requires only &GAP; for the construction itself.
+After loading &SgpDec;, for example:
+<Log><![CDATA[
+ReadPackage("sgpdec", Concatenation(
+    "generalized-dependencies/",
+    "orbit-classes/tests/generators/",
+    "genius_jumps.g"));;
+gj := GeniusJump(1);;
+S := gj.S;;
+M := gj.M;;
+]]></Log>
+<C>GeniusJump(n)</C> returns a record containing the transformation monoids
+<C>S</C> and <C>M</C>, their generator lists <C>SGenerators</C> and
+<C>MGenerators</C>, the degree, the middle class rank and size, and
+explicit subgroup and translator-word witnesses for <C>S</C>.
+<C>GeniusJumpData(n)</C> constructs <M>S_n</M> and its witnesses without
+constructing <M>M_n</M>; <C>GJBuildM(data)</C> subsequently constructs
+<M>M_n</M> using one-sided orbit saturation and adds it to the record.
+Neither constructor explicitly enumerates the two full monoids.
+<P/>
+<C>GJCheckDependencies(data)</C> checks the displayed subgroup and translator
+word certificates for <M>S_n</M>. At steps marked essential it checks
+ordinary generation, and at the critical interface it checks normal
+generation. It does not exhaust all translator words or prove that the
+interface fails essential dependency. The record's
+<C>expectedComplexities</C> field contains theorem-based expectations,
+not independently computed bounds.
+<P/>
+<C>GJCheckEnumeration(data)</C> optionally enumerates both monoids and checks
+that <M>M_n=S_n\setminus J_n</M> by equality of element sets, where
+<M>J_n</M> is the middle class. This check is recommended only for
+<M>n=1,2</M>; it does not independently test maximality. The helper
+<C>GJStrictExample(4)</C> or <C>GJStrictExample(5)</C> constructs and checks
+small examples of strict critical dependency. The other GJ-prefixed
+functions are implementation helpers of the standalone script.
+<P/>
+The explicit generator files for <M>n=1,\ldots,5</M> remain available
+as benchmark fixtures. Construction and dependency searches have different
+resource requirements; even construction of <M>M_n</M> can be expensive
+for large <M>n</M>. See the README in
+<F>generalized-dependencies/orbit-classes</F> for benchmark instructions.
+</Section>
+
 </Chapter>

@@ -44,7 +44,7 @@ PsiFunc := function(x, theta, thetainv)
 end;
 MakeReadOnlyGlobal("PsiFunc");
 
-InstallGlobalFunction(Psi,
+InstallGlobalFunction(SgpDecPsi,
 function(theta)
   local x,YtoX, psi;
   psi := HashMap();
@@ -126,7 +126,7 @@ MakeReadOnlyGlobal("MuFunc");
 
 # the complete map from S to the cascade product
 # just lift every s with respect to all of its lifts
-InstallGlobalFunction(Mu,
+InstallGlobalFunction(SgpDecMu,
 function(theta, phi)
   local mu, t, y, s, cs, deps, nt, n;
   n := Size(ImageOfHashMapRelation(theta)); # #states of top level
@@ -191,8 +191,8 @@ function(S,theta, phi)
     return false;
   fi;
   #now creating the coordinatized version
-  psi := Psi(theta);
-  mu := Mu(theta, phi);
+  psi := SgpDecPsi(theta);
+  mu := SgpDecMu(theta, phi);
   # Can the cascade emulation the original
 
   if not IsTSRelMorph(psi, mu, OnPoints, OnCoordinates) then

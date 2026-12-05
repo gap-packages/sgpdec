@@ -75,3 +75,39 @@ All images in a lower-image orbit under the upper subgroup lie in one regular D-
 ### Compact full groups
 
 For any idempotent e with image A, the full permutation action of H_e is the group of closed walks based at A in the original-generator image orbit graph. A word w preserving A gives e*w with image A and kernel ker(e), and (e*w)^k=e when k is the order of its restriction. Conversely each h in H_e preserves A. A path from the SCC root to B induces a bijection p_B. Every internal edge B -> C labelled f gives a root permutation p_B f p_C^-1. An actual return path q_C expresses this permutation as the quotient of closed walks p_B f q_C and p_C q_C; closed paths telescope in the opposite direction. The group at B is obtained by conjugating the root group by p_B and converting to original point labels. One loop group is calculated per SCC; path permutations have degree at most the SCC rank, not the ambient degree. The orbit-class/lambda preparation avoids global IsRegularSemigroup, RhoOrbMults, LambdaOrbMults and the H-class SchutzenbergerGroup method. The full Rho orbit still uses flat kernel lists and may consume substantial memory.
+
+## Uniform Genius Jumps generator
+
+`tests/generators/genius_jumps.g` implements the construction in
+Chrystopher L. Nehaniv, *Maximal Subsemigroups of Complexity n in
+Transformation Monoids of Complexity 2n+1* (2026),
+[arXiv:2612.02521v1](https://arxiv.org/abs/2612.02521v1).
+
+From this directory in a GAP session:
+
+```gap
+Read("tests/generators/genius_jumps.g");;
+gj := GeniusJump(1);;
+S := gj.S;; M := gj.M;;
+GJCheckDependencies(gj);
+GJCheckEnumeration(gj);
+```
+
+For any positive integer `n`, `GeniusJump(n)` returns the two monoids,
+their generator lists, degree, middle class data, and witnesses for S_n.
+`GeniusJumpData(n)` constructs S_n only; `GJBuildM(data)` adds M_n using
+one-sided orbit saturation. `GJCheckDependencies(data)` verifies the
+specified witnesses for S_n, not all translator words. Its results are
+not an independent complexity computation for M_n. The optional full
+enumeration check is recommended only for n=1,2; it checks the complement
+identity, not maximality. `GJStrictExample(4)` and `GJStrictExample(5)`
+construct small strict critical-dependency examples.
+
+The existing explicit generator files for n=1,...,5 and existing benchmark
+drivers are unchanged. The uniform generator does not modify or rerun
+historical benchmark results. Large n can require considerable time and
+memory. For the small regression test, run from the repository root:
+
+```sh
+gap -q -b -A -r --quitonbreak generalized-dependencies/orbit-classes/tests/test_genius_jumps_generator.g
+```
