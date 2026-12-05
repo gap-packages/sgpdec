@@ -1,0 +1,25 @@
+name: Update Website
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Published package version (empty means latest)"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: gap-actions/setup-gap@v3
+      - uses: gap-actions/update-gh-pages@v1
+        with:
+          version: ${{ inputs.version }}
+          clean: false
+          extra-files: doc/manual.pdf:doc/manual.pdf
