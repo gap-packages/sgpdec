@@ -30,7 +30,7 @@ Persons := [
     FirstNames    := "Chrystopher L.",
     IsAuthor      := true,
     IsMaintainer  := true,
-    Email         := "C.L.Nehaniv@herts.ac.uk",
+    Email         := "chrystopher.nehaniv@uwaterloo.ca",
     WWWHome       := "https://uwaterloo.ca/systems-design-engineering/profile/cnehaniv",
     PostalAddress := Concatenation( [
                        "University of Waterloo\n",
