@@ -1,0 +1,188 @@
+pocket order 88179840; stabilizer indices [ 24, 21, 18, 15, 12, 9, 6 ]
+pocket pattern [ 1 .. 3 ]: 9072 states; diameter 6; 117 ms
+pocket pattern [ 4 .. 7 ]: 136080 states; diameter 7; 1825 ms
+pocket scramble [  ]; nonidentity stabilizer macros 0
+  singleton: rec(
+  indices := [  ],
+  length := 0,
+  milliseconds := 0,
+  nodes := 1,
+  status := "solved",
+  word := [  ] )
+  blocks: rec(
+  indices := [  ],
+  length := 0,
+  milliseconds := 0,
+  nodes := 1,
+  status := "solved",
+  word := [  ] )
+pocket scramble [ 1 ]; nonidentity stabilizer macros 1
+  singleton: rec(
+  indices := [ 3 ],
+  length := 1,
+  milliseconds := 0,
+  nodes := 4,
+  status := "solved",
+  word := [ "U'" ] )
+  blocks: rec(
+  indices := [ 3 ],
+  length := 1,
+  milliseconds := 0,
+  nodes := 4,
+  status := "solved",
+  word := [ "U'" ] )
+pocket scramble [ 1, 2 ]; nonidentity stabilizer macros 2
+  singleton: rec(
+  indices := [ 3, 6 ],
+  length := 2,
+  milliseconds := 1,
+  nodes := 7,
+  status := "solved",
+  word := [ "U'", "D'" ] )
+  blocks: rec(
+  indices := [ 3, 6 ],
+  length := 2,
+  milliseconds := 0,
+  nodes := 7,
+  status := "solved",
+  word := [ "U'", "D'" ] )
+pocket scramble [ 4, 1, -4, -1 ]; nonidentity stabilizer macros 2
+  singleton: rec(
+  indices := [ 1, 7, 15, 9 ],
+  length := 4,
+  milliseconds := 2,
+  nodes := 378,
+  status := "solved",
+  word := [ "U", "L", "F'", "L'" ] )
+  blocks: rec(
+  indices := [ 1, 7, 15, 9 ],
+  length := 4,
+  milliseconds := 0,
+  nodes := 27,
+  status := "solved",
+  word := [ "U", "L", "F'", "L'" ] )
+pocket scramble [ 4, 1, -4, -1, 5, 2, -3 ]; nonidentity stabilizer macros 7
+  singleton: rec(
+  indices := [ 6, 7, 16, 6, 15 ],
+  length := 5,
+  milliseconds := 9,
+  nodes := 1979,
+  status := "solved",
+  word := [ "D'", "L", "B", "D'", "F'" ] )
+  blocks: rec(
+  indices := [ 6, 7, 16, 6, 15 ],
+  length := 5,
+  milliseconds := 1,
+  nodes := 75,
+  status := "solved",
+  word := [ "D'", "L", "B", "D'", "F'" ] )
+pocket scramble [ 1, 4, -5, 2, 3, -6, 1, 4 ]; nonidentity stabilizer macros 7
+  singleton: rec(
+  milliseconds := 10523,
+  nodes := 2000000,
+  status := "node-limit" )
+  blocks: rec(
+  indices := [ 9, 15, 7, 18, 3, 13, 12, 3 ],
+  length := 8,
+  milliseconds := 679,
+  nodes := 91788,
+  status := "solved",
+  word := [ "L'", "F'", "L", "B'", "U'", "F", "R'", "U'" ] )
+rubik order 43252003274489856000; stabilizer indices
+[ 24, 21, 18, 15, 12, 9, 6, 24, 22, 20, 18, 16, 14, 12, 10, 8, 6, 2 ]
+rubik pattern [ 1 .. 3 ]: 9072 states; diameter 6; 109 ms
+rubik pattern [ 4 .. 7 ]: 136080 states; diameter 7; 1903 ms
+rubik pattern [ 8 .. 11 ]: 190080 states; diameter 8; 2821 ms
+rubik pattern [ 12 .. 15 ]: 190080 states; diameter 8; 2603 ms
+rubik pattern [ 16 .. 18 ]: 10560 states; diameter 7; 127 ms
+rubik scramble [  ]; nonidentity stabilizer macros 0
+  singleton: rec(
+  indices := [  ],
+  length := 0,
+  milliseconds := 0,
+  nodes := 1,
+  status := "solved",
+  word := [  ] )
+  blocks: rec(
+  indices := [  ],
+  length := 0,
+  milliseconds := 0,
+  nodes := 1,
+  status := "solved",
+  word := [  ] )
+rubik scramble [ 1 ]; nonidentity stabilizer macros 1
+  singleton: rec(
+  indices := [ 3 ],
+  length := 1,
+  milliseconds := 1,
+  nodes := 4,
+  status := "solved",
+  word := [ "U'" ] )
+  blocks: rec(
+  indices := [ 3 ],
+  length := 1,
+  milliseconds := 0,
+  nodes := 4,
+  status := "solved",
+  word := [ "U'" ] )
+rubik scramble [ 1, 2 ]; nonidentity stabilizer macros 2
+  singleton: rec(
+  indices := [ 3, 6 ],
+  length := 2,
+  milliseconds := 0,
+  nodes := 7,
+  status := "solved",
+  word := [ "U'", "D'" ] )
+  blocks: rec(
+  indices := [ 3, 6 ],
+  length := 2,
+  milliseconds := 0,
+  nodes := 7,
+  status := "solved",
+  word := [ "U'", "D'" ] )
+rubik scramble [ 4, 1, -4, -1 ]; nonidentity stabilizer macros 2
+  singleton: rec(
+  indices := [ 1, 10, 3, 12 ],
+  length := 4,
+  milliseconds := 3,
+  nodes := 272,
+  status := "solved",
+  word := [ "U", "R", "U'", "R'" ] )
+  blocks: rec(
+  indices := [ 1, 10, 3, 12 ],
+  length := 4,
+  milliseconds := 0,
+  nodes := 21,
+  status := "solved",
+  word := [ "U", "R", "U'", "R'" ] )
+rubik scramble [ 4, 1, -4, -1, 5, 2, -3 ]; nonidentity stabilizer macros 17
+  singleton: rec(
+  indices := [ 7, 6, 15, 1, 10, 3, 12 ],
+  length := 7,
+  milliseconds := 225,
+  nodes := 22465,
+  status := "solved",
+  word := [ "L", "D'", "F'", "U", "R", "U'", "R'" ] )
+  blocks: rec(
+  indices := [ 7, 6, 15, 1, 10, 3, 12 ],
+  length := 7,
+  milliseconds := 12,
+  nodes := 879,
+  status := "solved",
+  word := [ "L", "D'", "F'", "U", "R", "U'", "R'" ] )
+rubik scramble [ 1, 4, -5, 2, 3, -6, 1, 4 ]; nonidentity stabilizer macros 18
+  singleton: rec(
+  indices := [ 12, 3, 16, 9, 6, 13, 12, 3 ],
+  length := 8,
+  milliseconds := 96,
+  nodes := 9745,
+  status := "solved",
+  word := [ "R'", "U'", "B", "L'", "D'", "F", "R'", "U'" ] )
+  blocks: rec(
+  indices := [ 12, 3, 16, 9, 6, 13, 12, 3 ],
+  length := 8,
+  milliseconds := 22,
+  nodes := 1810,
+  status := "solved",
+  word := [ "R'", "U'", "B", "L'", "D'", "F", "R'", "U'" ] )
+GIBBS ENSEMBLE TESTS PASSED
