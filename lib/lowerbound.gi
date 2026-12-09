@@ -7,6 +7,14 @@
 ## Thomas Gao, Chrystopher L. Nehaniv
 ## Generalized dependency-chain code: Waterloo Algebraic Intelligence and Computation Lab
 ##
+## AI assistance disclosure:
+## Chrystopher L. Nehaniv used generative AI assistance (OpenAI ChatGPT,
+## GPT-6.2) in implementing the new lower bound methods of Derets--Nehaniv
+## for Krohn--Rhodes complexity, optimizing their computational efficiency,
+## and developing associated regression tests and documentation. He takes
+## responsibility for these software contributions and their mathematical
+## correctness.
+##
 ## Checks essential dependency for Rhodes–Tilson complexity lower bound.
 ##
 
