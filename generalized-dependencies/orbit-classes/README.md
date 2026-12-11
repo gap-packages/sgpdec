@@ -1,6 +1,6 @@
 # Orbit-class preparation and compact maximal groups
 
-Development branch `feature/orbit-class-dependencies`. The orbit-class implementation is published and remains opt-in. It does not change the default graph translator, legacy interfaces, Semigroups or orb. See the GAPDoc chapter *Essential and critical dependency lower bounds* for the complete public API, option defaults, result fields and witness interpretation.
+The orbit-class implementation is available in SgpDec and remains opt-in. It does not change the default graph translator, legacy interfaces, Semigroups or orb. See the GAPDoc chapter *Essential and critical dependency lower bounds* for the complete public API, option defaults, result fields and witness interpretation.
 
 ## Selecting the backend
 
@@ -46,11 +46,23 @@ python3 tests/test_kernel_model.py
 python3 tests/test_orbit_classes_model.py
 ```
 
+For the optional independent Python Genius Jumps checks (n=1,2), install
+NumPy and make GAP available on PATH, or specify its executable explicitly:
+
+```bash
+GAPCMD=/path/to/gap python3 tests/test_kernel_model.py --genius
+```
+
+GAP supplies only the input transformations from the general constructor.
+The Python model independently enumerates the monoids, computes the full
+permutator groups and checks the exact critical dependency-chain lengths.
+The default Python model tests require neither GAP nor NumPy.
+
 The latter passed 540 finite semigroups and 1,206 group comparisons against enumerated stabilizer actions, with checks of idempotent images and kernels, positive paired searches and nonregular-image exclusions. These are mathematical model checks, not native GAP execution.
 
 ## Benchmark drivers and provenance
 
-The scripts `run_small_benchmarks.sh` (degrees 6, 9, 12; second argument repetitions) and `run_genius.sh` are available for fresh experiments. Their GAP executable can be supplied using the `GAP` environment variable; ensure it loads the intended package revision. Do not rerun a completed case merely to resume work on documentation. Preserve original generator files, raw logs, CSV results and GAP-readable witnesses. The driver uses distinct timestamped result paths. A timing comparison should control cache state, package revisions and input generators.
+The scripts `run_small_benchmarks.sh` (degrees 6, 9, 12; second argument repetitions) and `run_genius.sh` are available for fresh experiments. Their GAP executable can be supplied using the `GAP` environment variable; ensure it loads the intended package revision. Do not rerun a completed case merely to resume work on documentation. Preserve the constructor revision, raw logs, CSV results and GAP-readable witnesses. The driver uses distinct timestamped result paths. A timing comparison should control cache state, package revisions and input generators.
 
 `run_genius.sh` accepts positional arguments `CASE [kernel|graph|skeleton] [independent|theorem|degree] [critical|essential]`. The default policy is `independent`; it uses the separately established upper bounds in the driver when available and otherwise the automatic rank upper bound. `GJ_COMPARE_REFERENCE=false` is the default. Do not enable the explicit reference for the large n=4 or n=5 cases. `GJ_VERIFY_WITNESS=true` is the default. The witness check uses a separate context; record any decision to disable it. `GJ_INVENTORY_BACKEND=legacy GJ_GROUP_BACKEND=schutz` reproduces the older preparation policy; `GJ_GROUP_BACKEND=lambda GJ_INVENTORY_BACKEND=legacy` isolates the compact group calculation. `GJ_TIME_LIMIT_MS` sets a cooperative CPU-time budget, not a hard timeout. `GAP_MEMORY` overrides the workspace threshold (40g for the large-case driver, not a physical-memory measurement). Run large cases sequentially.
 
@@ -103,10 +115,14 @@ enumeration check is recommended only for n=1,2; it checks the complement
 identity, not maximality. `GJStrictExample(4)` and `GJStrictExample(5)`
 construct small strict critical-dependency examples.
 
-The existing explicit generator files for n=1,...,5 and existing benchmark
-drivers are unchanged. The uniform generator does not modify or rerun
-historical benchmark results. Large n can require considerable time and
-memory. For the small regression test, run from the repository root:
+The benchmark driver constructs its input on demand using the uniform
+constructor. The six historical explicit fixture files are preserved in
+[tag v1.3.1](https://github.com/gap-packages/sgpdec/tree/v1.3.1/generalized-dependencies/orbit-classes/tests).
+See `generator_provenance.txt` for their checksums and equivalence checks.
+The generated monoids are the same, but the generating sets for M_1 and M_2
+may differ; timings must not be treated as controlled comparisons with the
+historical inputs. Large n can require considerable time and memory.
+For the small regression test, run from the repository root:
 
 ```sh
 gap -q -b -A -r --quitonbreak generalized-dependencies/orbit-classes/tests/test_genius_jumps_generator.g
