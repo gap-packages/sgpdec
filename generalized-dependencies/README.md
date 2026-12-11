@@ -31,6 +31,11 @@ with independent explicit computations on small examples, including actual
 permutation groups and exhaustive subgroup-chain searches. They also exercise
 search optimizations, kernel translators and regular image inventories.
 
+The native suites share the small example constructors in `tests/examples.g`
+and the explicit translator, subgroup-enumeration and witness-checking
+helpers in `tests/reference.g`. The latter use the SgpDec image and group
+inventory, but check translator and chain computations by explicit enumeration.
+
 From the repository root, with the desired GAP executable on PATH:
 
 ```sh
