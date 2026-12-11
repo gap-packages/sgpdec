@@ -24,12 +24,14 @@ if not GJBackend in ["kernel","graph","skeleton"] then Error("Invalid backend");
 if not GJMode in ["critical","essential"] then Error("Invalid mode"); fi;
 SetAssertionLevel(1);; SetInfoLevel(InfoEssentialDependency,2);;
 GJn:=Int(GJCase{[2..Length(GJCase)]});;
-GJFile:=Concatenation(GJGeneratorDir,"/genius_jump_n",String(GJn),".g");;
-if IsExistingFile(GJFile) then Read(GJFile);
-elif GJn<=3 then
-  GJFile:=Concatenation(GJBundleDir,"/tests/recovered_generators.g"); Read(GJFile);
-else Error("Missing generator file: ",GJFile); fi;
-GJS:=Semigroup(ValueGlobal(Concatenation(GJCase,"gens")));;
+GJFile:=Concatenation(GJGeneratorDir,"/genius_jumps.g");;
+Read(GJFile);;
+GJData:=GeniusJumpData(GJn);;
+if GJCase[1]='M' then
+  GJS:=GJBuildM(GJData);
+else
+  GJS:=GJData.S;
+fi;
 GJSk:=Skeleton(GJS);;
 if GJCompareReference and GJn>=4 then Error("Explicit reference comparison is unsafe for n>=4"); fi;
 # Independent bounds: prior holonomy for n<=3 and M4 plus the certified
@@ -51,7 +53,7 @@ Print("CASE ",GJCase,"; backend ",GJBackend,"; mode ",GJMode,"; upper policy ",G
 Print("GAP ",GAPInfo.Version,"; Semigroups ",PackageInfo("semigroups")[1].Version,
   "; orb ",PackageInfo("orb")[1].Version,"; SgpDec ",PackageInfo("sgpdec")[1].Version,"\n");
 Print("SgpDec path: ",PackageInfo("sgpdec")[1].InstallationPath,"\n");
-Print("Generator file: ",GJFile,"; generators ",Length(GeneratorsOfSemigroup(GJS)),
+Print("Constructor file: ",GJFile,"; generators ",Length(GeneratorsOfSemigroup(GJS)),
   "; degree ",DegreeOfSkeleton(GJSk),"; assertion level 1\n");
 Print("Options: ",GJOpts,"\n");
 if GJMode="critical" then GJR:=MaxChainCriticalDependenciesGeneralWithProgress(GJSk,GJOpts);;
@@ -65,10 +67,8 @@ Print("Witness ranks: ",List(GJR.path,SizeBlist),"; group orders: ",List(GJR.wit
 Print("Result: ",GJR.lower," <= complexity <= ",GJR.upper,
   "; chain upper ",GJR.chainUpper,"; chain exact ",GJR.chainExact,"; exact complexity ",GJR.exact,
   "; CPU ms ",GJR.elapsedMS,"\nStats: ",GJR.stats,"\n");
-# Regression expectations are not passed to the search, except explicitly
-# when theorem policy was selected. The known exact critical chains n<=3
-# are previous GAP results; n=4 also has independent Python confirmation.
-# n=5 expectations follow the preprint, not a completed native benchmark.
+# Expected critical-chain lengths are regression checks, not search inputs.
+# The theorem policy explicitly supplies the proved complexity upper bound.
 GJExpected:=fail;;
 if GJMode="critical" then
   if GJCase[1]='M' then GJExpected:=GJn; else GJExpected:=2*GJn+1; fi;

@@ -6,7 +6,7 @@ from itertools import product
 from random import Random
 from collections import defaultdict, Counter
 from pathlib import Path
-import ast, re, time
+import json, os, subprocess, tempfile, time
 
 def mul(a,b): return tuple(b[x] for x in a)
 def inv(a): return tuple(a.index(i) for i in range(len(a)))
@@ -171,10 +171,46 @@ def generated_tests():
     print(f'PASS {len(models)} explicit semigroups, {total} subgroup-specific exact translator comparisons',flush=True)
 
 def read_gj():
-    p=Path(__file__).with_name('recovered_generators.g');s=p.read_text();out={}
-    for label,arr in re.findall(r'([MS]\d+)gens\s*:=\s*List\((\[.*?\]),\s*Transformation\)',s,re.S):
-        data=ast.literal_eval(arr);n=max(max(max(t),len(t)) for t in data)
-        out[label]=[tuple(x-1 for x in t)+tuple(range(len(t),n)) for t in data]
+    # GAP supplies only the input generators. Enumeration and all group
+    # and dependency calculations below remain independent Python models.
+    constructor = Path(__file__).resolve().parent / 'generators' / 'genius_jumps.g'
+    gap = os.environ.get('GAPCMD', 'gap')
+    if '/' in gap:
+        gap = str(Path(gap).expanduser().resolve())
+    code = 'Read(' + json.dumps(str(constructor), ensure_ascii=False) + ');;\n' + r"""
+GJExportStream := OutputTextFile("generators.txt", false);;
+SetPrintFormattingStatus(GJExportStream, false);;
+for GJExportN in [1,2] do
+    GJExportData := GeniusJump(GJExportN);;
+    for GJExportPair in [["S",GJExportData.SGenerators],
+                         ["M",GJExportData.MGenerators]] do
+        for GJExportT in GJExportPair[2] do
+            PrintTo(GJExportStream, GJExportPair[1], GJExportN, " ",
+                JoinStringsWithSeparator(List(GJExportData.X,
+                    x -> String((x^GJExportT)-1)), ","), "\n");
+        od;
+    od;
+od;
+CloseStream(GJExportStream);;
+Print("GENIUS INPUT EXPORT PASSED\n");
+QUIT_GAP(0);
+"""
+    out = {}
+    with tempfile.TemporaryDirectory(prefix='sgpdec-gj-') as tmp:
+        result = subprocess.run([gap, '-q', '-b', '-A', '-r', '--quitonbreak'],
+                                input=code, text=True, cwd=tmp,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        if result.returncode or 'GENIUS INPUT EXPORT PASSED' not in result.stdout.splitlines():
+            raise RuntimeError('GAP generator export failed:\n' + result.stdout)
+        for line in (Path(tmp) / 'generators.txt').read_text().splitlines():
+            label, row = line.split(' ', 1)
+            out.setdefault(label, []).append(tuple(map(int, row.split(','))))
+    assert set(out) == {f'{x}{i}' for x in 'MS' for i in [1,2]}, out.keys()
+    for label, gens in out.items():
+        n = int(label[1:])
+        degree = 2*(n+2)*3**(n+1)+1
+        assert gens and all(len(t)==degree and all(0<=x<degree for x in t)
+                            for t in gens), label
     return out
 
 def gj_explicit(gens,limit=150000):
@@ -192,7 +228,7 @@ def gj_explicit(gens,limit=150000):
 
 def genius_small():
     import numpy as np
-    data=read_gj();assert set(data)=={f'{x}{i}' for x in 'MS' for i in range(1,4)},data.keys()
+    data=read_gj()
     for label in ['M1','S1','M2','S2']:
         t=time.monotonic();q,dt=gj_explicit(data[label]);n=len(data[label][0]);A=np.frombuffer(b''.join(q),dtype=dt).reshape(-1,n)
         I=defaultdict(list)
