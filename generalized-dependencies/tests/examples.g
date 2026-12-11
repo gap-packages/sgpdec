@@ -1,4 +1,4 @@
-# Self-contained small examples. Read from bundle root.
+# Shared small examples for dependency tests and comparisons.
 GDExample26 := function(relabel)
   local g,p;
   g := List([[1,2,3,4,5],[3,4,1,2,5],[1,2,1,2,5],
