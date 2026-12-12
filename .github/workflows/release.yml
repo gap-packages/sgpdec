@@ -32,10 +32,45 @@ jobs:
       - uses: gap-actions/build-pkg-docs@v2
         with:
           use-latex: true
+      - name: Extract release notes from CHANGES.md
+        id: release_notes
+        shell: bash
+        run: |
+          python3 - <<'PYTHON'
+          import os
+          import re
+          import uuid
+          from pathlib import Path
+
+          metadata = Path("PackageInfo.g").read_text(encoding="utf-8")
+          versions = re.findall(r'^\s*Version\s*:=\s*"([^"]+)"\s*,', metadata, re.M)
+          if len(versions) != 1:
+              raise SystemExit("Expected exactly one Version in PackageInfo.g")
+          version = versions[0]
+
+          changelog = Path("CHANGES.md").read_text(encoding="utf-8")
+          headings = list(re.finditer(r"^##[ \t]+(.*)$", changelog, re.M))
+          matching = [i for i, h in enumerate(headings)
+                      if h.group(1).split()[:1] == [version]]
+          if len(matching) != 1:
+              raise SystemExit(f"Expected exactly one CHANGES.md section for {version}")
+          i = matching[0]
+          end = headings[i + 1].start() if i + 1 < len(headings) else len(changelog)
+          notes = changelog[headings[i].end():end].strip()
+          if not notes:
+              raise SystemExit(f"Empty release notes for {version}")
+
+          # Preserve multiline Markdown in the GitHub Actions step output.
+          delimiter = "release_notes_" + uuid.uuid4().hex
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"body<<{delimiter}\n{notes}\n{delimiter}\n")
+          print(f"Prepared release notes for SgpDec {version}")
+          PYTHON
       - uses: gap-actions/release-pkg@v1
         with:
           dry-run: ${{ inputs.dry-run }}
           force: ${{ inputs.force }}
+          body-text: ${{ steps.release_notes.outputs.body }}
       - uses: gap-actions/update-gh-pages@v1
         if: ${{ !inputs.dry-run }}
         with:
@@ -43,6 +78,7 @@ jobs:
 
   close-pending-release-issue:
     needs: release
+    if: ${{ !inputs.dry-run }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
