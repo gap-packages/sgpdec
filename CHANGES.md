@@ -1,3 +1,13 @@
+## 1.3.2 (2026-12-12)
+
+- Remove six redundant files containing explicit Genius Jumps transformation generators, reducing uncompressed distributed data by approximately 6.4 MB. Construct the examples on demand using the uniform constructor. Historical explicit inputs remain available at tag `v1.3.1`.
+- Consolidate duplicated mathematical regression test infrastructure while preserving all existing test cases and test coverage.
+- Simplify the documentation of dependency computations and research benchmarks.
+- Record the AI-assistance disclosure in the lower-bound implementation.
+- Improve the release and package website workflows.
+
+The mathematical algorithms and public API are unchanged.
+
 ## 1.3.1 (2026-12-05)
 
 - Replace the obsolete GAP operation `Tuple` with `DirectProductElement` in skeleton construction.
