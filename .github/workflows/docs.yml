@@ -24,6 +24,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: gap-actions/setup-gap@v3
+        with:
+          gap-version: 'devel'
       - run: |
           cd $GAPROOT/pkg
           ../bin/BuildPackages.sh --strict datastructures digraphs io orb semigroups
