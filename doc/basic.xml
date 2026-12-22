@@ -18,7 +18,7 @@ A commonly used method for defining semigroups and groups is to give a generator
 Similarly, we build composite cascade semigroups by giving a set of generators.  So, what are these generators?
 Given a list of components (or at least a list of the number of states at each level starting from the top ),  the generators are elements of the wreath product of these components. We call these <E>cascades</E>, they are tuples of dependency functions (see Chapter <Ref Sect="ch:depfunc" Style="Text"/> and <Ref Sect="ch:cascade" Style="Text"/>).
 
-Here we build a module 4 counter using two modulo 2 counters (cyclic groups of order 4 and 2). This is the motivating example of <Cite Key="cascprod_arxiv"/>).
+Here we build a modulo 4 counter using two modulo 2 counters (cyclic groups of order 4 and 2). This is the motivating example of <Cite Key="cascprod_arxiv"/>).
 
 <Example><![CDATA[
 gap> c := Cascade([2,2], [ [[],(1,2)], [[2], (1,2)]  ]);
@@ -33,7 +33,7 @@ gap> AsList(mod4counter);
 gap> StructureDescription(Range(IsomorphismPermGroup(mod4counter)));
 "C4"
 ]]></Example>
-First we give a permutation cascade, with two states on each level specified by the first list. In the second argument, the dependencies are given. These are mapping from tuples of states to semigroup elements of the corresponding level. In this cascade product, as a binary counting device, the top level is the number of ones, the bottom level is the number of twos. Thus the generator cascade implements adding 1 with the carry.
+First we give a permutation cascade, with two states on each level specified by the first list. In the second argument, the dependencies are given. These are mappings from tuples of states to semigroup elements of the corresponding level. In this cascade product, as a binary counting device, the top level is the number of ones, the bottom level is the number of twos. Thus the generator cascade implements adding 1 with the carry.
 We can generate a cascade semigroup as any other representation and we can list its elements.
 This particular case is special, since it is a group, so we can `flatten' the hierarchical structure into a permutation group.
 
