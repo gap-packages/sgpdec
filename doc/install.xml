@@ -55,7 +55,7 @@ This also loads the packages that <Package>SgpDec</Package> depends on.
   </Row>
  <HorLine/>
   <Row>
-   <Item> <URL Text="Semigroups">https://gap-packages.github.io/Semigroups/
+   <Item> <URL Text="Semigroups">https://semigroups.github.io/Semigroups/
    </URL> (at least 5.2.0)</Item>
    <Item>Calculating with transformation semigroups</Item>
   </Row>
