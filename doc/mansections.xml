@@ -232,7 +232,7 @@ The `inverse' of <Ref Oper="AsCoords"/>.
     lazily evaluated list enumerators.
     </Returns>
     <Description>
-The <C>list</C> argument is the same as the for <Ref Func="DependencyDomains"/>.
+The <C>list</C> argument is the same as for <Ref Func="DependencyDomains"/>.
 <Example>
 gap> FlipFlop := SemigroupByGenerators([Transformation([1,1]),Transformation([2,2]),
 >              Transformation([1,2])]);;
@@ -317,7 +317,7 @@ Low-level cascade creating function. Subject to change.
 <#GAPDoc Label="ComponentsOfCascadeProduct">
   <ManSection>
     <Attr Name="ComponentsOfCascadeProduct" Arg="cascprod"/>
-    <Returns>The building components of the casacade product.</Returns>
+    <Returns>The building components of the cascade product.</Returns>
     <Description>
 <Example>
 gap> s1 := Transformation([1,1,2]);;
@@ -330,7 +330,7 @@ gap> ComponentsOfCascadeProduct(Semigroup(c));
 [ &lt;commutative transformation semigroup of degree 2 with 1 generator&gt;,
   &lt;transformation semigroup of degree 4 with 2 generators&gt; ]
 </Example>
-Warning! This may return something bigger as the actual component.
+Warning! This may return something bigger than the actual component.
 The current algorithm takes the union of values as the generating set,
 though they may not be multiplied in the cascade product.
     </Description>
@@ -555,8 +555,8 @@ gap> DisplayHolonomyComponents(Skeleton(Semigroup(
     <Func Name="EvalWordInSkeleton" Arg="skeleton, word"/>
     <Returns>The transformation represented by the given word.</Returns>
     <Description>
-In the skeleton transformation are often represented as lists of integers indexing the generators, the so called <E>words</E>.
-This function evaluates of a word in the skeleton. Added for convenience, no sanity check is done at the moment.
+In the skeleton transformations are often represented as lists of integers indexing the generators, the so called <E>words</E>.
+This function evaluates a word in the skeleton. Added for convenience, no sanity check is done at the moment.
 <Example>
 gap> T := FullTransformationMonoid(4);
 &lt;full transformation monoid of degree 4&gt;
@@ -870,7 +870,7 @@ gap> SgpDecFiniteSetDisplayOff();
 <#GAPDoc Label="NonImageSingletons">
   <ManSection>
     <Attr Name="NonImageSingletons" Arg="skeleton"/>
-    <Returns>Th singleton sets that are not images of the state set.</Returns>
+    <Returns>The singleton sets that are not images of the state set.</Returns>
     <Description>
 <Example>
 gap> SgpDecFiniteSetDisplayOn();

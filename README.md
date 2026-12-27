@@ -9,7 +9,7 @@ SgpDec is a computational implementation of [Krohn-Rhodes theory](https://en.wik
 
 There is an excellent [video introduction to Krohn-Rhodes theory by Simon DeDeo](https://www.youtube.com/playlist?list=PLWpny35W2zZPr6COsyOD-PujR-_bWMjUk), a unit of [an online course on renormalization](https://www.complexityexplorer.org/tutorials/67-introduction-to-renormalization). Throwing away information selectively in order to understand complex systems is a fundamental idea for SgpDec as well.
 
-The package is used for SYDE 710 (Topics in Mathematics) Algebraic Structures of Discrete Dynamical Systems, a graduate course at the [Systems Design Engineering](https://uwaterloo.ca/systems-design-engineering/) department of University of Waterloo.
+The package is used for SYDE 710 (Topics in Mathematics) Algebraic Structures of Discrete Dynamical Systems, a graduate course at the [Systems Design Engineering](https://uwaterloo.ca/systems-design-engineering/) department of the University of Waterloo.
 
 For more on computational semigroup theory check this [computational semigroup theory blog (outdated)](https://compsemi.wordpress.com/).
 
@@ -23,14 +23,14 @@ For implementational details, the preprint [Cascade product of permutation group
 
 ## Versioning policy
 
-From 1.0.0 we follow BreakVer (see [Break Versioning](https://www.taoensso.com/break-versioning)). Briefy, for x.y.z, change in z means that everyone can just safely upgrade, nothing is expected to break. Change in y means some minor breaking changes (e.g., renaming, or some other API change). Change in x means breaking changes for all users, i.e., major architectural change.
+From 1.0.0 we follow BreakVer (see [Break Versioning](https://www.taoensso.com/break-versioning)). Briefly, for x.y.z, change in z means that everyone can just safely upgrade, nothing is expected to break. Change in y means some minor breaking changes (e.g., renaming, or some other API change). Change in x means breaking changes for all users, i.e., major architectural change.
 For changes in x.y, check the CHANGES.md!
 
 For the Git repository, x.y.z-dev means further development is done on top of the x.y.z release, and breaks and disruptive changes can be expected.
 
 ## Where to complain when something goes wrong?
 
-Please report any problem or request features by [creating on issue on the project page](https://github.com/gap-packages/sgpdec/issues).
+Please report any problem or request features by [creating an issue on the project page](https://github.com/gap-packages/sgpdec/issues).
 
 ## Developers
 |WEB |

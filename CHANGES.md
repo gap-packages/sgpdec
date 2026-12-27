@@ -41,7 +41,7 @@ The mathematical algorithms and public API are unchanged.
 ## 0.9.8 (2024-06-13)
 
 - Better constructors for Cascades needed by the upcoming Covering Lemma implementation.
-- Cascades now have a partially implemented List interface. This was needed to be able use them in HashMaps. BREAKING CHANGE: as a consequence, the ^ operation is not registered any more for OnCoordinates.
+- Cascades now have a partially implemented List interface. This was needed to be able to use them in HashMaps. BREAKING CHANGE: as a consequence, the ^ operation is not registered any more for OnCoordinates.
 - Skeleton visualisation: non-image singletons visually separated to an additional level, but not contributing to depth.
 - Direct depth calculation - height computation removed. Some decomposition may change as the loose components are pushed upwards.
 - MaxChainOfEssentialDependency added.
@@ -56,7 +56,7 @@ The mathematical algorithms and public API are unchanged.
 
 ## 0.9.6 (2023-08-11)
 
-- MakeRepresentative added. To simplify the process of changing a representative, the primitve caching mechanism for the words navigating in the equivalence classes were removed. This makes computing the morphism for holonomy less performant. Proper memoization is to be added later.
+- MakeRepresentative added. To simplify the process of changing a representative, the primitive caching mechanism for the words navigating in the equivalence classes was removed. This makes computing the morphism for holonomy less performant. Proper memoization is to be added later.
 
 ## 0.9.5 (2023-08-10)
 
@@ -72,7 +72,7 @@ The mathematical algorithms and public API are unchanged.
 
 ## 0.9.2 (2019-03-25)
 
-- Making FL conversion functions polymorphic, so they can either take an FLCascadeGroup for convenience, or a list of transversals if obtaining a decompositions (lifting the generators) is not feasible.
+- Making FL conversion functions polymorphic, so they can either take an FLCascadeGroup for convenience, or a list of transversals if obtaining a decomposition (lifting the generators) is not feasible.
 
 ## 0.9.1 (2019-03-20)
 
@@ -116,7 +116,7 @@ The mathematical algorithms and public API are unchanged.
 
 ## 0.7.29 (2014-06-18)
 
-- The release of finally understanding holonomy decomposition! :) Holonomy core rewritten with dominating tile chains. Alternative height functions. RestrictedDomain added for future optimization. Code cleaning, commenting. Regression fixes fo Splash.
+- The release of finally understanding holonomy decomposition! :) Holonomy core rewritten with dominating tile chains. Alternative height functions. RestrictedDomain added for future optimization. Code cleaning, commenting. Regression fixes for Splash.
 
 ## 0.7.28 (2014-03-26)
 
@@ -156,7 +156,7 @@ The mathematical algorithms and public API are unchanged.
 
 ## 0.7.19 (2013-07-02)
 
-- BugFix: The lack of non image singletons led to loosing the last level of the decomposition. The fix also makes DotSkeleton consistent again.
+- BugFix: The lack of non image singletons led to losing the last level of the decomposition. The fix also makes DotSkeleton consistent again.
 
 ## 0.7.18 (2013-07-01)
 
@@ -224,7 +224,7 @@ The mathematical algorithms and public API are unchanged.
 
 ## 0.7.2 (2013-03-04)
 
-- DotCascade reimplemented with better drawing style. The whole domain tree is drawn and nontrivial dependenices are highlighted.
+- DotCascade reimplemented with better drawing style. The whole domain tree is drawn and nontrivial dependencies are highlighted.
 
 ## 0.7.1 (2013-02-27)
 
